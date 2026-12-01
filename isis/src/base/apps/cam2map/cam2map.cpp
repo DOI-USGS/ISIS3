@@ -48,8 +48,8 @@ namespace Isis {
 
       // PROJ4 strings produce a coordinate operation, not a CRS.
       // proj_get_ellipsoid needs a CRS, so add +type=crs if needed.
-      if (userProjStr.contains("+proj=") && !userProjStr.contains("+type=crs"))
-        userProjStr = userProjStr + " +type=crs";
+      if (userProjStr.startsWith("+proj=") && !userProjStr.contains("+type=crs"))
+        userProjStr = "+type=crs " + userProjStr;
       mappingGroup.addKeyword(PvlKeyword("ProjStr", userProjStr));
 
       QString projStr = mappingGroup["ProjStr"][0];
