@@ -3,7 +3,7 @@ channels:
   - usgs-astrogeology
   
 dependencies:
-  - ale >=1.1.1,<2
+  - ale >=1.1.1,<1.3.0
   - aom
   - armadillo
   - blas
@@ -63,7 +63,7 @@ dependencies:
   - qt6-multimedia
   - qwt =6.3.0
   - spiceypy >=6,<7
-  - spiceql >=1.2.4,<2
+  - spiceql >=1.2.4,<1.8.0
   - sqlite >=3.46.0,<4
   - suitesparse <7.7.0
   - superlu
