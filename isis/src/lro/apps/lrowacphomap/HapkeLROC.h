@@ -99,7 +99,7 @@ namespace Isis {
       class Parameters {
         public:
           Parameters() 
-            : band(-1), bandBinCenter(0.0), mapBands(), 
+            : band(-1), bandBinCenter(0.0), mapBands(),
             names(), phoStd(0.0), values(), mapSample(0), mapLine(0), valid(false) {}
 
           ~Parameters() {}
