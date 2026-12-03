@@ -45,12 +45,13 @@ TEST(Lrowacphomap, FunctionalTestLrowacphomapWithBack) {
            << e.what() << std::endl;
   }
 
-  double expectedAvg = 58.565850201775;
-  double expectedStdDev = 19.336237864721;
-  double expectedMedian = 56.231717465174;
-  double expectedMin = 21.181716918945;
-  double expectedMax = 160.17492675781;
-  double expectedSum = 197132.65177917;
+  // The FROM band is 415 nm, so the 415 nm Parameters group must be used (#6157)
+  double expectedAvg = 165.385496753776;
+  double expectedStdDev = 54.612307871522;
+  double expectedMedian = 158.830945084295;
+  double expectedMin = 59.668346405029;
+  double expectedMax = 452.21566772461;
+  double expectedSum = 556687.58207321;
 
   Cube outCube(outCubeFileName);
 
