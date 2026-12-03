@@ -340,3 +340,14 @@ TEST_F(HapkeLROCParameters, DuplicateParametersForBand) {
         << e.toString().toStdString();
   }
 }
+
+
+TEST_F(HapkeLROCParameters, NumericWavelengthMatch) {
+  // 415.0 in the cube matches BandBinCenter = 415 in the PVL
+  createInputCube({"415.0"});
+  Pvl pvl = photometricModel({566, 415, 689});
+  HapkeLROC pho(pvl, *inputCube, false, paramMap.get());
+
+  pho.setNormalized(true);
+  EXPECT_NEAR(pho.photometry(45, 10, 50, 0, LON_SAMPLE_1, 1), NORM_415_S1_A, TOLERANCE);
+}

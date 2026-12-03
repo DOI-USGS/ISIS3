@@ -21,6 +21,8 @@
  *   http://www.usgs.gov/privacy.html.
  */
 
+#include <cmath>
+
 #include "Projection.h"
 #include "Camera.h"
 #include "HapkeLROC.h"
@@ -78,9 +80,16 @@ namespace Isis {
         PvlGroup paramGroup = phoModel.group(i);
         HapkeLROC::Parameters parms;
 
-        parms.bandBinCenter = paramGroup.findKeyword("BandBinCenter")[0].toDouble();
+        parms.bandBinCenter = toDouble(paramGroup.findKeyword("BandBinCenter")[0]);
+
+        // Compare wavelengths numerically (e.g. 415 matches 415.0), as the lrowacpho
+        // and lronacpho photometric models do
+        double tolerance = 1.0E-6;
+        if (paramGroup.hasKeyword("BandBinCenterTolerance")) {
+          tolerance = fabs(toDouble(paramGroup.findKeyword("BandBinCenterTolerance")[0]));
+        }
         for (int j = 0; j < center.size(); j++) {
-          if (center[j] == paramGroup.findKeyword("BandBinCenter")[0]) {
+          if (fabs(toDouble(center[j]) - parms.bandBinCenter) <= tolerance) {
             parms.band = j + 1;
           }
         }
