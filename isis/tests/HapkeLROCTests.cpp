@@ -55,6 +55,9 @@ namespace {
   const double NORM_566_S1_A = 0.67631027095889218;
   const double NORM_566_S2_A = 0.68460357738024835;
   const double NORM_689_S1_A = 0.68368923999341269;
+  // 415 nm sample 1 parameters with w and b exchanged (w = 0.25, b = 0.20)
+  const double RAW_SWAPPED_S1_REF = 0.04172225571211035;
+  const double NORM_SWAPPED_S1_A = 0.68402141943440953;
 
   const double TOLERANCE = 1e-10;
 }
@@ -79,8 +82,10 @@ class HapkeLROCParameters : public TempTestingFiles {
     }
 
     // Write a parameter map with 9 bands per filter. If nullBand is not 0, that
-    // parameter map band is set to Null at sample 2.
-    void createParameterMap(int nullBand = 0) {
+    // parameter map band is set to Null at sample 2. If swapped566 is true, the
+    // 566 nm bands hold the 415 nm values in the same band order but the first two
+    // bands are named b, w, so the value vector is identical while w and b differ.
+    void createParameterMap(int nullBand = 0, bool swapped566 = false) {
       QString path = tempDir.path() + "/parameterMap.cub";
       if (paramMap) {
         paramMap->close();
@@ -95,7 +100,12 @@ class HapkeLROCParameters : public TempTestingFiles {
       PvlKeyword name("Name");
       for (int f = 0; f < 3; f++) {
         for (int p = 0; p < 9; p++) {
-          name += names[p];
+          if (swapped566 && f == 1 && p < 2) {
+            name += names[1 - p];
+          }
+          else {
+            name += names[p];
+          }
         }
       }
       PvlGroup bandBin("BandBin");
@@ -126,7 +136,8 @@ class HapkeLROCParameters : public TempTestingFiles {
       for (int sample = 1; sample <= 2; sample++) {
         for (int f = 0; f < 3; f++) {
           for (int p = 0; p < 9; p++) {
-            brick[9 * f + p] = PARAMETERS[f][sample - 1][p];
+            int source = (swapped566 && f == 1) ? 0 : f;
+            brick[9 * f + p] = PARAMETERS[source][sample - 1][p];
           }
         }
         if (sample == 2 && nullBand > 0) {
@@ -350,4 +361,21 @@ TEST_F(HapkeLROCParameters, NumericWavelengthMatch) {
 
   pho.setNormalized(true);
   EXPECT_NEAR(pho.photometry(45, 10, 50, 0, LON_SAMPLE_1, 1), NORM_415_S1_A, TOLERANCE);
+}
+
+
+TEST_F(HapkeLROCParameters, IdenticalValuesDifferentParameterNames) {
+  // Both groups read the same nine numbers, but in the 566 nm group they mean
+  // different parameters, so the cached reflectance of one must not be reused
+  createParameterMap(0, true);
+  createInputCube({"415", "566"});
+  Pvl pvl = photometricModel({415, 566});
+  HapkeLROC pho(pvl, *inputCube, false, paramMap.get());
+
+  pho.setNormalized(false);
+  EXPECT_NEAR(pho.photometry(60, 0, 60, 0, LON_SAMPLE_1, 1), RAW_415_S1_REF, TOLERANCE);
+  EXPECT_NEAR(pho.photometry(60, 0, 60, 0, LON_SAMPLE_1, 2), RAW_SWAPPED_S1_REF, TOLERANCE);
+  pho.setNormalized(true);
+  EXPECT_NEAR(pho.photometry(45, 10, 50, 0, LON_SAMPLE_1, 1), NORM_415_S1_A, TOLERANCE);
+  EXPECT_NEAR(pho.photometry(45, 10, 50, 0, LON_SAMPLE_1, 2), NORM_SWAPPED_S1_A, TOLERANCE);
 }

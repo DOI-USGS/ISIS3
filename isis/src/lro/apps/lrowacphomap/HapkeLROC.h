@@ -23,6 +23,8 @@
  *   http://www.usgs.gov/privacy.html.
  */
 
+#include <array>
+
 #include "PhotometricFunction.h"
 
 namespace Isis {
@@ -77,7 +79,7 @@ namespace Isis {
       mutable double m_oldPhase;
       mutable double m_oldIncidence;
       mutable double m_oldEmission;
-      mutable std::vector<double> m_oldValues; // parameter values of the cached m_result
+      mutable std::array<double, 9> m_oldParms; // W, B, C, BCO, HC, BSO, HS, THETA, PHI of m_result
       mutable double m_photoCot2t;
       mutable double m_photoCott;
       mutable double m_photoTant;

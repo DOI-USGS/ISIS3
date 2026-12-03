@@ -21,6 +21,7 @@
  *   http://www.usgs.gov/privacy.html.
  */
 
+#include <array>
 #include <cmath>
 
 #include "Projection.h"
@@ -141,6 +142,7 @@ namespace Isis {
     m_oldPhase = -9999;
     m_oldIncidence = -9999;
     m_oldEmission = -9999;
+    m_oldParms.fill(Isis::Null);
 
     m_hfunc = "HG";
     if (phoModel.hasKeyword("Hfunc")) {
@@ -328,16 +330,17 @@ namespace Isis {
     double theta = parms["THETA"]; // Theta
     double phi = parms["PHI"]; // phi
 
-    // The cached result is only valid for the same angles and the same parameter values
+    // The cached result is only valid for the same angles and the same named parameters
+    std::array<double, 9> namedParms = {w, b, c, bc0, hc, bs0, hs, theta, phi};
     if (m_oldPhase == g && m_oldIncidence == i && m_oldEmission == e
-        && m_oldValues == parms.values) {
+        && m_oldParms == namedParms) {
       return m_result;
     }
 
     m_oldPhase = g;
     m_oldIncidence = i;
     m_oldEmission = e;
-    m_oldValues = parms.values;
+    m_oldParms = namedParms;
 
     double invPI = 1.0 / PI;
 
