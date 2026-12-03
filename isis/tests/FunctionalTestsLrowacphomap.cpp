@@ -92,12 +92,13 @@ TEST(Lrowacphomap, FunctionalTestLrowacphomapNoBack) {
   Cube outCube(outCubeFileName);
   std::unique_ptr<Histogram> hist(outCube.histogram());
 
-  EXPECT_NEAR(hist->Average(), 58.159470616532, 0.001);
-  EXPECT_NEAR(hist->StandardDeviation(), 18.558190342074, 0.001);
-  EXPECT_NEAR(hist->Median(), 56.508963061387, 0.001);
-  EXPECT_NEAR(hist->Minimum(), 23.405038833618, 0.001);
-  EXPECT_NEAR(hist->Maximum(), 155.67340087891, 0.001);
-  EXPECT_NEAR(hist->Sum(), 195764.82563591003, 0.001);
+  // The FROM band is 415 nm, so the 415 nm Parameters group must be used (#6157)
+  EXPECT_NEAR(hist->Average(), 164.232563324791, 0.001);
+  EXPECT_NEAR(hist->StandardDeviation(), 52.367053956645, 0.001);
+  EXPECT_NEAR(hist->Median(), 159.693109445186, 0.001);
+  EXPECT_NEAR(hist->Minimum(), 66.110275268555, 0.001);
+  EXPECT_NEAR(hist->Maximum(), 439.22891235352, 0.001);
+  EXPECT_NEAR(hist->Sum(), 552806.80815125, 0.001);
 }
 
 TEST(Lrowacphomap, FunctionalTestLrowacphomapDefaultAlgoAndParCubeWithBack) {
