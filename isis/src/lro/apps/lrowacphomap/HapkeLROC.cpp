@@ -72,6 +72,9 @@ namespace Isis {
 
     PvlKeyword paramBandNames = m_paramMap->label()->findGroup("BandBin", Pvl::Traverse).findKeyword("Name");
 
+    // Index (into m_bandParameters) of the Parameters group bound to each cube band, -1 if none
+    m_bandParameterIndex.assign(center.size() + 1, -1);
+
     // Now go through the Groups looking for all the band parameters
     for (int i = 0; i < phoModel.groups(); i++) {
       if (phoModel.group(i).isNamed("Parameters")) {
@@ -92,7 +95,33 @@ namespace Isis {
           parms.values.push_back(0.0);
         }
 
+        // Groups for filters that are not in the input cube are not used
+        if (parms.band != -1) {
+          int existing = m_bandParameterIndex[parms.band];
+          if (existing != -1) {
+            QString msg = "Multiple Parameters groups in the photometric model match band ["
+                          + toString(parms.band) + "] (BandBin Center ["
+                          + center[parms.band - 1] + "]) of the input cube. Found "
+                          "Parameters groups with BandBinCenter ["
+                          + toString(m_bandParameters[existing].bandBinCenter) + "] and ["
+                          + toString(parms.bandBinCenter) + "].";
+            throw IException(IException::User, msg, _FILEINFO_);
+          }
+          m_bandParameterIndex[parms.band] = (int) m_bandParameters.size();
+        }
+
         m_bandParameters.push_back(parms);
+      }
+    }
+
+    // Every band of the input cube must have its own parameters
+    for (int band = 1; band <= cube.bandCount(); band++) {
+      if (band >= (int) m_bandParameterIndex.size() || m_bandParameterIndex[band] == -1) {
+        QString bandCenter = (band <= center.size()) ? center[band - 1] : QString("none");
+        QString msg = "No Parameters group in the photometric model has a BandBinCenter "
+                      "matching band [" + toString(band) + "] (BandBin Center ["
+                      + bandCenter + "]) of the input cube.";
+        throw IException(IException::User, msg, _FILEINFO_);
       }
     }
 
@@ -229,21 +258,16 @@ namespace Isis {
       Brick &b = *m_paramBricks[paramBrickIndex];
 
       // And for each parameter, copy the appropriate value
-      for (unsigned int p = 0; p < m_bandParameters.size(); p++) {
-        HapkeLROC::Parameters &parms = m_bandParameters[p];
-
-        if (parms.band == band) {
-          m_currentMapIndex = p;
-          for (unsigned int v = 0; v < parms.values.size(); v++) {
-            parms.values[v] = b[parms.mapBands[v]];
-            if (IsSpecial(parms.values[v])) {
-              return Isis::Null;
-            }
-          }
-          
-          parms.phoStd = photometry(parms, m_iRef, m_eRef, m_gRef);
+      m_currentMapIndex = parameterIndex(band);
+      HapkeLROC::Parameters &parms = m_bandParameters[m_currentMapIndex];
+      for (unsigned int v = 0; v < parms.values.size(); v++) {
+        parms.values[v] = b[parms.mapBands[v]];
+        if (IsSpecial(parms.values[v])) {
+          return Isis::Null;
         }
       }
+
+      parms.phoStd = photometry(parms, m_iRef, m_eRef, m_gRef);
     }
 
 
@@ -592,6 +616,25 @@ namespace Isis {
     m_result = k * (w / 4.0) * (mu0e / (mu0e + mue)) * (pg * (1.0 + bs0*bsg) + mie) * (1.0 + bc0*bcg) * s;
 
     return m_result;
+  }
+
+
+  /**
+   * @brief Return the index of the Parameters group bound to a cube band
+   *
+   * @param band  Band number in cube (actually is band index)
+   *
+   * @return int Index into m_bandParameters
+   */
+  int HapkeLROC::parameterIndex(int band) const {
+    if (band < 1 || band >= (int) m_bandParameterIndex.size()
+        || m_bandParameterIndex[band] == -1) {
+      QString msg = "No photometric parameters are available for band [" + toString(band)
+                    + "] of the input cube.";
+      throw IException(IException::Programmer, msg, _FILEINFO_);
+    }
+
+    return m_bandParameterIndex[band];
   }
 
 

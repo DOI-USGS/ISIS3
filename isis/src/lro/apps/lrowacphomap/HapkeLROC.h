@@ -97,7 +97,7 @@ namespace Isis {
       class Parameters {
         public:
           Parameters() 
-            : band(1), bandBinCenter(0.0), mapBands(), 
+            : band(-1), bandBinCenter(0.0), mapBands(), 
             names(), phoStd(0.0), values() {}
 
           ~Parameters() {}
@@ -113,7 +113,7 @@ namespace Isis {
             throw IException(Isis::IException::User, msg, _FILEINFO_);
           }
 
-          int band; // band number
+          int band; // band number, -1 if no band of the input cube matches
           double bandBinCenter; // center wavelength
           std::vector<int> mapBands; // parameter bands
           std::vector<QString> names; // parameter names
@@ -122,6 +122,8 @@ namespace Isis {
       };
 
       mutable std::vector<Parameters> m_bandParameters; // Parameters for each band
+      std::vector<int> m_bandParameterIndex; // m_bandParameters index for each band, -1 if none
+      int parameterIndex(int band) const;
       double photometry(const Parameters &parms, double i, double e, double g) const;
   };
 
