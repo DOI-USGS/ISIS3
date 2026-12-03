@@ -45,12 +45,13 @@ TEST(Lrowacphomap, FunctionalTestLrowacphomapWithBack) {
            << e.what() << std::endl;
   }
 
-  double expectedAvg = 58.565850201775;
-  double expectedStdDev = 19.336237864721;
-  double expectedMedian = 56.231717465174;
-  double expectedMin = 21.181716918945;
-  double expectedMax = 160.17492675781;
-  double expectedSum = 197132.65177917;
+  // The FROM band is 415 nm, so the 415 nm Parameters group must be used (#6157)
+  double expectedAvg = 165.385496753776;
+  double expectedStdDev = 54.612307871522;
+  double expectedMedian = 158.830945084295;
+  double expectedMin = 59.668346405029;
+  double expectedMax = 452.21566772461;
+  double expectedSum = 556687.58207321;
 
   Cube outCube(outCubeFileName);
 
@@ -91,12 +92,13 @@ TEST(Lrowacphomap, FunctionalTestLrowacphomapNoBack) {
   Cube outCube(outCubeFileName);
   std::unique_ptr<Histogram> hist(outCube.histogram());
 
-  EXPECT_NEAR(hist->Average(), 58.159470616532, 0.001);
-  EXPECT_NEAR(hist->StandardDeviation(), 18.558190342074, 0.001);
-  EXPECT_NEAR(hist->Median(), 56.508963061387, 0.001);
-  EXPECT_NEAR(hist->Minimum(), 23.405038833618, 0.001);
-  EXPECT_NEAR(hist->Maximum(), 155.67340087891, 0.001);
-  EXPECT_NEAR(hist->Sum(), 195764.82563591003, 0.001);
+  // The FROM band is 415 nm, so the 415 nm Parameters group must be used (#6157)
+  EXPECT_NEAR(hist->Average(), 164.232563324791, 0.001);
+  EXPECT_NEAR(hist->StandardDeviation(), 52.367053956645, 0.001);
+  EXPECT_NEAR(hist->Median(), 159.693109445186, 0.001);
+  EXPECT_NEAR(hist->Minimum(), 66.110275268555, 0.001);
+  EXPECT_NEAR(hist->Maximum(), 439.22891235352, 0.001);
+  EXPECT_NEAR(hist->Sum(), 552806.80815125, 0.001);
 }
 
 TEST(Lrowacphomap, FunctionalTestLrowacphomapDefaultAlgoAndParCubeWithBack) {
@@ -120,12 +122,13 @@ TEST(Lrowacphomap, FunctionalTestLrowacphomapDefaultAlgoAndParCubeWithBack) {
            << e.what() << std::endl;
   }
 
-  double expectedAvg = 57.150192172911;
-  double expectedStdDev = 19.201699528246;
-  double expectedMedian = 55.0376024164;
-  double expectedMin = 20.151010513306;
-  double expectedMax = 157.08757019043;
-  double expectedSum = 192367.54685402;
+  // The FROM band is 415 nm, so the 415 nm Parameters group must be used (#6157)
+  double expectedAvg = 165.46010895478;
+  double expectedStdDev = 54.635043795604;
+  double expectedMedian = 158.932581817075;
+  double expectedMin = 59.670574188232;
+  double expectedMax = 452.37420654297;
+  double expectedSum = 556938.72674179;
 
   Cube outCube(outCubeFileName);
 
@@ -162,10 +165,11 @@ TEST(Lrowacphomap, FunctionalTestLrowacphomapDefaultAlgoAndParCubeNoBack) {
   Cube outCube(outCubeFileName);
   std::unique_ptr<Histogram> hist(outCube.histogram());
 
-  EXPECT_NEAR(hist->Average(), 56.750011832815, 0.001);
-  EXPECT_NEAR(hist->StandardDeviation(), 18.44290433699, 0.001);
-  EXPECT_NEAR(hist->Median(), 55.263128187622, 0.001);
-  EXPECT_NEAR(hist->Minimum(), 22.274614334106, 0.001);
-  EXPECT_NEAR(hist->Maximum(), 152.65106201172, 0.001);
-  EXPECT_NEAR(hist->Sum(), 191020.58597183228, 0.001);
+  // The FROM band is 415 nm, so the 415 nm Parameters group must be used (#6157)
+  EXPECT_NEAR(hist->Average(), 164.305533544548, 0.001);
+  EXPECT_NEAR(hist->StandardDeviation(), 52.382522751827, 0.001);
+  EXPECT_NEAR(hist->Median(), 159.777115761316, 0.001);
+  EXPECT_NEAR(hist->Minimum(), 66.131240844727, 0.001);
+  EXPECT_NEAR(hist->Maximum(), 439.34228515625, 0.001);
+  EXPECT_NEAR(hist->Sum(), 553052.42591095, 0.001);
 }
