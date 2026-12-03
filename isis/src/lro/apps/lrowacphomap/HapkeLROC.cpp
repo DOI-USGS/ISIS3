@@ -52,9 +52,6 @@ namespace Isis {
     
     m_paramMap = paramMap;
     m_paramProj = m_paramMap->projection();
-    m_currentMapSample = 0;
-    m_currentMapLine = 0;
-    m_currentMapIndex = 0;
 
     PvlObject phoModel = pvl.findObject("PhotometricModel");
     m_iRef = phoModel.findKeyword("Incref")[0].toDouble(); //  Incidence refernce angle
@@ -237,12 +234,11 @@ namespace Isis {
       return 0.0;
     }
 
-    // If the line and sample of the parameter map are different
-    //   we need to update the parameters
-    if (m_currentMapSample != intSamp || m_currentMapLine != intLine) {
-      m_currentMapSample = intSamp;
-      m_currentMapLine = intLine;
-      m_currentMapIndex = 0;
+    HapkeLROC::Parameters &parms = m_bandParameters[parameterIndex(band)];
+
+    // Each band's parameters remember the parameter map location they were
+    //   loaded for, so switching bands never reuses another band's values
+    if (parms.mapSample != intSamp || parms.mapLine != intLine) {
       // read the data for that line/sample into a brick buffer
       int paramBrickIndex = (intLine - 1) * m_paramMap->sampleCount() + (intSamp - 1);
 
@@ -258,25 +254,33 @@ namespace Isis {
       Brick &b = *m_paramBricks[paramBrickIndex];
 
       // And for each parameter, copy the appropriate value
-      m_currentMapIndex = parameterIndex(band);
-      HapkeLROC::Parameters &parms = m_bandParameters[m_currentMapIndex];
+      parms.valid = true;
       for (unsigned int v = 0; v < parms.values.size(); v++) {
         parms.values[v] = b[parms.mapBands[v]];
         if (IsSpecial(parms.values[v])) {
-          return Isis::Null;
+          parms.valid = false;
+          break;
         }
       }
 
-      parms.phoStd = photometry(parms, m_iRef, m_eRef, m_gRef);
+      if (parms.valid) {
+        parms.phoStd = photometry(parms, m_iRef, m_eRef, m_gRef);
+      }
+      parms.mapSample = intSamp;
+      parms.mapLine = intLine;
     }
 
+    // Any special parameter value at this location makes the correction undefined
+    if (!parms.valid) {
+      return Isis::Null;
+    }
 
-    double ph = photometry(m_bandParameters[m_currentMapIndex], i, e, g);
+    double ph = photometry(parms, i, e, g);
     if (!normalized()) {
       return ph;
     }
 
-    return m_bandParameters[m_currentMapIndex].phoStd / ph;
+    return parms.phoStd / ph;
   }
 
 
@@ -315,13 +319,16 @@ namespace Isis {
     double theta = parms["THETA"]; // Theta
     double phi = parms["PHI"]; // phi
 
-    if (m_oldPhase == g && m_oldIncidence == i && m_oldEmission == e) {
+    // The cached result is only valid for the same angles and the same parameter values
+    if (m_oldPhase == g && m_oldIncidence == i && m_oldEmission == e
+        && m_oldValues == parms.values) {
       return m_result;
     }
 
     m_oldPhase = g;
     m_oldIncidence = i;
     m_oldEmission = e;
+    m_oldValues = parms.values;
 
     double invPI = 1.0 / PI;
 
