@@ -215,7 +215,7 @@ namespace Isis {
       m_currentMapLine = intLine;
       m_currentMapIndex = 0;
       // read the data for that line/sample into a brick buffer
-      int paramBrickIndex = (intLine - 1) * m_paramMap->sampleCount() + intSamp;
+      int paramBrickIndex = (intLine - 1) * m_paramMap->sampleCount() + (intSamp - 1);
 
       // if this brick doesn't exist, create it
       if (m_paramBricks[paramBrickIndex] == NULL) {
