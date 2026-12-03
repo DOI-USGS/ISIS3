@@ -78,3 +78,4 @@ dependencies:
   - xorg-libx11
   - xorg-libxi
   - zlib
+  
