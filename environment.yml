@@ -7,6 +7,7 @@ dependencies:
   - aom
   - armadillo
   - blas
+  - blis    # [linux and x86_64]
   - bullet >=3.25
   - bz2file
   - bzip2

@@ -47,6 +47,12 @@ then run the `towncrier` utility to compile the change fragments into a chagelog
 
 <!-- towncrier release notes start -->
 
+## [10.1.0] - 2026-12-04
+
+### Fixed
+
+- Pinned mkl to 2025.3.1 due to issues solving large/complex control networks [#6193](https://github.com/DOI-USGS/ISIS3/pull/6193)
+
 ## [10.1.0_RC1] - 2026-08-25
 
 ### Added
