@@ -3,7 +3,7 @@ import setuptools
 if __name__ == '__main__':
     setuptools.setup(
         name='isiscore',
-        version='10.0.0',
+        version='10.0.1',
         packages=['isiscore'],
         package_data={'':['isiscore.so']},
         zip_safe=False,  # Some OSes can not dynamically load an so from an egg (zipfile)
