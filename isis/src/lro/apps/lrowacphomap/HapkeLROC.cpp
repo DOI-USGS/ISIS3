@@ -21,6 +21,9 @@
  *   http://www.usgs.gov/privacy.html.
  */
 
+#include <array>
+#include <cmath>
+
 #include "Projection.h"
 #include "Camera.h"
 #include "HapkeLROC.h"
@@ -52,9 +55,6 @@ namespace Isis {
     
     m_paramMap = paramMap;
     m_paramProj = m_paramMap->projection();
-    m_currentMapSample = 0;
-    m_currentMapLine = 0;
-    m_currentMapIndex = 0;
 
     PvlObject phoModel = pvl.findObject("PhotometricModel");
     m_iRef = phoModel.findKeyword("Incref")[0].toDouble(); //  Incidence refernce angle
@@ -72,15 +72,25 @@ namespace Isis {
 
     PvlKeyword paramBandNames = m_paramMap->label()->findGroup("BandBin", Pvl::Traverse).findKeyword("Name");
 
+    // Index (into m_bandParameters) of the Parameters group bound to each cube band, -1 if none
+    m_bandParameterIndex.assign(center.size() + 1, -1);
+
     // Now go through the Groups looking for all the band parameters
     for (int i = 0; i < phoModel.groups(); i++) {
       if (phoModel.group(i).isNamed("Parameters")) {
         PvlGroup paramGroup = phoModel.group(i);
         HapkeLROC::Parameters parms;
 
-        parms.bandBinCenter = paramGroup.findKeyword("BandBinCenter")[0].toDouble();
+        parms.bandBinCenter = toDouble(paramGroup.findKeyword("BandBinCenter")[0]);
+
+        // Compare wavelengths numerically (e.g. 415 matches 415.0), as the lrowacpho
+        // and lronacpho photometric models do
+        double tolerance = 1.0E-6;
+        if (paramGroup.hasKeyword("BandBinCenterTolerance")) {
+          tolerance = fabs(toDouble(paramGroup.findKeyword("BandBinCenterTolerance")[0]));
+        }
         for (int j = 0; j < center.size(); j++) {
-          if (center[j] == paramGroup.findKeyword("BandBinCenter")[0]) {
+          if (fabs(toDouble(center[j]) - parms.bandBinCenter) <= tolerance) {
             parms.band = j + 1;
           }
         }
@@ -92,7 +102,33 @@ namespace Isis {
           parms.values.push_back(0.0);
         }
 
+        // Groups for filters that are not in the input cube are not used
+        if (parms.band != -1) {
+          int existing = m_bandParameterIndex[parms.band];
+          if (existing != -1) {
+            QString msg = "Multiple Parameters groups in the photometric model match band ["
+                          + toString(parms.band) + "] (BandBin Center ["
+                          + center[parms.band - 1] + "]) of the input cube. Found "
+                          "Parameters groups with BandBinCenter ["
+                          + toString(m_bandParameters[existing].bandBinCenter) + "] and ["
+                          + toString(parms.bandBinCenter) + "].";
+            throw IException(IException::User, msg, _FILEINFO_);
+          }
+          m_bandParameterIndex[parms.band] = (int) m_bandParameters.size();
+        }
+
         m_bandParameters.push_back(parms);
+      }
+    }
+
+    // Every band of the input cube must have its own parameters
+    for (int band = 1; band <= cube.bandCount(); band++) {
+      if (band >= (int) m_bandParameterIndex.size() || m_bandParameterIndex[band] == -1) {
+        QString bandCenter = (band <= center.size()) ? center[band - 1] : QString("none");
+        QString msg = "No Parameters group in the photometric model has a BandBinCenter "
+                      "matching band [" + toString(band) + "] (BandBin Center ["
+                      + bandCenter + "]) of the input cube.";
+        throw IException(IException::User, msg, _FILEINFO_);
       }
     }
 
@@ -106,6 +142,7 @@ namespace Isis {
     m_oldPhase = -9999;
     m_oldIncidence = -9999;
     m_oldEmission = -9999;
+    m_oldParms.fill(Isis::Null);
 
     m_hfunc = "HG";
     if (phoModel.hasKeyword("Hfunc")) {
@@ -208,14 +245,13 @@ namespace Isis {
       return 0.0;
     }
 
-    // If the line and sample of the parameter map are different
-    //   we need to update the parameters
-    if (m_currentMapSample != intSamp || m_currentMapLine != intLine) {
-      m_currentMapSample = intSamp;
-      m_currentMapLine = intLine;
-      m_currentMapIndex = 0;
+    HapkeLROC::Parameters &parms = m_bandParameters[parameterIndex(band)];
+
+    // Each band's parameters remember the parameter map location they were
+    //   loaded for, so switching bands never reuses another band's values
+    if (parms.mapSample != intSamp || parms.mapLine != intLine) {
       // read the data for that line/sample into a brick buffer
-      int paramBrickIndex = (intLine - 1) * m_paramMap->sampleCount() + intSamp;
+      int paramBrickIndex = (intLine - 1) * m_paramMap->sampleCount() + (intSamp - 1);
 
       // if this brick doesn't exist, create it
       if (m_paramBricks[paramBrickIndex] == NULL) {
@@ -229,30 +265,33 @@ namespace Isis {
       Brick &b = *m_paramBricks[paramBrickIndex];
 
       // And for each parameter, copy the appropriate value
-      for (unsigned int p = 0; p < m_bandParameters.size(); p++) {
-        HapkeLROC::Parameters &parms = m_bandParameters[p];
-
-        if (parms.band == band) {
-          m_currentMapIndex = p;
-          for (unsigned int v = 0; v < parms.values.size(); v++) {
-            parms.values[v] = b[parms.mapBands[v]];
-            if (IsSpecial(parms.values[v])) {
-              return Isis::Null;
-            }
-          }
-          
-          parms.phoStd = photometry(parms, m_iRef, m_eRef, m_gRef);
+      parms.valid = true;
+      for (unsigned int v = 0; v < parms.values.size(); v++) {
+        parms.values[v] = b[parms.mapBands[v]];
+        if (IsSpecial(parms.values[v])) {
+          parms.valid = false;
+          break;
         }
       }
+
+      if (parms.valid) {
+        parms.phoStd = photometry(parms, m_iRef, m_eRef, m_gRef);
+      }
+      parms.mapSample = intSamp;
+      parms.mapLine = intLine;
     }
 
+    // Any special parameter value at this location makes the correction undefined
+    if (!parms.valid) {
+      return Isis::Null;
+    }
 
-    double ph = photometry(m_bandParameters[m_currentMapIndex], i, e, g);
+    double ph = photometry(parms, i, e, g);
     if (!normalized()) {
       return ph;
     }
 
-    return m_bandParameters[m_currentMapIndex].phoStd / ph;
+    return parms.phoStd / ph;
   }
 
 
@@ -291,13 +330,17 @@ namespace Isis {
     double theta = parms["THETA"]; // Theta
     double phi = parms["PHI"]; // phi
 
-    if (m_oldPhase == g && m_oldIncidence == i && m_oldEmission == e) {
+    // The cached result is only valid for the same angles and the same named parameters
+    std::array<double, 9> namedParms = {w, b, c, bc0, hc, bs0, hs, theta, phi};
+    if (m_oldPhase == g && m_oldIncidence == i && m_oldEmission == e
+        && m_oldParms == namedParms) {
       return m_result;
     }
 
     m_oldPhase = g;
     m_oldIncidence = i;
     m_oldEmission = e;
+    m_oldParms = namedParms;
 
     double invPI = 1.0 / PI;
 
@@ -592,6 +635,25 @@ namespace Isis {
     m_result = k * (w / 4.0) * (mu0e / (mu0e + mue)) * (pg * (1.0 + bs0*bsg) + mie) * (1.0 + bc0*bcg) * s;
 
     return m_result;
+  }
+
+
+  /**
+   * @brief Return the index of the Parameters group bound to a cube band
+   *
+   * @param band  Band number in cube (actually is band index)
+   *
+   * @return int Index into m_bandParameters
+   */
+  int HapkeLROC::parameterIndex(int band) const {
+    if (band < 1 || band >= (int) m_bandParameterIndex.size()
+        || m_bandParameterIndex[band] == -1) {
+      QString msg = "No photometric parameters are available for band [" + toString(band)
+                    + "] of the input cube.";
+      throw IException(IException::Programmer, msg, _FILEINFO_);
+    }
+
+    return m_bandParameterIndex[band];
   }
 
 

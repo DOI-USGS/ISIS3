@@ -23,6 +23,8 @@
  *   http://www.usgs.gov/privacy.html.
  */
 
+#include <array>
+
 #include "PhotometricFunction.h"
 
 namespace Isis {
@@ -68,7 +70,6 @@ namespace Isis {
 
       Cube *m_paramMap;
       mutable Projection *m_paramProj;
-      mutable int m_currentMapSample, m_currentMapLine, m_currentMapIndex;
 
       mutable Brick **m_paramBricks;
       int m_paramBrickCount;
@@ -78,6 +79,7 @@ namespace Isis {
       mutable double m_oldPhase;
       mutable double m_oldIncidence;
       mutable double m_oldEmission;
+      mutable std::array<double, 9> m_oldParms; // W, B, C, BCO, HC, BSO, HS, THETA, PHI of m_result
       mutable double m_photoCot2t;
       mutable double m_photoCott;
       mutable double m_photoTant;
@@ -97,8 +99,8 @@ namespace Isis {
       class Parameters {
         public:
           Parameters() 
-            : band(1), bandBinCenter(0.0), mapBands(), 
-            names(), phoStd(0.0), values() {}
+            : band(-1), bandBinCenter(0.0), mapBands(),
+            names(), phoStd(0.0), values(), mapSample(0), mapLine(0), valid(false) {}
 
           ~Parameters() {}
 
@@ -113,15 +115,20 @@ namespace Isis {
             throw IException(Isis::IException::User, msg, _FILEINFO_);
           }
 
-          int band; // band number
+          int band; // band number, -1 if no band of the input cube matches
           double bandBinCenter; // center wavelength
           std::vector<int> mapBands; // parameter bands
           std::vector<QString> names; // parameter names
           double phoStd; // computed photometric std
           std::vector<double> values; // parameter values
+          int mapSample; // parameter map sample values were loaded from, 0 if none
+          int mapLine; // parameter map line values were loaded from, 0 if none
+          bool valid; // false if any value at mapSample, mapLine is special
       };
 
       mutable std::vector<Parameters> m_bandParameters; // Parameters for each band
+      std::vector<int> m_bandParameterIndex; // m_bandParameters index for each band, -1 if none
+      int parameterIndex(int band) const;
       double photometry(const Parameters &parms, double i, double e, double g) const;
   };
 

@@ -30,6 +30,8 @@
       </pre>
     <p>
       The PVL file (<i>phoalgo</i>) contains the algorithm name, reference values for normalization, and a Parameters group to define the parameter bands from the parameter cube to use.
+      For the HapkeLROC algorithm, each band of the input cube uses the Parameters group whose BandBinCenter matches the band's BandBin Center (within the group's
+      optional BandBinCenterTolerance, default 1.0E-6). Groups for filters that are not in the input cube are ignored, and an error is reported if an input band matches no Parameters group or more than one.
       <pre>
   <b>Example:</b>
 
@@ -275,6 +277,10 @@
     <change name="Cordell Michaud" date="2024-04-02">
       Added new default for PHOALGO.
       Added new default for PHOPARCUBE.
+    </change>
+    <change name="Nikhil Reddy Donapati" date="2026-12-03">
+      Fixed HapkeLROC using another filter's photometric parameters when the PHOALGO file has
+      several Parameters groups. Each input band must now match exactly one Parameters group.
     </change>
   </history>
 
