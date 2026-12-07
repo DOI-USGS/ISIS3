@@ -69,7 +69,7 @@ namespace Isis {
     // Priority
     p.SetImageOverlay(overlay);
 
-    if (ui.GetString("CREATE") == "YES") {
+    if (ui.GetBoolean("CREATE")) {
       int ns = ui.GetInteger("NSAMPLES");
       int nl = ui.GetInteger("NLINES");
       int nb = ui.GetInteger("NBANDS");

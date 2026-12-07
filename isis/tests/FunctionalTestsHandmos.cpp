@@ -399,3 +399,75 @@ TEST_F(HandmosTest, FunctionalTestHandmosMultipleInputsCreateMosaic) {
 
   output.close();
 }
+
+TEST_F(HandmosTest, FunctionalTestHandmosCreateAcceptsBooleanValues) {
+  QString inputCube = tempDir.path() + "/input.cub";
+  createTestCube(inputCube, 10, 10, 1, 100.0);
+
+  QString createdMosaic = tempDir.path() + "/createTrue.cub";
+  QVector<QString> createArgs = {
+    "from=" + inputCube,
+    "mosaic=" + createdMosaic,
+    "create=true",
+    "nsamples=20",
+    "nlines=15",
+    "nbands=1"
+  };
+  UserInterface createUi(APP_XML, createArgs);
+  handmos(createUi);
+
+  Cube created(createdMosaic);
+  EXPECT_EQ(created.sampleCount(), 20);
+  EXPECT_EQ(created.lineCount(), 15);
+  EXPECT_EQ(created.bandCount(), 1);
+  created.close();
+
+  // create=false places the input into the existing mosaic without recreating it
+  QVector<QString> existingArgs = {
+    "from=" + inputCube,
+    "mosaic=" + createdMosaic,
+    "create=false",
+    "outsample=11",
+    "outline=6"
+  };
+  UserInterface existingUi(APP_XML, existingArgs);
+  handmos(existingUi);
+
+  Cube existing(createdMosaic);
+  EXPECT_EQ(existing.sampleCount(), 20);
+  EXPECT_EQ(existing.lineCount(), 15);
+
+  LineManager line(existing);
+
+  // First placement (samples 1-10, lines 1-10) is still there
+  line.SetLine(5, 1);
+  existing.read(line);
+  EXPECT_DOUBLE_EQ(line[4], 100.0);
+
+  // Second placement (samples 11-20, lines 6-15)
+  line.SetLine(12, 1);
+  existing.read(line);
+  EXPECT_DOUBLE_EQ(line[15], 100.0);
+
+  existing.close();
+}
+
+TEST_F(HandmosTest, FunctionalTestHandmosCreateRequiresSize) {
+  QString inputCube = tempDir.path() + "/input.cub";
+  createTestCube(inputCube, 10, 10, 1, 100.0);
+
+  QVector<QString> args = {
+    "from=" + inputCube,
+    "mosaic=" + tempDir.path() + "/noSize.cub",
+    "create=true"
+  };
+
+  try {
+    UserInterface ui(APP_XML, args);
+    handmos(ui);
+    FAIL() << "Expected an exception when CREATE is true without a mosaic size";
+  }
+  catch (IException &e) {
+    EXPECT_TRUE(e.toString().contains("NSAMPLES")) << e.toString().toStdString();
+  }
+}
