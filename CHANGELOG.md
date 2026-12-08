@@ -47,6 +47,22 @@ then run the `towncrier` utility to compile the change fragments into a chagelog
 
 <!-- towncrier release notes start -->
 
+## [10.0.1_LTS] - 2026-12-04
+
+### Fixed
+
+- Fix GUI closing after clicking Ok from the Exception dialog ([#6128](https://github.com/DOI-USGS/ISIS3/issues/6128))
+- Clean up reading and write blobs to geotiffs ([#6129](https://github.com/DOI-USGS/ISIS3/issues/6129))
+- Improved spiceinit web error reporting where SpiceClient now parses JSON error responses ({"body": {"error": ...}}) from the spiceserver and surfaces the reported cause instead of discarding it behind a generic message. ([#6137](https://github.com/DOI-USGS/ISIS3/issues/6137))
+- Fixed generating LongitudeDirection from OGRSpatialReference, sometimes the name can be Geodetic Longitude rather than just Longitude ([#6142](https://github.com/DOI-USGS/ISIS3/issues/6142))
+- Fixed TIFF mask file conflicts when overwriting files with different band counts. ([#6145](https://github.com/DOI-USGS/ISIS3/issues/6145))
+- Fixed extracting keywords from geotiffs using `getkey` ([#6146](https://github.com/DOI-USGS/ISIS3/issues/6146))
+- Fixed `cam2map`'s USEPROJ option writing the misspelled `EquitorialRadius` keyword instead of `EquatorialRadius`, which caused the camera's default target radius to silently override the user-requested ellipsoid radius. ([#6155](https://github.com/DOI-USGS/ISIS3/issues/6155))
+- Fixed CameraMap classes cleaning up pointers when a constructing child class throws an exception ([#6159](https://github.com/DOI-USGS/ISIS3/issues/6159))
+- Fixed memory leaks in ISIS gui construction caused by not freeing returned strings from `XMLString::transcode` ([#6167](https://github.com/DOI-USGS/ISIS3/issues/6167))
+- Fixed `phocube` so that the band names of `LOCALEMISSION`, `LOCALINCIDENCE`, `LOCALNORMAL`, `SLOPE` and `LOCALTIME` in the BandBin group match the order in which the bands are written. `Local Solar Time` is now listed after `Sun Illumination Mask` and `Surface Oblique Detector Resolution`. ([#6176](https://github.com/DOI-USGS/ISIS3/issues/6176))
+
+
 ## [10.0.0_LTS] - 2026-08-26
 
 ### Fixed
