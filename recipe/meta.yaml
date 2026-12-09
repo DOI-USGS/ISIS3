@@ -87,7 +87,7 @@ requirements:
    - libxml2
    - make
    - mesalib
-   - mkl=2025.3.1                # [linux x86_64]
+   - mkl=2025.3.1                # [linux and x86_64]
    - mysql
    - mysql-connector-c           # [not (osx and arm64)]
    - nanoflann >=1.4.2,<1.5
@@ -156,7 +156,7 @@ requirements:
   - {{ pin_compatible('libpng') }}
   - libtiff
   - mesalib
-  - {{ pin_compatible('mkl', min_pin='x', max_pin='x.x') }}  # [linux x86_64]
+  - {{ pin_compatible('mkl', min_pin='x', max_pin='x.x') }}  # [linux and x86_64]
   - mysql
   - nanoflann >=1.4.2,<1.5
   - nlohmann_json
