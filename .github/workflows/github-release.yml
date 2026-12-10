@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-          os: [ubuntu-latest, macos-15, macos-15-intel]
+          os: [ubuntu-22.04-latest, ubuntu-22.04-arm, macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
 
     outputs:
@@ -60,9 +60,9 @@ jobs:
           if [[ "$ISIS_VERSION" =~ .*_RC[0-9]$ ]]; then 
             conda build . -c usgs-astrogeology -c conda-forge --override-channels --user usgs-astrogeology --label RC
           elif [[ "$ISIS_VERSION" =~ .*_LTS$ ]]; then 
-            conda build . -c usgs-astrogeology -c conda-forge --override-channels --user usgs-astrogeology --label LTS
-          else 
             conda build . -c usgs-astrogeology -c conda-forge --override-channels --user usgs-astrogeology --label LTS --label main
+          else 
+            conda build . -c usgs-astrogeology -c conda-forge --override-channels --user usgs-astrogeology --label main
           fi
 
   
