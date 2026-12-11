@@ -1,7 +1,7 @@
 name: Github Actions - Build Anaconda Release
 
 env:
-  ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_TOKEN }} 
+  ANACONDA_AUTH_API_KEY: ${{ secrets.ANACONDA_TOKEN }} 
   ENCRYPTION_KEY: ${{ secrets.KDU_ENC_KEY }}
 
 on:
