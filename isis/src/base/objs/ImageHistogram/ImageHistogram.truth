@@ -189,16 +189,16 @@ Histogram(icube,1) UnsignedWord
 
 Stats Range:            (-1.00009e+20,1.0004e+20)
 Bin Range:              (-1.00009e+20,1.0004e+20)
-Average:               3.33468e+19
-Std Deviation:         5.35272e+19
-Variance:              2.86516e+39
+Average:               1.14471e+15
+Std Deviation:         3.10107e+19
+Variance:              9.61663e+38
 Median:                1.52627e+15
 Mode:                  1.52627e+15
-Skew:                  1.86888
+Skew:                  -3.69133e-05
 Percent(0.5):          -1e+20
-Percent(99.5):         1.0004e+20
+Percent(99.5):         1e+20
 Minimum:               -1e+20
-Maximum:               1.0004e+20
+Maximum:               1e+20
 # Bins:                65536
 BinWidth:              3.05255e+15
 MaxBinCount:           5292
@@ -208,21 +208,21 @@ MaxBinCount:           5292
 ++++++++++++++++++ Statistics Counters ++++++++++++++++++
 
 Total pixels:          15876
-Valid pixels:          10584
+Valid pixels:          7056
 Over Range pixels:     0
 Under Range pixels:    0
 Null pixels:           1764
 Lis pixels:            1764
-His pixels:            0
+His pixels:            1764
 Lrs pixels:            1764
-Hrs pixels:            0
+Hrs pixels:            1764
 Out of range pixels:   0
 Minimum:               -1e+20
-Maximum:               1.0004e+20
+Maximum:               1e+20
 Valid Minimum:         -1.00009e+20
 Valid Maximum:         1.0004e+20
-Sum:                   3.52943e+23
-Sum Square:            4.20915e+43
+Sum:                   8.07705e+18
+Sum Square:            6.78453e+42
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Resetting bin range to (70,110)
