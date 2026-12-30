@@ -1,0 +1,13 @@
+Object = InstrumentAddendum
+  Group = Selection
+    Match = ("Instrument","InstrumentId","MOC-NA")
+    File  = ("mgs", "kernels/iak/mocAddendum???.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","MOC-WA")
+    File  = ("mgs", "kernels/iak/mocAddendum???.ti")
+  EndGroup
+
+EndObject
+

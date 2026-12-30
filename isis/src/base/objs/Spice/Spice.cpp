@@ -6,6 +6,8 @@ find files of those names at the top level of this repository. **/
 /* SPDX-License-Identifier: CC0-1.0 */
 #include "Spice.h"
 
+#include "DataAudit.h"
+
 #include <cfloat>
 #include <iomanip>
 
@@ -105,6 +107,21 @@ namespace Isis {
           m_usingAle = true;
 
           isdInit(cube, lab, isd);
+          if (DataAudit::kernelAuditEnabled()) {
+            QStringList aleFiles;
+            for (int k = 0; k < kernels.keywords(); k++) {
+              for (int v = 0; v < kernels[k].size(); v++) {
+                aleFiles.append(FileName(kernels[k][v]).expanded());
+              }
+            }
+            DataAudit::aleKernels(aleFiles);
+            try {
+              DataAudit::cacheWindow(cacheStartTime().Et(), cacheEndTime().Et());
+            }
+            catch (IException &) {
+              // no cache for this camera; nothing to record
+            }
+          }
         }
         catch(...) {
           init(cube, lab, !hasTables);
@@ -825,6 +842,7 @@ namespace Isis {
       }
       QString fileName = file.expanded();
       SpiceQL::load(fileName.toLatin1().data());
+      DataAudit::kernelLoaded(fileName);
       m_kernels->push_back(key[i]);
     }
 
@@ -991,6 +1009,7 @@ namespace Isis {
       throw IException(IException::Programmer, msg, _FILEINFO_);
     }
 
+    DataAudit::cacheWindow(startTime.Et() - *m_startTimePadding, endTime.Et() + *m_endTimePadding);
     if (cacheSize == 1 && (*m_startTimePadding != 0 || *m_endTimePadding != 0)) {
       QString msg = "This instrument does not support time padding";
       throw IException(IException::User, msg, _FILEINFO_);

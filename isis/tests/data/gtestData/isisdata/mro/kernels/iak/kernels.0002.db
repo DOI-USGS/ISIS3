@@ -1,0 +1,19 @@
+Object = InstrumentAddendum
+  Group = Selection
+    Match = ("Instrument","InstrumentId","HIRISE")
+    File  = ("mro", "kernels/iak/hiriseAddendum???.ti")
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","CTX")
+    File = ("mro","kernels/iak/mroctxAddendum???.ti")
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","Marci")
+    File = ("mro","kernels/iak/marciAddendum???.ti")
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","CRISM")
+    File = ("mro","kernels/iak/crismAddendum???.ti")
+  EndGroup
+EndObject
+

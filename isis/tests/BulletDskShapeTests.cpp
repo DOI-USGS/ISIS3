@@ -20,21 +20,23 @@ TEST(BulletDskShapeTests, SingleSegment) {
   QString dskfile("$ISISTESTDATA/isis/src/base/unitTestData/hay_a_amica_5_itokawashape_v1_0_64q.bds");
 
   BulletDskShape itokawaShape(dskfile);
+  // The gtest data tree holds a 1154-vertex resampling of the Itokawa model
+  // (same descriptor); the full model has 25350 vertices and 49152 plates.
   EXPECT_PRED_FORMAT2( AssertQStringsEqual, itokawaShape.name(), dskfile);
-  EXPECT_DOUBLE_EQ(itokawaShape.maximumDistance(), 0.68395571742620886);
+  EXPECT_DOUBLE_EQ(itokawaShape.maximumDistance(), 0.67822089061336455);
   EXPECT_TRUE((bool) itokawaShape.body());
-  EXPECT_EQ(itokawaShape.getNumTriangles(), 49152);
-  EXPECT_EQ(itokawaShape.getNumVertices(), 25350);
+  EXPECT_EQ(itokawaShape.getNumTriangles(), 2304);
+  EXPECT_EQ(itokawaShape.getNumVertices(), 1154);
 
-  btMatrix3x3 truthTriangle(-0.15153, 0.08183, 0.07523,
-                            -0.05653, 0.08832, 0.08776,
-                             0.08183, 0.07523, -0.14726);
+  btMatrix3x3 truthTriangle(0, 0, -0.092852846087266405,
+                            -0.092852846087266405, 0.0113536013734305, 0,
+                            0, -0.092852846087266405, 0.0113536013734305);
   btMatrix3x3 triangle = itokawaShape.getTriangle(0);
   EXPECT_TRUE(triangle == truthTriangle);
 
-  btVector3 truthNormal(-0.0013612620999999992,
-                         0.024060550800000004,
-                        -0.0021415063999999989);
+  btVector3 truthNormal(0.0098047694915156646,
+                        0.009675865227368902,
+                        0.0086216510265055835);
   btVector3 normal = itokawaShape.getNormal(0);
   
   EXPECT_NEAR(normal.x(), truthNormal.x(), 1e-10);

@@ -1,0 +1,225 @@
+Object = SpacecraftPosition
+  RunTime = 2021-05-25T23:35:46
+
+  Group = Dependencies
+    LeapsecondKernel = $ISISDATA/osirisrex/kernels/lsk/naif0012.tls
+  End_Group
+
+  Group = Selection
+    Time = ("2016 SEP 09 07:00:00.000000 TDB",
+            "2017 DEC 01 00:00:00.000000 TDB")
+    File = $osirisrex/kernels/spk/orx_160909_171201_170830_od023_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 MAY 01 00:00:00.000000 TDB",
+            "2018 JUL 10 00:00:00.000000 TDB")
+    File = $osirisrex/kernels/spk/orx_170501_180710_171005_od027_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 SEP 23 12:00:00.000000 TDB",
+            "2018 JUL 10 00:00:00.000000 TDB")
+    File = $osirisrex/kernels/spk/orx_170923_180710_180125_od030_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 SEP 23 12:00:00.000000 TDB",
+            "2018 JUL 10 00:00:00.000000 TDB")
+    File = $osirisrex/kernels/spk/orx_170923_180710_180321_od031_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 MAR 01 00:00:00.000000 TDB",
+            "2018 DEC 01 00:00:00.000000 TDB")
+    File = $osirisrex/kernels/spk/orx_180301_181201_180921_od044_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 AUG 01 00:00:00.000000 TDB",
+            "2019 MAR 02 17:01:09.185401 TDB")
+    File = $osirisrex/kernels/spk/orx_180801_190302_181218_od077_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 DEC 03 17:30:00.000000 TDB",
+            "2019 MAR 02 17:01:09.185401 TDB")
+    File = $osirisrex/kernels/spk/orx_181203_190302_190104_od085_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 DEC 31 21:00:00.000000 TDB",
+            "2019 MAR 05 17:01:09.185445 TDB")
+    File = $osirisrex/kernels/spk/orx_181231_190305_190215_od099_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 FEB 01 00:00:00.000000 TDB",
+            "2019 MAR 27 17:01:09.185642 TDB")
+    File = $osirisrex/kernels/spk/orx_190201_190327_190315_od110_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAR 01 00:00:00.000000 TDB",
+            "2019 APR 24 17:01:09.185556 TDB")
+    File = $osirisrex/kernels/spk/orx_190301_190424_190412_od125_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 APR 01 00:00:00.000000 TDB",
+            "2019 MAY 22 17:01:09.185121 TDB")
+    File = $osirisrex/kernels/spk/orx_190401_190522_190508_od137_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 APR 26 00:00:00.000000 TDB",
+            "2019 JUN 05 17:01:09.184802 TDB")
+    File = $osirisrex/kernels/spk/orx_190426_190605_190522_od143_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAY 11 17:30:00.000000 TDB",
+            "2019 JUN 19 00:01:09.184458 TDB")
+    File = $osirisrex/kernels/spk/orx_190511_190619_190603_od148_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUN 01 17:30:00.000000 TDB",
+            "2019 JUN 25 17:01:09.184270 TDB")
+    File = $osirisrex/kernels/spk/orx_190601_190625_190614_od154_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUN 12 20:00:00.000000 TDB",
+            "2019 SEP 17 17:01:09.182422 TDB")
+    File = $osirisrex/kernels/spk/orx_190612_190917_190730_od170_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUL 12 20:00:00.000000 TDB",
+            "2019 SEP 17 17:01:09.182422 TDB")
+    File = $osirisrex/kernels/spk/orx_190712_190917_190814_od175_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 AUG 09 01:00:00.000000 TDB",
+            "2019 OCT 08 17:01:09.182345 TDB")
+    File = $osirisrex/kernels/spk/orx_190809_191008_190923_od182_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 AUG 09 01:00:00.000000 TDB",
+            "2019 OCT 15 17:01:09.182366 TDB")
+    File = $osirisrex/kernels/spk/orx_190809_191015_191004_od187_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 SEP 15 15:00:00.000000 TDB",
+            "2019 OCT 29 17:01:09.182481 TDB")
+    File = $osirisrex/kernels/spk/orx_190915_191029_191014_od191_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 OCT 01 00:00:00.000000 TDB",
+            "2019 NOV 05 17:01:09.182572 TDB")
+    File = $osirisrex/kernels/spk/orx_191001_191105_191021_od194_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 OCT 15 18:00:00.000000 TDB",
+            "2019 NOV 12 17:00:00.000000 TDB")
+    File = $osirisrex/kernels/spk/orx_191015_191112_191030_od198_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 OCT 27 02:00:00.000000 TDB",
+            "2020 JAN 01 00:00:00.000000 TDB")
+    File = $osirisrex/kernels/spk/orx_191027_200101_191104_od200_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 NOV 01 00:00:00.000000 TDB",
+            "2020 FEB 25 17:01:09.185314 TDB")
+    File = $osirisrex/kernels/spk/orx_191101_200225_200214_od223_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JAN 27 00:00:00.000000 TDB",
+            "2020 MAR 24 17:01:09.185633 TDB")
+    File = $osirisrex/kernels/spk/orx_200127_200324_200311_od232_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAR 05 00:00:00.000000 TDB",
+            "2020 APR 21 17:01:09.185577 TDB")
+    File = $osirisrex/kernels/spk/orx_200305_200421_200410_od239_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 APR 01 00:00:00.000000 TDB",
+            "2020 APR 18 17:01:09.184999 TDB")
+    File = $osirisrex/kernels/spk/orx_200401_200418_200418_od242_v2.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 APR 14 22:49:36.000000 TDB",
+            "2020 MAY 19 17:00:00.000000 TDB")
+    File = $osirisrex/kernels/spk/orx_200414_200519_200504_od248_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 APR 30 23:00:00.000000 TDB",
+            "2020 JUL 14 17:01:09.183724 TDB")
+    File = $osirisrex/kernels/spk/orx_200430_200714_200701_od263_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUN 16 20:00:00.000000 TDB",
+            "2020 AUG 11 17:01:09.183008 TDB")
+    File = $osirisrex/kernels/spk/orx_200616_200811_200727_od269_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUL 09 23:00:00.000000 TDB",
+            "2020 AUG 14 16:30:00.000000 TDB")
+    File = $osirisrex/kernels/spk/orx_200709_200814_200814_od276_v1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 AUG 11 22:30:58.000000 TDB",
+            "2020 SEP 08 17:01:09.182509 TDB")
+    File = $osirisrex/kernels/spk/orx_200811_200908_200828_od280_v1.bsp
+    Type = Reconstructed
+  End_Group
+End_Object
+End

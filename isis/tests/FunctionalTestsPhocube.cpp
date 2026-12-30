@@ -576,10 +576,12 @@ TEST(Phocube, FunctionalTestPhocubeSunIlluminationMask) {
 
   // verify statistics of SunIlluminationMask band
   std::unique_ptr<Histogram> hist (cube.histogram(1));
-  EXPECT_NEAR(hist->Average(), 0.159, .000001);
-  EXPECT_NEAR(hist->Sum(), 1590, .000001);
+  // Values for the 4610-vertex resampling of the Bennu global DSK in the
+  // gtest data tree (full 0.88 m model: average 0.159, sum 1590, std 0.3656943713503446).
+  EXPECT_NEAR(hist->Average(), 0.4435, .000001);
+  EXPECT_NEAR(hist->Sum(), 4435, .000001);
   EXPECT_EQ(hist->ValidPixels(), 10000);
-  EXPECT_NEAR(hist->StandardDeviation(), 0.3656943713503446, .000001);
+  EXPECT_NEAR(hist->StandardDeviation(), 0.49682233569287554, .000001);
 
   cube.close();
 }
@@ -633,10 +635,13 @@ TEST(Phocube, FunctionalTestPhocubeSurfaceObliqueDetectorResolution) {
 
   // verify statistics of SurfaceObliqueDetectorResolution band
   std::unique_ptr<Histogram> hist (cube.histogram(1));
-  EXPECT_NEAR(hist->Average(), 0.89422233675122265, .000001);
-  EXPECT_NEAR(hist->Sum(), 8942.223367512226, .000001);
+  // Values for the 4610-vertex resampling of the Bennu global DSK in the
+  // gtest data tree (full 0.88 m model: average 0.89422233675122265, sum 8942.223367512226,
+  // std 0.19152389132027792).
+  EXPECT_NEAR(hist->Average(), 0.90252018748521801, .000001);
+  EXPECT_NEAR(hist->Sum(), 9025.2018748521805, .000001);
   EXPECT_EQ(hist->ValidPixels(), 10000);
-  EXPECT_NEAR(hist->StandardDeviation(), 0.19152389132027792, .000001);
+  EXPECT_NEAR(hist->StandardDeviation(), 0.20171256705101823, .000001);
 
   cube.close();
 }

@@ -1,0 +1,207 @@
+#*****************************************************************************
+# 
+# General Description of VIKOFF.SAV file.
+#
+# This file contains the time dependent Dark Current values which will
+# be applied in the decalibration sequence for the VIKCAL program. 
+#
+# This file consists of a table of DARK CURRENT CORRECTION values 
+# applied to an image over the time of the mission encounter 
+# with a planetary system.  There are two types of DC correction
+# values in this table:
+#
+#  1) The Offset condition value (OFF) is dependent on camera state.
+#     Some vidicon cameras (the viking orbiter cameras) have
+#     a camera state (known as the Offset condition) when turned on
+#     will electronicly subtract a constant value for the Density values.
+#     The image label keyword CAMERA_STATE_3 determines if the OFF value
+#     in the table is to be used. If CAMERA_STATE_3=1 then the offset 
+#     condition is on and OFF=0 in the decalibration. If CAMERA_STATE_3=0
+#     then the offset condition is off and OFF is extracted from the 
+#     table.  This has the effect of always converting data to the
+#     offset conditon on.  For Voyager, there is no offset condition 
+#     state of the camera and there is only a zero entry in this field. 
+#     For some cameras in the Viking mission the offset condition value will
+#     drift slightly over time. This value when applied to the data
+#     will always convert the data to the camera state offset conditon
+#     on. 
+#
+#  2) During a mission encounter there will often be time dependent drift
+#     in the Dark current of a vidicon camera not dependent on 
+#     a camera state.  As well, the dark current low frequency spatial 
+#     shape can change slightly throughout the mission.
+#     A set of Dark current correction values exist to correct for
+#     for this time dependent drift. DC correction values in the table 
+#     are for principal points 1, 3, 5, 7, 9.  To correct for the
+#     low frequency change in the dark current an equation will fit
+#     the correction values at the 5 principal points. The equation
+#     is of the form:
+#
+#              OFF(i,j) = A*i + B*i*i + C*j + D*i*j + E
+#                                                       i=line number
+#                                                       j=sample number
+#     
+#
+# Each record consist of the following fields:
+#
+# Field  1- Columns  2 - 10  - Spacecraft computer clock count
+# Field  2- Columns 11 - 18  - OFF value used if CAMERA_STATE_3=0
+# Field  3- Columns 19 - 26  - Principal point 5 (PP5) OFFT DC value
+# Field  4- Columns 27 - 34  - difference between PP1 and PP5 (PP1-PP5)
+# Field  5- Columns 35 - 42  - difference between PP3 and PP5 (PP3-PP5)
+# Field  6- Columns 43 - 50  - difference between PP7 and PP5 (PP7-PP5)
+# Field  7- Columns 51 - 58  - difference between PP9 and PP5 (PP9-PP5)
+# 
+#
+# For each time dependent dark current table there is a header record 
+# defining the missson, spacecraft, calibration target, and camera 
+# for the table.  In addition there are line and sample positions for
+# each of the 5 principal points. The following fields are located in
+# the header reacord:
+#
+# Field  1- Columns   1 -  8   - Mission
+# Field  2- Columns   9 - 12   - Spacecraft number
+# Field  3- Columns  13 - 16   - Calibration target code
+# Field  4- Columns  17 - 20   - Camera
+# Field  5- Columns  21 - 30   - Line and sample position of principle point 1
+# Field  6- Columns  31 - 40   - Line and sample position of principle point 2
+# Field  7- Columns  41 - 50   - Line and sample position of principle point 3
+# Field  8- Columns  51 - 60   - Line and sample position of principle point 4
+# Field  9- Columns  61 - 70   - Line and sample position of principle point 5
+#
+#*******************************************************************************
+#
+#******************************************************************************
+# Define the table for VIKING cameras
+#
+# Special note concerning the location of pricipal points. In determining
+# the time dependent DC values for the 5 principal points, it was 
+# necessary to determine 100x100 pixel averages which did not contain
+# reseau positions and the geometric principal points could not be used.
+# Thus, we selected areas near the geometric principal points free of
+# reseaus. The 100X100 areas selected were centered at line and sample 
+# postions:
+# 
+# PP1  -   51,   51  PP3  -   61, 1151
+# PP5 -   530,  566  PP7 -   991,   51
+# PP9 -  1001, 1151
+#****************************************************************************
+#miss   crt tar cam line samp line samp line samp line samp line samp
+#CCCCCCCAAAABBBBCCCCLLLLLSSSSSLLLLLSSSSSLLLLLSSSSSLLLLLSSSSSLLLLLSSSSS
+VIKING  1       4      51   51   61 1151  530  556  991   51 1001 1151
+  00000000   -78.5    -0.9    -3.4    -1.2     0.4     5.5   !ORBIT:   10
+  26092329   -78.5    -0.9    -3.4    -1.2     0.4     5.5   !ORBIT:   10
+  26283223   -78.5    -0.5    -3.3    -1.1     0.4     5.2   !ORBIT:   20
+  26521811   -78.5    -0.2    -3.2    -1.1     0.4     5.0   !ORBIT:   30
+  26682783   -78.5     0.2    -3.1    -1.1     0.3     4.7   !ORBIT:   40
+  26884119   -78.5     0.5    -3.0    -1.0     0.3     4.4   !ORBIT:   50
+  27076000   -78.5     0.8    -2.9    -1.0     0.3     4.2   !ORBIT:   60
+  27280087   -78.5     1.2    -2.8    -1.0     0.3     3.9   !ORBIT:   70
+  27476971   -78.5     1.5    -2.7    -0.9     0.3     3.7   !ORBIT:   80
+  27656893   -78.5     1.8    -2.6    -0.9     0.3     3.5   !ORBIT:   90
+  27826485   -78.5     2.1    -2.5    -0.9     0.3     3.3   !ORBIT:  100
+  28040583   -78.5     2.4    -2.4    -0.8     0.3     3.0   !ORBIT:  110
+  28238615   -78.5     2.7    -2.3    -0.8     0.2     2.8   !ORBIT:  120
+  28436079   -78.5     3.0    -2.2    -0.8     0.2     2.7   !ORBIT:  130
+  29320957   -78.5     4.1    -1.8    -0.6     0.2     2.0   !ORBIT:  170
+  29400527   -78.5     4.4    -1.7    -0.6     0.2     1.8   !ORBIT:  180
+  29498985   -78.5     4.6    -1.6    -0.6     0.2     1.7   !ORBIT:  190
+  29854281   -78.5     4.9    -1.5    -0.5     0.2     1.6   !ORBIT:  200
+  30012511   -78.5     5.1    -1.4    -0.5     0.1     1.4   !ORBIT:  210
+  30202083   -78.5     5.3    -1.3    -0.5     0.1     1.3   !ORBIT:  220
+  30386385   -78.5     5.6    -1.3    -0.4     0.1     1.2   !ORBIT:  230
+  30608991   -78.5     5.8    -1.2    -0.4     0.1     1.1   !ORBIT:  240
+  30756575   -78.5     6.0    -1.1    -0.4     0.1     1.0   !ORBIT:  250
+  30977129   -78.5     6.2    -1.0    -0.4     0.1     0.9   !ORBIT:  260
+  31119459   -78.5     6.4    -0.9    -0.3     0.1     0.8   !ORBIT:  270
+  31298167   -78.5     6.6    -0.8    -0.3     0.1     0.7   !ORBIT:  280
+  31469025   -78.5     6.8    -0.7    -0.3     0.1     0.6   !ORBIT:  290
+  31675993   -78.5     7.0    -0.7    -0.2     0.1     0.5   !ORBIT:  300
+  31846355   -78.5     7.2    -0.6    -0.2     0.1     0.4   !ORBIT:  310
+  32034961   -78.5     7.4    -0.5    -0.2     0.0     0.4   !ORBIT:  320
+  32243719   -78.5     7.6    -0.4    -0.2     0.0     0.3   !ORBIT:  330
+  32450533   -78.5     7.8    -0.3    -0.1     0.0     0.2   !ORBIT:  340
+  32622073   -78.5     7.9    -0.3    -0.1     0.0     0.2   !ORBIT:  350
+  32814953   -78.5     8.1    -0.2    -0.1     0.0     0.1   !ORBIT:  360
+  32983875   -78.5     8.3    -0.1     0.0     0.0     0.1   !ORBIT:  370
+  33181819   -78.5     8.4     0.0     0.0     0.0     0.0   !ORBIT:  380
+  33379475   -78.5     8.6     0.0     0.0     0.0     0.0   !ORBIT:  390
+  33572941   -78.5     8.7     0.1     0.0     0.0    -0.1   !ORBIT:  400
+  33765663   -78.5     8.9     0.2     0.1     0.0    -0.1   !ORBIT:  410
+  33957535   -78.5     9.0     0.3     0.1     0.0    -0.1   !ORBIT:  420
+  34146299   -78.5     9.2     0.3     0.1     0.0    -0.2   !ORBIT:  430
+  34324417   -78.5     9.3     0.4     0.1     0.0    -0.2   !ORBIT:  440
+  34534061   -78.5     9.4     0.5     0.2     0.0    -0.2   !ORBIT:  450
+  34729139   -78.5     9.5     0.5     0.2     0.0    -0.3   !ORBIT:  460
+  34919739   -78.5     9.7     0.6     0.2     0.0    -0.3   !ORBIT:  470
+  35114995   -78.5     9.8     0.7     0.2     0.0    -0.3   !ORBIT:  480
+  35288549   -78.5     9.9     0.7     0.3    -0.1    -0.4   !ORBIT:  490
+  35505925   -78.5    10.0     0.8     0.3    -0.1    -0.4   !ORBIT:  500
+  35692937   -78.5    10.1     0.9     0.3    -0.1    -0.4   !ORBIT:  510
+  35883875   -78.5    10.2     0.9     0.3    -0.1    -0.4   !ORBIT:  520
+  36059111   -78.5    10.3     1.0     0.4    -0.1    -0.4   !ORBIT:  530
+  36288545   -78.5    10.4     1.1     0.4    -0.1    -0.5   !ORBIT:  540
+  36463661   -78.5    10.5     1.1     0.4    -0.1    -0.5   !ORBIT:  550
+  36673873   -78.5    10.6     1.2     0.4    -0.1    -0.5   !ORBIT:  560
+  36828059   -78.5    10.7     1.2     0.5    -0.1    -0.5   !ORBIT:  570
+  37039941   -78.5    10.8     1.3     0.5    -0.1    -0.5   !ORBIT:  580
+  37224111   -78.5    10.9     1.4     0.5    -0.1    -0.5   !ORBIT:  590
+  37407781   -78.5    10.9     1.4     0.5    -0.1    -0.6   !ORBIT:  600
+  37619621   -78.5    11.0     1.5     0.6    -0.1    -0.6   !ORBIT:  610
+  37812353   -78.5    11.1     1.5     0.6    -0.1    -0.6   !ORBIT:  620
+  38003677   -78.5    11.2     1.6     0.6    -0.1    -0.6   !ORBIT:  630
+  38196295   -78.5    11.2     1.6     0.6    -0.1    -0.6   !ORBIT:  640
+  38390437   -78.5    11.3     1.7     0.6    -0.1    -0.6   !ORBIT:  650
+  38562433   -78.5    11.4     1.7     0.7    -0.1    -0.6   !ORBIT:  660
+  38774247   -78.5    11.4     1.8     0.7    -0.1    -0.7   !ORBIT:  670
+  38947753   -78.5    11.5     1.8     0.7    -0.1    -0.7   !ORBIT:  680
+  39150999   -78.5    11.5     1.9     0.7    -0.1    -0.7   !ORBIT:  690
+  39352433   -78.5    11.6     1.9     0.7    -0.1    -0.7   !ORBIT:  700
+  39549353   -78.5    11.7     2.0     0.8    -0.1    -0.7   !ORBIT:  710
+  39718509   -78.5    11.7     2.0     0.8    -0.1    -0.7   !ORBIT:  720
+  39930283   -78.5    11.8     2.1     0.8    -0.1    -0.7   !ORBIT:  730
+  40139287   -78.5    11.8     2.1     0.8    -0.1    -0.8   !ORBIT:  740
+  40311555   -78.5    11.9     2.2     0.8    -0.1    -0.8   !ORBIT:  750
+  40508483   -78.5    11.9     2.2     0.9    -0.1    -0.8   !ORBIT:  760
+  40681813   -78.5    12.0     2.3     0.9    -0.1    -0.8   !ORBIT:  770
+  40892191   -78.5    12.0     2.3     0.9    -0.1    -0.8   !ORBIT:  780 
+  41086383   -78.5    12.0     2.3     0.9    -0.1    -0.9   !ORBIT:  790
+  41275587   -78.5    12.1     2.4     0.9    -0.1    -0.9   !ORBIT:  800
+  41470127   -78.5    12.1     2.4     1.0    -0.1    -0.9   !ORBIT:  810
+  41645217   -78.5    12.2     2.5     1.0    -0.1    -0.9   !ORBIT:  820
+  41857063   -78.5    12.2     2.5     1.0    -0.1    -0.9   !ORBIT:  830
+  42041745   -78.5    12.2     2.5     1.0    -0.1    -1.0   !ORBIT:  840
+  42222509   -78.5    12.3     2.6     1.0     0.0    -1.0   !ORBIT:  850
+  42434109   -78.5    12.3     2.6     1.0     0.0    -1.0   !ORBIT:  860
+  42626869   -78.5    12.3     2.6     1.1     0.0    -1.0   !ORBIT:  870
+  42819357   -78.5    12.4     2.7     1.1     0.0    -1.1   !ORBIT:  880
+  43012021   -78.5    12.4     2.7     1.1     0.0    -1.1   !ORBIT:  890
+  43147169   -78.5    12.4     2.7     1.1     0.0    -1.1   !ORBIT:  900
+  43405991   -78.5    12.5     2.8     1.1     0.0    -1.2   !ORBIT:  910
+  43604963   -78.5    12.5     2.8     1.1     0.0    -1.2   !ORBIT:  920
+  43783773   -78.5    12.5     2.8     1.2     0.0    -1.2   !ORBIT:  930
+  43863170   -78.5    12.6     2.9     1.2     0.0    -1.3   !ORBIT:  940
+  44180923   -78.5    12.6     2.9     1.2     0.0    -1.3   !ORBIT:  950
+  44400219   -78.5    12.6     2.9     1.2     0.0    -1.3   !ORBIT:  960
+  44660339   -78.5    12.7     3.0     1.2     0.0    -1.4   !ORBIT:  970
+  44799919   -78.5    12.7     3.0     1.2     0.0    -1.4   !ORBIT:  980
+  47637243   -78.5    13.2     3.3     1.4     0.1    -1.9   !ORBIT: 1120
+  47796567   -78.5    13.3     3.3     1.4     0.2    -1.9   !ORBIT: 1130
+  47995495   -78.5    13.3     3.3     1.4     0.2    -2.0   !ORBIT: 1140
+  48194217   -78.5    13.4     3.3     1.4     0.2    -2.0   !ORBIT: 1150
+  48392677   -78.5    13.4     3.3     1.5     0.2    -2.0   !ORBIT: 1160
+  48591103   -78.5    13.5     3.3     1.5     0.2    -2.1   !ORBIT: 1170
+  48789661   -78.5    13.5     3.3     1.5     0.2    -2.1   !ORBIT: 1180
+  48988383   -78.5    13.6     3.3     1.5     0.2    -2.1   !ORBIT: 1190
+  49187407   -78.5    13.6     3.3     1.5     0.2    -2.2   !ORBIT: 1200
+  49386723   -78.5    13.7     3.3     1.5     0.2    -2.2   !ORBIT: 1210
+  49585953   -78.5    13.7     3.4     1.5     0.3    -2.2   !ORBIT: 1220
+  49782283   -78.5    13.8     3.4     1.5     0.3    -2.3   !ORBIT: 1230
+  49956751   -78.5    13.9     3.4     1.5     0.3    -2.3   !ORBIT: 1240
+  50148019   -78.5    13.9     3.4     1.5     0.3    -2.3   !ORBIT: 1250
+  50359671   -78.5    14.0     3.4     1.5     0.3    -2.3   !ORBIT: 1260
+  50552103   -78.5    14.1     3.4     1.6     0.3    -2.3   !ORBIT: 1270
+  50744569   -78.5    14.1     3.4     1.6     0.3    -2.4   !ORBIT: 1280
+  50938167   -78.5    14.2     3.4     1.6     0.4    -2.4   !ORBIT: 1290
+  51167997   -78.5    14.3     3.4     1.6     0.4    -2.4   !ORBIT: 1300
+  99999999   -78.5    14.3     3.4     1.6     0.4    -2.4   !ORBIT: 9999

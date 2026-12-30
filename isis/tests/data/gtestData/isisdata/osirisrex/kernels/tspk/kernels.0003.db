@@ -1,0 +1,20 @@
+Object = TargetPosition
+  Group = Selection
+    Match = ("Instrument", "TargetName", "Bennu")
+    File = ("osirisrex", "kernels/tspk/de???.bsp")
+    File = ("osirisrex", "kernels/tspk/bennu_refdrmc_v?.bsp")
+    File = ("osirisrex", "kernels/tspk/sb-101955-76.bsp")
+    File = ("osirisrex", "kernels/pck/pck?????.tpc")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument", "TargetName", "Earth")
+    File = ("osirisrex", "kernels/tspk/de???.bsp")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument", "TargetName", "Moon")
+    File = ("osirisrex", "kernels/tspk/de421.bsp")
+  EndGroup
+
+EndObject

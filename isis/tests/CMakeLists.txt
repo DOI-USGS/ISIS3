@@ -49,4 +49,12 @@ add_executable(runISISTests
 target_link_libraries(runISISTests isis ${MISSION_LIBS} ${ALLLIBS} gmock_main)
 target_compile_definitions(runISISTests PRIVATE -D_SOURCE_PREFIX="${CMAKE_CURRENT_SOURCE_DIR}")
 
+# Most test files include these; compiling them once instead of in every test
+# file cuts the test compile time by about a third. For ccache to cache files
+# built with the PCH, set CCACHE_SLOPPINESS=pch_defines,time_macros (see
+# .github/workflows/gtests.yml); GCC also needs -fpch-preprocess.
+target_precompile_headers(runISISTests PRIVATE
+  <gtest/gtest.h> <gmock/gmock.h> <QString> <Pvl.h> "TestUtilities.h")
+target_compile_options(runISISTests PRIVATE $<$<CXX_COMPILER_ID:GNU>:-fpch-preprocess>)
+
 gtest_discover_tests(runISISTests WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tests PROPERTIES DISCOVERY_TIMEOUT 6000)

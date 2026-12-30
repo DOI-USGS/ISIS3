@@ -1,0 +1,210 @@
+#******************************************************************************
+# General Description of VIKCAL.SAV file. 
+#
+# The fields shown below are used to determine which set of calibration
+# files and constants to use in the decalibration sequence. There are 
+# fields intentionally left blank indicating that the field is not used
+# for the particular mission. The values in these fields are compared with
+# the KEYWORD label in the image file.
+# 
+#
+# Field   1- Columns  1 -  8  - MISSION
+# Field   2- Columns  9 - 12  - SPACECRAFT_NO
+# Field   3- Columns 13 - 16  - CAL_TARGET_CODE
+# Field   4- Columns 17 - 20  - CAMERA
+# Field   5- Columns 21 - 24  - WAVE_LENGTH
+# Field   6- Columns 25 - 28  - CAMERA_STATE_1
+# Field   7- Columns 29 - 32  - CAMERA_STATE_2
+# Field   8- Columns 33 - 36  - CAMERA_STATE_3
+# Field   9- Columns 34 - 40  - CAMERA_STATE_4
+# 
+# Given the Calibrations state of the camera from the fields shown above
+# use the data below in the decalibration.
+#
+# Field  10- Columns 41 - 50  - Omega Naught (with respect to a given
+#                               distance from the sun)
+# Field  11- Columns 51 - 60  - Standard distance from the SUN (in kilometers)
+# Field  12- Columns 61 - 65  - Gain Correction for given Camera state
+# Field  13- Columns 66 - 70  - Offset Correction for given Camera state
+# Field  14- Columns 71 - 75  - Delta exposure time 
+# Field  15- Columns 76 - 94  - Gain Correction file for given Camera state
+# Field  16- Columns 95 -113  - Offset Correction file for give Camera state
+# 
+# Note: 1 A.U. = 149,597,894 kilometers
+#*******************************************************************************
+#
+# VIKING MISSION field descriptions and use
+#
+# Field 1 -  MISSION         - VIKING
+# Field 2 -  SPACECRAFT_NO   - 1 or 2
+# Field 3 -  CAL_TARGET_CODE - (not used and is intentionally left blank)
+# Field 4 -  CAMERA          - 4, 6, 7, or 8 
+# Field 5 -  WAVE_LENGTH     - 2, 3, 4, 5, or 6
+# Field 6 -  CAMERA_STATE_1  - 1 (Describes light flood conditon)
+# Field 7 -  CAMERA_STATE_2  - 0 or 1 (Describes gain state of camera)
+# Field 8 -  CAMERA_STATE_3  - 0 or 1 (Describes DC offset stae of camera)
+# Field 9 -  CAMERA_STATE_4  - Camera state indicates extented mission
+#                              calibration files for camera 4 only
+#                              Because the dust spot on the VIKING cameras
+#                              changed postion during the extended mission
+#                              a new set of caliration files were required.
+#
+#
+# WAVE_LENGTH number vesus filter name
+# 
+# 1 = Blue, 2 = Minus Blue, 3 = Violet, 4 = Clear, 5 = Green, 6 = Red
+#
+# Camera sensitivites (Omega naught) used for the VIKING camera/filter 
+# combinations are extracted from the September 21, 1977 Viking Flight Team 
+# Memorandum to D. Elliott, from K. Klaasen, Subject: Latest VIS Camera 
+# Sensitivites. These values used instead of the values reported in
+# Klassen, Thorpe, Morabito (Inflight performance of the Viking visual
+# imaging subsystem.) in Applied Optics/Vol. 16, no. 12/December 1977
+# It is believed that the memo contains the most up-to-date values.
+#
+# The reported sensitivities are in DN/ms in the low gain state (7-bit)
+# for solar irradiance at 1.63 A.U. The values are mulitplied by 4 to
+# convert to high-gain, 8-bit camera system. The Values used (low-gain
+# 7-bit are as follows:
+#
+#              S/N4      S/N6      S/N7      S/N8
+# Blue         8.88      7.98      9.01      9.98
+# Minus Blue  14.62     15.35     17.84     17.74
+# Violet       3.82      4.06      4.95      3.54
+# Clear       22.59     22.95     26.47     25.07
+# Green       11.23     11.66     13.51     13.24
+# Red          4.14      4.42      5.00      5.06
+# 
+# When determining the Omega value for a image. The SOLAR_VECTOR
+# is used to determine the distance of the planet from the sun. 
+# the Omega Naught value in the table below is modified accordingly:
+#
+#   W1 = W0*((DIST0**2)/(DIST1**2))
+#
+#   W1 = Omega value used in the decalibration
+#   W0 = Omega naught value at standard distance from planet (1.63 AU)
+#   DIST1 = distance of planet from sun
+#   DIST0 = standard distance from planet, where W0 is assumed 
+#*******************************************************************************
+#miss   cft tar cam flt lfc gan off null  W0      DIST0     gan  off  delta-exp
+#CCCCCCCAAAABBBBCCCCDDDDEEEEFFFFGGGGHHHHIIIIIIIIIIDDDDDDDDDDJJJJJKKKKKPPPPPLLLLLLLLLLLMMMMMMMMMMMOOOOOOOOOOO
+VIKING  1       4   1   1   0   0   0    35.520    2.4384E08 2.0 -80. -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   1   1   1   0   0    35.520    2.4384E08 1.0 -80. -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   1   1   0   1   0    35.520    2.4384E08 2.0 00.0 -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   1   1   1   1   0    35.520    2.4384E08 1.0 00.0 -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   2   1   0   0   0    58.480    2.4384E08 2.0 -80. -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   2   1   1   0   0    58.480    2.4384E08 1.0 -80. -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   2   1   0   1   0    58.480    2.4384E08 2.0 00.0 -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   2   1   1   1   0    58.480    2.4384E08 1.0 00.0 -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   3   1   0   0   0    15.280    2.4384E08 2.0 -80. -.75 ca4vio.cal ca4off.cal
+VIKING  1       4   3   1   1   0   0    15.280    2.4384E08 1.0 -80. -.75 ca4vio.cal ca4off.cal
+VIKING  1       4   3   1   0   1   0    15.280    2.4384E08 2.0 00.0 -.75 ca4vio.cal ca4off.cal
+VIKING  1       4   3   1   1   1   0    15.280    2.4384E08 1.0 00.0 -.75 ca4vio.cal ca4off.cal
+VIKING  1       4   4   1   0   0   0    90.360    2.4384E08 2.0 -80. -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   4   1   1   0   0    90.360    2.4384E08 1.0 -80. -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   4   1   0   1   0    90.360    2.4384E08 2.0 00.0 -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   4   1   1   1   0    90.360    2.4384E08 1.0 00.0 -.75 ca4clr.cal ca4off.cal
+VIKING  1       4   5   1   0   0   0    44.920    2.4384E08 2.0 -80. -.75 ca4grn.cal ca4off.cal
+VIKING  1       4   5   1   1   0   0    44.920    2.4384E08 1.0 -80. -.75 ca4grn.cal ca4off.cal
+VIKING  1       4   5   1   0   1   0    44.920    2.4384E08 2.0 00.0 -.75 ca4grn.cal ca4off.cal
+VIKING  1       4   5   1   1   1   0    44.920    2.4384E08 1.0 00.0 -.75 ca4grn.cal ca4off.cal
+VIKING  1       4   6   1   0   0   0    16.560    2.4384E08 2.0 -80. -.75 ca4red.cal ca4off.cal
+VIKING  1       4   6   1   1   0   0    16.560    2.4384E08 1.0 -80. -.75 ca4red.cal ca4off.cal
+VIKING  1       4   6   1   0   1   0    16.560    2.4384E08 2.0 00.0 -.75 ca4red.cal ca4off.cal
+VIKING  1       4   6   1   1   1   0    16.560    2.4384E08 1.0 00.0 -.75 ca4red.cal ca4off.cal
+VIKING  1       4   1   1   0   0   1    35.520    2.4384E08 2.0 -80. -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   1   1   1   0   1    35.520    2.4384E08 1.0 -80. -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   1   1   0   1   1    35.520    2.4384E08 2.0 00.0 -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   1   1   1   1   1    35.520    2.4384E08 1.0 00.0 -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   2   1   0   0   1    58.480    2.4384E08 2.0 -80. -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   2   1   1   0   1    58.480    2.4384E08 1.0 -80. -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   2   1   0   1   1    58.480    2.4384E08 2.0 00.0 -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   2   1   1   1   1    58.480    2.4384E08 1.0 00.0 -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   3   1   0   0   1    15.280    2.4384E08 2.0 -80. -.75 cs4vio.cal ca4off.cal
+VIKING  1       4   3   1   1   0   1    15.280    2.4384E08 1.0 -80. -.75 cs4vio.cal ca4off.cal
+VIKING  1       4   3   1   0   1   1    15.280    2.4384E08 2.0 00.0 -.75 cs4vio.cal ca4off.cal
+VIKING  1       4   3   1   1   1   1    15.280    2.4384E08 1.0 00.0 -.75 cs4vio.cal ca4off.cal
+VIKING  1       4   4   1   0   0   1    90.360    2.4384E08 2.0 -80. -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   4   1   1   0   1    90.360    2.4384E08 1.0 -80. -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   4   1   0   1   1    90.360    2.4384E08 2.0 00.0 -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   4   1   1   1   1    90.360    2.4384E08 1.0 00.0 -.75 cs4clr.cal ca4off.cal
+VIKING  1       4   5   1   0   0   1    44.920    2.4384E08 2.0 -80. -.75 cs4grn.cal ca4off.cal
+VIKING  1       4   5   1   1   0   1    44.920    2.4384E08 1.0 -80. -.75 cs4grn.cal ca4off.cal
+VIKING  1       4   5   1   0   1   1    44.920    2.4384E08 2.0 00.0 -.75 cs4grn.cal ca4off.cal
+VIKING  1       4   5   1   1   1   1    44.920    2.4384E08 1.0 00.0 -.75 cs4grn.cal ca4off.cal
+VIKING  1       4   6   1   0   0   1    16.560    2.4384E08 2.0 -80. -.75 cs4red.cal ca4off.cal
+VIKING  1       4   6   1   1   0   1    16.560    2.4384E08 1.0 -80. -.75 cs4red.cal ca4off.cal
+VIKING  1       4   6   1   0   1   1    16.560    2.4384E08 2.0 00.0 -.75 cs4red.cal ca4off.cal
+VIKING  1       4   6   1   1   1   1    16.560    2.4384E08 1.0 00.0 -.75 cs4red.cal ca4off.cal
+VIKING  1       7   1   1   0   0   0    36.040    2.4384E08 2.0 -108. -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   1   1   1   0   0    36.040    2.4384E08 1.0 -108 -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   1   1   0   1   0    36.040    2.4384E08 2.0 00.0 -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   1   1   1   1   0    36.040    2.4384E08 1.0 00.0 -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   2   1   0   0   0    71.360    2.4384E08 2.0 -108. -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   2   1   1   0   0    71.360    2.4384E08 1.0 -108. -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   2   1   0   1   0    71.360    2.4384E08 2.0 00.0 -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   2   1   1   1   0    71.360    2.4384E08 1.0 00.0 -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   3   1   0   0   0    19.800    2.4384E08 2.0 -108. -.85 ca7vio.cal ca7off.cal
+VIKING  1       7   3   1   1   0   0    19.800    2.4384E08 1.0 -108. -.85 ca7vio.cal ca7off.cal
+VIKING  1       7   3   1   0   1   0    19.800    2.4384E08 2.0 00.0 -.85 ca7vio.cal ca7off.cal
+VIKING  1       7   3   1   1   1   0    19.800    2.4384E08 1.0 00.0 -.85 ca7vio.cal ca7off.cal
+VIKING  1       7   4   1   0   0   0    105.88    2.4384E08 2.0 -108. -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   4   1   1   0   0    105.88    2.4384E08 1.0 -108. -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   4   1   0   1   0    105.88    2.4384E08 2.0 00.0 -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   4   1   1   1   0    105.88    2.4384E08 1.0 00.0 -.85 ca7clr.cal ca7off.cal
+VIKING  1       7   5   1   0   0   0    54.040    2.4384E08 2.0 -108. -.85 ca7grn.cal ca7off.cal
+VIKING  1       7   5   1   1   0   0    54.040    2.4384E08 1.0 -108. -.85 ca7grn.cal ca7off.cal
+VIKING  1       7   5   1   0   1   0    54.040    2.4384E08 2.0 00.0 -.85 ca7grn.cal ca7off.cal
+VIKING  1       7   5   1   1   1   0    54.040    2.4384E08 1.0 00.0 -.85 ca7grn.cal ca7off.cal
+VIKING  1       7   6   1   0   0   0    20.000    2.4384E08 2.0 -108. -.85 ca7red.cal ca7off.cal
+VIKING  1       7   6   1   1   0   0    20.000    2.4384E08 1.0 -108. -.85 ca7red.cal ca7off.cal
+VIKING  1       7   6   1   0   1   0    20.000    2.4384E08 2.0 00.0 -.85 ca7red.cal ca7off.cal
+VIKING  1       7   6   1   1   1   0    20.000    2.4384E08 1.0 00.0 -.85 ca7red.cal ca7off.cal
+VIKING  2       6   1   1   0   0   0    31.920    2.4384E08 2.0 -88. -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   1   1   1   0   0    31.920    2.4384E08 1.0 -88. -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   1   1   0   1   0    31.920    2.4384E08 2.0 00.0 -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   1   1   1   1   0    31.920    2.4384E08 1.0 00.0 -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   2   1   0   0   0    61.440    2.4384E08 2.0 -88. -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   2   1   1   0   0    61.440    2.4384E08 1.0 -88. -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   2   1   0   1   0    61.440    2.4384E08 2.0 00.0 -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   2   1   1   1   0    61.440    2.4384E08 1.0 00.0 -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   3   1   0   0   0    16.240    2.4384E08 2.0 -88. -.50 ca6vio.cal ca6off.cal
+VIKING  2       6   3   1   1   0   0    16.240    2.4384E08 1.0 -88. -.50 ca6vio.cal ca6off.cal
+VIKING  2       6   3   1   0   1   0    16.240    2.4384E08 2.0 00.0 -.50 ca6vio.cal ca6off.cal
+VIKING  2       6   3   1   1   1   0    16.240    2.4384E08 1.0 00.0 -.50 ca6vio.cal ca6off.cal
+VIKING  2       6   4   1   0   0   0    91.800    2.4384E08 2.0 -88. -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   4   1   1   0   0    91.800    2.4384E08 1.0 -88. -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   4   1   0   1   0    91.800    2.4384E08 2.0 00.0 -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   4   1   1   1   0    91.800    2.4384E08 1.0 00.0 -.50 ca6clr.cal ca6off.cal
+VIKING  2       6   5   1   0   0   0    46.640    2.4384E08 2.0 -88. -.50 ca6grn.cal ca6off.cal
+VIKING  2       6   5   1   1   0   0    46.640    2.4384E08 1.0 -88. -.50 ca6grn.cal ca6off.cal
+VIKING  2       6   5   1   0   1   0    46.640    2.4384E08 2.0 00.0 -.50 ca6grn.cal ca6off.cal
+VIKING  2       6   5   1   1   1   0    46.640    2.4384E08 1.0 00.0 -.50 ca6grn.cal ca6off.cal
+VIKING  2       6   6   1   0   0   0    17.680    2.4384E08 2.0 -88. -.50 ca6red.cal ca6off.cal
+VIKING  2       6   6   1   1   0   0    17.680    2.4384E08 1.0 -88. -.50 ca6red.cal ca6off.cal
+VIKING  2       6   6   1   0   1   0    17.680    2.4384E08 2.0 00.0 -.50 ca6red.cal ca6off.cal
+VIKING  2       6   6   1   1   1   0    17.680    2.4384E08 1.0 00.0 -.50 ca6red.cal ca6off.cal
+VIKING  2       8   1   1   0   0   0    39.920    2.4384E08 2.0 -112. -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   1   1   1   0   0    39.920    2.4384E08 1.0 -112. -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   1   1   0   1   0    39.920    2.4384E08 2.0 00.0 -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   1   1   1   1   0    39.920    2.4384E08 1.0 00.0 -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   2   1   0   0   0    70.960    2.4384E08 2.0 -112. -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   2   1   1   0   0    70.960    2.4384E08 1.0 -112. -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   2   1   0   1   0    70.960    2.4384E08 2.0 00.0 -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   2   1   1   1   0    70.960    2.4384E08 1.0 00.0 -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   3   1   0   0   0    14.160    2.4384E08 2.0 -112. -.65 ca8vio.cal ca8off.cal
+VIKING  2       8   3   1   1   0   0    14.160    2.4384E08 1.0 -112. -.65 ca8vio.cal ca8off.cal
+VIKING  2       8   3   1   0   1   0    14.160    2.4384E08 2.0 00.0 -.65 ca8vio.cal ca8off.cal
+VIKING  2       8   3   1   1   1   0    14.160    2.4384E08 1.0 00.0 -.65 ca8vio.cal ca8off.cal
+VIKING  2       8   4   1   0   0   0    100.28    2.4384E08 2.0 -112. -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   4   1   1   0   0    100.28    2.4384E08 1.0 -112. -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   4   1   0   1   0    100.28    2.4384E08 2.0 00.0 -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   4   1   1   1   0    100.28    2.4384E08 1.0 00.0 -.65 ca8clr.cal ca8off.cal
+VIKING  2       8   5   1   0   0   0    52.960    2.4384E08 2.0 -112. -.65 ca8grn.cal ca8off.cal
+VIKING  2       8   5   1   1   0   0    52.960    2.4384E08 1.0 -112. -.65 ca8grn.cal ca8off.cal
+VIKING  2       8   5   1   0   1   0    52.960    2.4384E08 2.0 00.0 -.65 ca8grn.cal ca8off.cal
+VIKING  2       8   5   1   1   1   0    52.960    2.4384E08 1.0 00.0 -.65 ca8grn.cal ca8off.cal
+VIKING  2       8   6   1   0   0   0    20.240    2.4384E08 2.0 -112. -.65 ca8red.cal ca8off.cal
+VIKING  2       8   6   1   1   0   0    20.240    2.4384E08 1.0 -112. -.65 ca8red.cal ca8off.cal
+VIKING  2       8   6   1   0   1   0    20.240    2.4384E08 2.0 00.0 -.65 ca8red.cal ca8off.cal
+VIKING  2       8   6   1   1   1   0    20.240    2.4384E08 1.0 00.0 -.65 ca8red.cal ca8off.cal

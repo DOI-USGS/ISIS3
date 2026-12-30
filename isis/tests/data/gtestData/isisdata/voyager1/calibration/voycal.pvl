@@ -1,0 +1,2916 @@
+
+
+#******************************************************************************
+# General Description of voycal.pvl file.
+#
+# This documentation has been copied from the Isis2 VOYDATA area and modified
+# to reflect changes in the formatting.
+#
+# The fields shown below are used to determine which set of calibration
+# files and constants to use in the decalibration sequence. I attempt to 
+# associate the names with label values. The Objects, in order of depth are: 
+#
+# Object 1 - SpacecraftName             -Voyager? - 1 or 2
+# Object 2 - Camera/InstrumentId        -NarrowAngleCamera or WideAngleCamera 
+# Object 3 - ShutterMode/CameraState2   -ShutterMode? - 0 or 1 
+# Object 4 - Encounter/MissionPhaseName -JUPITER_ENCOUNTER
+#                                       -SATURN_ENCOUNTER
+#                                       -URANUS_ENCOUNTER
+#                                       -NEPTUNE_ENOCUNTER
+# Object 5 - ScanRate/CameraState1      -ScanRate? - 0 or 1
+# Object 6 - WaveLength/Filter          -Many: Combination of name and number
+#                                       -All I've found:
+#                                        #  WA            NA
+#                                        0  CH4_JS        CLEAR 
+#                                        1  BLUE          VIOLET
+#                                        2  CLEAR         BLUE
+#                                        3  VIOLET        ORANGE
+#                                        4  SODIUM        CLEAR
+#                                        5  GREEN         GREEN
+#                                        6  CH4_U         GREEN
+#                                        7  ORANGE        UV
+#
+#                                        According to the translation file
+#                                        there should also be a NAD. These
+#                                        are derived from a large sampling
+#                                        of Voyager images.
+#
+# Given the Calibrations state of the camera from the fields shown above
+# use the data below in the decalibration.
+# 
+# Keywords:
+#            OmegaNaught = Omega Naught (with respect to a given distance from the sun)
+#            SunDistance = Standard distance from the SUN (in kilometers)
+#         GainCorrection = Gain Correction for given Camera state
+#       OffsetCorrection = Offset Correction for given Camera state
+#      DeltaExposureTime = Delta exposure time
+#     GainCorrectionFile = Gain Correction file for given Camera state
+#   OffsetCorrectionFile = Offset Correction file for give Camera state
+#
+# The VOYAGER Omega naught values (W0) used in the RADCAL program are
+# extracted from paper shown below:
+#
+# Danielson, G., E., Kuperfman, P., N., Johnson, T., J., and Soderblom,
+# L., A., "Radiometric Performance of the Voyager Cameras", Journal of
+# Geophysical Research, September 30, 1981, Volume 86, No. A10, Pages
+# 8683-8689.
+#
+# The standard distances used for each planet is:
+#
+# Jupiter -  5.20 AU
+# Saturn  -  9.51 AU
+# Uranus  - 19.12 AU
+# Neptune - 30.21 AU
+#
+# The Voyager Omega Naught values were updated for  Uranus, and
+# Neptune, on August 19, 1989. The was done during the Neptune encounter
+# All Neptune encounter processing was performed using these values.
+# The Omega Naught values come from work based on Corr. to Danielson
+# et. al. in VGRCAL88.WK1.
+
+Object = Voyager1
+  Object = NarrowAngleCamera
+    Object = ShutterMode0
+      Object = JUPITER_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_0
+            OmegaNaught          = 1420.61
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1CLR.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 515.63
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1VIO.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 628.75
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1BLU.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 141.58
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ORG.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 304.99
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1GRN.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 54.17
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ULV.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate2
+          Object = CLEAR_0
+            OmegaNaught          = 1420.61
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1CLR.CAL
+            OffsetCorrectionFile = J1ND21.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 515.63
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1VIO.CAL
+            OffsetCorrectionFile = J1ND21.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 628.75
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1BLU.CAL
+            OffsetCorrectionFile = J1ND21.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 141.58
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ORG.CAL
+            OffsetCorrectionFile = J1ND21.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 304.99
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1GRN.CAL
+            OffsetCorrectionFile = J1ND21.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 54.17
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ULV.CAL
+            OffsetCorrectionFile = J1ND21.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_0
+            OmegaNaught          = 1420.61
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1CLR.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 515.63
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1VIO.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 628.75
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1BLU.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 141.58
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ORG.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 304.99
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1GRN.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 54.17
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ULV.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_0
+            OmegaNaught          = 1420.61
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1CLR.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 515.63
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1VIO.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 628.75
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1BLU.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 141.58
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ORG.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 304.99
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1GRN.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 54.17
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ULV.CAL
+            OffsetCorrectionFile = NA1OFF.CAL
+          End_Object
+        End_Object
+      End_Object
+
+      Object = SATURN_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_0
+            OmegaNaught          = 424.70
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1CLR.CAL
+            OffsetCorrectionFile = S1DC11.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 154.15
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1VIO.CAL
+            OffsetCorrectionFile = S1DC11.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 187.97
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1BLU.CAL
+            OffsetCorrectionFile = S1DC11.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 42.33
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ORG.CAL
+            OffsetCorrectionFile = S1DC11.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 91.18
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1GRN.CAL
+            OffsetCorrectionFile = S1DC11.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 16.20
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ULV.CAL
+            OffsetCorrectionFile = S1DC11.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_0
+            OmegaNaught          = 424.70
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1CLR.CAL
+            OffsetCorrectionFile = S1DC31.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 154.15
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1VIO.CAL
+            OffsetCorrectionFile = S1DC31.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 187.97
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1BLU.CAL
+            OffsetCorrectionFile = S1DC31.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 42.33
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ORG.CAL
+            OffsetCorrectionFile = S1DC31.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 91.18
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1GRN.CAL
+            OffsetCorrectionFile = S1DC31.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 16.20
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ULV.CAL
+            OffsetCorrectionFile = S1DC31.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_0
+            OmegaNaught          = 424.70
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1CLR.CAL
+            OffsetCorrectionFile = S1DC51.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 154.15
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1VIO.CAL
+            OffsetCorrectionFile = S1DC51.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 187.97
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1BLU.CAL
+            OffsetCorrectionFile = S1DC51.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 42.33
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ORG.CAL
+            OffsetCorrectionFile = S1DC51.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 91.18
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1GRN.CAL
+            OffsetCorrectionFile = S1DC51.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 16.20
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA1ULV.CAL
+            OffsetCorrectionFile = S1DC51.CAL
+          End_Object
+        End_Object
+      End_Object
+    End_Object
+  End_Object
+
+  Object = WideAngleCamera
+    Object = ShutterMode0
+      Object = JUPITER_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_2
+            OmegaNaught          = 8482.82
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1CLR.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 2381.19
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1VIO.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 4611.95
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1BLU.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 613.97
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1ORG.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 2528.54
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1GRN.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate2
+          Object = CLEAR_2
+            OmegaNaught          = 8482.82
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1CLR.CAL
+            OffsetCorrectionFile = J1WD21.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 2381.19
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1VIO.CAL
+            OffsetCorrectionFile = J1WD21.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 4611.95
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1BLU.CAL
+            OffsetCorrectionFile = J1WD21.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 613.97
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1ORG.CAL
+            OffsetCorrectionFile = J1WD21.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 2528.54
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1GRN.CAL
+            OffsetCorrectionFile = J1WD21.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_2
+            OmegaNaught          = 8482.82
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1CLR.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 2381.19
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1VIO.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 4611.95
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1BLU.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 613.97
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1ORG.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 2528.54
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1GRN.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_2
+            OmegaNaught          = 8482.82
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1CLR.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 2381.19
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1VIO.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 4611.95
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1BLU.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 613.97
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1ORG.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 2528.54
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1GRN.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+        End_Object
+      End_Object
+
+      Object = SATURN_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_2
+            OmegaNaught          = 2535.97
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1CLR.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 711.87
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1VIO.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 1378.76
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1BLU.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 183.55
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1ORG.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 755.92
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1GRN.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_2
+            OmegaNaught          = 2535.97
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1CLR.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 711.87
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1VIO.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 1378.76
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1BLU.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 183.55
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1ORG.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 755.92
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1GRN.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_2
+            OmegaNaught          = 2535.97
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1CLR.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 711.87
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1VIO.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 1378.76
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1BLU.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 183.55
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1ORG.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 755.92
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA1GRN.CAL
+            OffsetCorrectionFile = WA1OFF.CAL
+          End_Object
+        End_Object
+      End_Object
+    End_Object
+  End_Object
+End_Object
+
+Object = Voyager2
+  Object = NarrowAngleCamera
+    Object = ShutterMode0
+      Object = JUPITER_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_0
+            OmegaNaught          = 2161.98
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2CLR.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 715.26
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2VIO.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 909.51
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2BLU.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 194.89
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ORG.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 475.31
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2GRN.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 083.69
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ULV.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate2
+          Object = CLEAR_0
+            OmegaNaught          = 2161.98
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2CLR.CAL
+            OffsetCorrectionFile = J2ND21.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 715.26
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2VIO.CAL
+            OffsetCorrectionFile = J2ND21.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 909.51
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2BLU.CAL
+            OffsetCorrectionFile = J2ND21.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 194.89
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ORG.CAL
+            OffsetCorrectionFile = J2ND21.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 475.31
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2GRN.CAL
+            OffsetCorrectionFile = J2ND21.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 083.69
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ULV.CAL
+            OffsetCorrectionFile = J2ND21.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_0
+            OmegaNaught          = 2161.98
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2CLR.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 715.26
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2VIO.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 909.51
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2BLU.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 194.89
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ORG.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 475.31
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2GRN.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 083.69
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ULV.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_0
+            OmegaNaught          = 2161.98
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2CLR.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 715.26
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2VIO.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 909.51
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2BLU.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 194.89
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ORG.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 475.31
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2GRN.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 083.69
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ULV.CAL
+            OffsetCorrectionFile = NA2OFF.CAL
+          End_Object
+        End_Object
+      End_Object
+
+      Object = SATURN_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_0
+            OmegaNaught          = 646.33
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2CLR.CAL
+            OffsetCorrectionFile = S2DC11.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 213.83
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2VIO.CAL
+            OffsetCorrectionFile = S2DC11.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 271.90
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2BLU.CAL
+            OffsetCorrectionFile = S2DC11.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 58.26
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ORG.CAL
+            OffsetCorrectionFile = S2DC11.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 142.10
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2GRN.CAL
+            OffsetCorrectionFile = S2DC11.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 25.02
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ULV.CAL
+            OffsetCorrectionFile = S2DC11.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_0
+            OmegaNaught          = 646.33
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2CLR.CAL
+            OffsetCorrectionFile = S2DC31.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 213.83
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2VIO.CAL
+            OffsetCorrectionFile = S2DC31.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 271.90
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2BLU.CAL
+            OffsetCorrectionFile = S2DC31.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 58.26
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ORG.CAL
+            OffsetCorrectionFile = S2DC31.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 142.10
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2GRN.CAL
+            OffsetCorrectionFile = S2DC31.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 25.02
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ULV.CAL
+            OffsetCorrectionFile = S2DC31.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_0
+            OmegaNaught          = 646.33
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2CLR.CAL
+            OffsetCorrectionFile = S2DC51.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 213.83
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2VIO.CAL
+            OffsetCorrectionFile = S2DC51.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 271.90
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2BLU.CAL
+            OffsetCorrectionFile = S2DC51.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 58.26
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ORG.CAL
+            OffsetCorrectionFile = S2DC51.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 142.10
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2GRN.CAL
+            OffsetCorrectionFile = S2DC51.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 25.02
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2ULV.CAL
+            OffsetCorrectionFile = S2DC51.CAL
+          End_Object
+        End_Object
+      End_Object
+
+      Object = URANUS_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_0
+            OmegaNaught          = 155.524
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UCL.CAL
+            OffsetCorrectionFile = U2DC11.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 47.017
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UVI.CAL
+            OffsetCorrectionFile = U2DC11.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 67.259
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UBL.CAL
+            OffsetCorrectionFile = U2DC11.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 15.414
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UOR.CAL
+            OffsetCorrectionFile = U2DC11.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 37.946
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UG5.CAL
+            OffsetCorrectionFile = U2DC11.CAL
+          End_Object
+
+          Object = GREEN_6
+            OmegaNaught          = 37.946
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UG6.CAL
+            OffsetCorrectionFile = U2DC11.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 5.218
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UUV.CAL
+            OffsetCorrectionFile = U2DC11.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_0
+            OmegaNaught          = 155.524
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UCL.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 47.017
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UVI.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 67.259
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UBL.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 15.414
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UOR.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 37.946
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UG5.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = GREEN_6
+            OmegaNaught          = 37.946
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UG6.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 5.218
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UUV.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_0
+            OmegaNaught          = 155.524
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UCL.CAL
+            OffsetCorrectionFile = U2DC51.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 47.017
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UVI.CAL
+            OffsetCorrectionFile = U2DC51.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 67.259
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UBL.CAL
+            OffsetCorrectionFile = U2DC51.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 15.414
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UOR.CAL
+            OffsetCorrectionFile = U2DC51.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 37.946
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UG5.CAL
+            OffsetCorrectionFile = U2DC51.CAL
+          End_Object
+
+          Object = GREEN_6
+            OmegaNaught          = 37.946
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UG6.CAL
+            OffsetCorrectionFile = U2DC51.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 5.218
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UUV.CAL
+            OffsetCorrectionFile = U2DC51.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate10
+          Object = CLEAR_0
+            OmegaNaught          = 155.524
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UCL.CAL
+            OffsetCorrectionFile = U2D101.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 47.017
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UVI.CAL
+            OffsetCorrectionFile = U2D101.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 67.259
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UBL.CAL
+            OffsetCorrectionFile = U2D101.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 15.414
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UOR.CAL
+            OffsetCorrectionFile = U2D101.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 37.946
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UG5.CAL
+            OffsetCorrectionFile = U2D101.CAL
+          End_Object
+
+          Object = GREEN_6
+            OmegaNaught          = 37.946
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UG6.CAL
+            OffsetCorrectionFile = U2D101.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 5.218
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2UUV.CAL
+            OffsetCorrectionFile = U2D101.CAL
+          End_Object
+        End_Object
+      End_Object
+
+      Object = NEPTUNE_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_0
+            OmegaNaught          = 62.298
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NCL.CAL
+            OffsetCorrectionFile = N2DC11.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 18.833
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NVI.CAL
+            OffsetCorrectionFile = N2DC11.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 26.941
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NBL.CAL
+            OffsetCorrectionFile = N2DC11.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 6.174
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NOR.CAL
+            OffsetCorrectionFile = N2DC11.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 15.200
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NG5.CAL
+            OffsetCorrectionFile = N2DC11.CAL
+          End_Object
+
+          Object = GREEN_6
+            OmegaNaught          = 15.200
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NG6.CAL
+            OffsetCorrectionFile = N2DC11.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 2.090
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NUV.CAL
+            OffsetCorrectionFile = N2DC11.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_0
+            OmegaNaught          = 62.298
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NCL.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 18.833
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NVI.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 26.941
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NBL.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 6.174
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NOR.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 15.200
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NG5.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = GREEN_6
+            OmegaNaught          = 15.200
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NG6.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 2.090
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NUV.CAL
+            OffsetCorrectionFile = U2DC31.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_0
+            OmegaNaught          = 62.298
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NCL.CAL
+            OffsetCorrectionFile = N2DC51.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 18.833
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NVI.CAL
+            OffsetCorrectionFile = N2DC51.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 26.941
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NBL.CAL
+            OffsetCorrectionFile = N2DC51.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 6.174
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NOR.CAL
+            OffsetCorrectionFile = N2DC51.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 15.200
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NG5.CAL
+            OffsetCorrectionFile = N2DC51.CAL
+          End_Object
+
+          Object = GREEN_6
+            OmegaNaught          = 15.200
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NG6.CAL
+            OffsetCorrectionFile = N2DC51.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 2.090
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NUV.CAL
+            OffsetCorrectionFile = N2DC51.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate10
+          Object = CLEAR_0
+            OmegaNaught          = 62.298
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NCL.CAL
+            OffsetCorrectionFile = N2D101.CAL
+          End_Object
+
+          Object = VIOLET_1
+            OmegaNaught          = 18.833
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NVI.CAL
+            OffsetCorrectionFile = N2D101.CAL
+          End_Object
+
+          Object = BLUE_2
+            OmegaNaught          = 26.941
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NBL.CAL
+            OffsetCorrectionFile = N2D101.CAL
+          End_Object
+
+          Object = ORANGE_3
+            OmegaNaught          = 6.174
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NOR.CAL
+            OffsetCorrectionFile = N2D101.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 15.200
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NG5.CAL
+            OffsetCorrectionFile = N2D101.CAL
+          End_Object
+
+          Object = GREEN_6
+            OmegaNaught          = 15.200
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NG6.CAL
+            OffsetCorrectionFile = N2D101.CAL
+          End_Object
+
+          Object = UV_7
+            OmegaNaught          = 2.090
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = NA2NUV.CAL
+            OffsetCorrectionFile = N2D101.CAL
+          End_Object
+        End_Object
+      End_Object
+    End_Object
+  End_Object
+
+  Object = WideAngleCamera
+    Object = ShutterMode0
+      Object = JUPITER_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_2
+            OmegaNaught          = 11447.8
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 2569.06
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 6099.45
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 963.68
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 3369.90
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate2
+          Object = CLEAR_2
+            OmegaNaught          = 11447.8
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = J2WD21.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 2569.06
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = J2WD21.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 6099.45
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = J2WD21.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 963.68
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = J2WD21.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 3369.90
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = J2WD21.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_2
+            OmegaNaught          = 11447.8
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 2569.06
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 6099.45
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 963.68
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 3369.90
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_2
+            OmegaNaught          = 11447.8
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 2569.06
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 6099.45
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 963.68
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 3369.90
+            SunDistance          = 7.7791E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+        End_Object
+      End_Object
+
+      Object = SATURN_ENCOUNTER
+        Object = Scanrate1
+          Object = CLEAR_2
+            OmegaNaught          = 3422.35
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 768.03
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 1823.45
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 288.10
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 1007.44
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate3
+          Object = CLEAR_2
+            OmegaNaught          = 3422.35
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 768.03
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 1823.45
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 288.10
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 1007.44
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = CLEAR_2
+            OmegaNaught          = 3422.35
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 768.03
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = BLUE_1
+            OmegaNaught          = 1823.45
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 288.10
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 1007.44
+            SunDistance          = 14.2268E08
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = WA2OFF.CAL
+          End_Object
+        End_Object
+      End_Object
+
+      Object = URANUS_ENCOUNTER
+        Object = Scanrate1
+          Object = BLUE_1
+            OmegaNaught          = 451.018
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 846.495
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 189.967
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 249.184
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 71.260
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = BLUE_1
+            OmegaNaught          = 451.018
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 846.495
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 189.967
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 249.184
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 71.260
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate10
+          Object = BLUE_1
+            OmegaNaught          = 451.018
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 846.495
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 189.967
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 249.184
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 71.260
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+        End_Object
+      End_Object
+
+      Object = NEPTUNE_ENCOUNTER
+        Object = Scanrate1
+          Object = BLUE_1
+            OmegaNaught          = 180.665
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 339.082
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 76.095
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 99.816
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 28.545
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2WC11.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = BLUE_1
+            OmegaNaught          = 180.665
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 339.082
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 76.095
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 99.816
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 28.545
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2WC51.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate10
+          Object = BLUE_1
+            OmegaNaught          = 180.665
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 339.082
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 76.095
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 99.816
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 28.545
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2W101.CAL
+          End_Object
+        End_Object
+      End_Object
+    End_Object
+
+    Object = ShutterMode1
+      Object = URANUS_ENCOUNTER
+        Object = Scanrate1
+          Object = BLUE_1
+            OmegaNaught          = 451.018
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 846.495
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 189.967
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 249.184
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 71.260
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = BLUE_1
+            OmegaNaught          = 451.018
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 846.495
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 189.967
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 249.184
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 71.260
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate10
+          Object = BLUE_1
+            OmegaNaught          = 451.018
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 846.495
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 189.967
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 249.184
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 71.260
+            SunDistance          = 2.86060E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+        End_Object
+      End_Object
+
+      Object = NEPTUNE_ENCOUNTER
+        Object = Scanrate1
+          Object = BLUE_1
+            OmegaNaught          = 180.665
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 339.082
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 76.095
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 99.816
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 28.545
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2WS11.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate5
+          Object = BLUE_1
+            OmegaNaught          = 180.665
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 339.082
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 76.095
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 99.816
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 28.545
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = U2WS51.CAL
+          End_Object
+        End_Object
+
+        Object = Scanrate10
+          Object = BLUE_1
+            OmegaNaught          = 180.665
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2BLU.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+
+          Object = CLEAR_2
+            OmegaNaught          = 339.082
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2CLR.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+
+          Object = VIOLET_3
+            OmegaNaught          = 76.095
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2VIO.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+
+          Object = GREEN_5
+            OmegaNaught          = 99.816
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2GRN.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+
+          Object = ORANGE_7
+            OmegaNaught          = 28.545
+            SunDistance          = 4.51989E09
+            GainCorrection       = 1.0
+            OffsetCorrection     = 0.0
+            DeltaExposureTime    = 0.00
+            GainCorrectionFile   = WA2ORG.CAL
+            OffsetCorrectionFile = UWS101.CAL
+          End_Object
+        End_Object
+      End_Object
+    End_Object
+  End_Object
+End_Object
+End

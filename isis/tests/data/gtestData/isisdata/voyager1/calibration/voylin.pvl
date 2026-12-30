@@ -1,0 +1,78 @@
+#******************************************************************************
+# General Description of voylin.pvl file.
+#
+# This documentation has been copied from the Isis2 VOYDATA area and modified
+# to reflect changes in the formatting.
+#
+# This file contains the coefficients necessary to make a correction to
+# the non-linearity response of a vidicon camera. Currently only the
+# High level DN non-linearity problem is considered.
+#
+# The equation for the non-linearity correction is:
+#
+#  DNl  = A*(Dn+Dc) + B*((Dn+Dc)/XNORM)**K + Dc
+#
+#                        B = derived coefficient
+#                        K = linearizing power read from input
+#                        XNORM = normalizing coefficient (usually 128)
+#                        A = (128 - B)/128
+#                       Dn = Raw DN value
+#                       Dc = Dark current correction value
+#
+#
+# Object 1 - SpacecraftName             -Voyager? - 1 or 2
+# Object 2 - Camera/InstrumentId        -NarrowAngleCamera or WideAngleCamera
+# Object 3 - ShutterMode/CameraState2   -ShutterMode? - 0 or 1
+# Object 4 - Encounter/MissionPhaseName -JUPITER_ENCOUNTER
+#                                       -SATURN_ENCOUNTER
+#                                       -URANUS_ENCOUNTER
+#                                       -NEPTUNE_ENOCUNTER
+# Object 5 - ScanRate/CameraState1      -ScanRate? - 0 or 1
+# Object 6 - WaveLength/Filter          -Many: Combination of name and number
+#                                       -All I've found:
+#                                        #  WA            NA
+#                                        0  CH4_JS        CLEAR
+#                                        1  BLUE          VIOLET
+#                                        2  CLEAR         BLUE
+#                                        3  VIOLET        ORANGE
+#                                        4  SODIUM        CLEAR
+#                                        5  GREEN         GREEN
+#                                        6  CH4_U         GREEN
+#                                        7  ORANGE        UV
+#
+#                                        According to the translation file
+#                                        there should also be a NAD. These
+#                                        are derived from a large sampling
+#                                        of Voyager images.
+#
+# Given the Calibrations state of the camera from the fields shown above
+# use the data below in the decalibration.
+#
+# Keywords:
+# High End non-linearity correction (B)
+# Power of non-linearity (K)
+# Normalizing power (usually 128)
+
+K_PowerOfNon-Linearity           = 4
+NormalizingPower                 = 128.
+
+Object = Voyager1
+  Object = NarrowAngleCamera
+    B_HighEndNon-LinearityCorrection = 2.00
+  End_Object
+
+  Object = WideAngleCamera
+    B_HighEndNon-LinearityCorrection = 1.70
+  End_Object
+End_Object
+
+Object = Voyager2
+  Object = NarrowAngleCamera
+    B_HighEndNon-LinearityCorrection = 3.00
+  End_Object
+
+  Object = WideAngleCamera
+    B_HighEndNon-LinearityCorrection = 1.30
+  End_Object
+End_Object
+End

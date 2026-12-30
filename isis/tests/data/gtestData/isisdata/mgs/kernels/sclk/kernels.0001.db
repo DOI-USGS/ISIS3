@@ -1,0 +1,6 @@
+Object = SpacecraftClock
+  Group = Selection
+    File = ("mgs", "kernels/sclk/MGS_SCLKSCET.?????.tsc")
+  EndGroup
+EndObject
+

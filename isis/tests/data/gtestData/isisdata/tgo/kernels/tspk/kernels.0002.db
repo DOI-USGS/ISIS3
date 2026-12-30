@@ -1,0 +1,7 @@
+Object = TargetPosition
+  Group = Selection
+    File = ("tgo", "kernels/tspk/de432s.bsp")
+    File = ("tgo", "kernels/tspk/mar???.bsp")
+  EndGroup
+EndObject
+

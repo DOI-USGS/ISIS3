@@ -1,0 +1,321 @@
+Object = SpacecraftPointing
+  RunTime = 2007-01-11T16:03:29
+
+  Group = Dependencies
+    SpacecraftClockKernel = $mgs/kernels/sclk/MGS_SCLKSCET.00061.tsc
+    LeapsecondKernel      = $base/kernels/lsk/naif0008.tls
+  End_Group
+
+  Group = Selection
+    Time = ("1998 MAR 26 00:01:03.256 TDB", "1998 MAY 28 00:00:58.759 TDB")
+    File = $mgs/kernels/ck/mgs_sc_spo1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1998 MAY 28 00:01:06.759 TDB", "1998 SEP 22 23:07:33.844 TDB")
+    File = $mgs/kernels/ck/mgs_sc_spo2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1997 SEP 13 00:01:03.537 TDB", "1998 MAR 26 00:00:59.256 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ab1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1998 SEP 23 00:27:18.844 TDB", "1999 MAR 08 21:17:12.224 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ab2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1999 MAR 09 00:05:36.223 TDB", "1999 JUN 02 00:00:58.242 TDB")
+    File = $mgs/kernels/ck/mgs_sc_map1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1999 JUN 02 00:01:06.242 TDB", "1999 AUG 25 00:00:57.415 TDB")
+    File = $mgs/kernels/ck/mgs_sc_map2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1999 AUG 25 00:01:09.415 TDB", "1999 NOV 17 00:01:00.543 TDB")
+    File = $mgs/kernels/ck/mgs_sc_map3.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1999 NOV 17 00:01:08.543 TDB", "2000 FEB 09 00:00:59.662 TDB")
+    File = $mgs/kernels/ck/mgs_sc_map4.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2000 FEB 09 00:01:07.662 TDB", "2000 MAY 03 00:00:58.739 TDB")
+    File = $mgs/kernels/ck/mgs_sc_map5.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2000 MAY 03 00:02:02.739 TDB", "2000 JUL 26 00:00:57.783 TDB")
+    File = $mgs/kernels/ck/mgs_sc_map6.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2000 JUL 26 00:02:05.783 TDB", "2000 OCT 18 00:01:00.805 TDB")
+    File = $mgs/kernels/ck/mgs_sc_map7.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2000 OCT 18 00:02:04.805 TDB", "2001 FEB 01 00:00:59.547 TDB")
+    File = $mgs/kernels/ck/mgs_sc_map8.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 FEB 01 00:02:03.547 TDB", "2001 APR 04 00:00:58.798 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 APR 04 00:02:02.798 TDB", "2001 JUN 27 00:00:57.770 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 JUN 27 00:01:09.770 TDB", "2001 SEP 19 00:01:00.729 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext3.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 SEP 19 00:01:08.729 TDB", "2001 SEP 20 00:01:00.716 TDB")
+    Time = ("2001 SEP 20 00:01:08.716 TDB", "2001 SEP 21 00:01:00.704 TDB")
+    Time = ("2001 SEP 21 00:01:08.704 TDB", "2001 SEP 22 00:01:00.691 TDB")
+    Time = ("2001 SEP 22 00:01:08.691 TDB", "2001 SEP 23 00:01:00.679 TDB")
+    Time = ("2001 SEP 23 00:01:08.679 TDB", "2001 SEP 24 00:01:00.666 TDB")
+    Time = ("2001 SEP 24 00:01:08.666 TDB", "2001 SEP 25 00:01:00.654 TDB")
+    Time = ("2001 SEP 25 00:01:08.654 TDB", "2001 SEP 26 00:01:00.641 TDB")
+    Time = ("2001 SEP 26 00:01:08.641 TDB", "2001 SEP 27 00:01:00.629 TDB")
+    Time = ("2001 SEP 27 00:01:08.629 TDB", "2001 SEP 28 00:01:00.616 TDB")
+    Time = ("2001 SEP 28 00:01:08.616 TDB", "2001 SEP 29 00:01:00.604 TDB")
+    Time = ("2001 SEP 29 00:01:08.604 TDB", "2001 SEP 30 00:01:00.591 TDB")
+    Time = ("2001 SEP 30 00:01:08.591 TDB", "2001 OCT 01 00:01:00.579 TDB")
+    Time = ("2001 OCT 01 00:01:08.579 TDB", "2001 OCT 02 00:01:00.566 TDB")
+    Time = ("2001 OCT 02 00:01:08.566 TDB", "2001 OCT 03 00:01:00.554 TDB")
+    Time = ("2001 OCT 03 00:01:08.554 TDB", "2001 OCT 04 00:01:00.541 TDB")
+    Time = ("2001 OCT 04 00:01:08.541 TDB", "2001 OCT 05 00:01:00.529 TDB")
+    Time = ("2001 OCT 05 00:01:08.529 TDB", "2001 OCT 06 00:01:00.516 TDB")
+    Time = ("2001 OCT 06 00:01:08.516 TDB", "2001 OCT 07 00:01:00.504 TDB")
+    Time = ("2001 OCT 07 00:01:08.504 TDB", "2001 OCT 08 00:01:00.491 TDB")
+    Time = ("2001 OCT 08 00:01:08.491 TDB", "2001 OCT 09 00:01:00.479 TDB")
+    Time = ("2001 OCT 09 00:01:08.479 TDB", "2001 OCT 10 00:01:00.466 TDB")
+    Time = ("2001 OCT 10 00:01:08.466 TDB", "2001 OCT 11 00:01:00.454 TDB")
+    Time = ("2001 OCT 11 00:01:08.454 TDB", "2001 OCT 12 00:01:00.441 TDB")
+    Time = ("2001 OCT 12 00:01:08.441 TDB", "2001 OCT 13 00:01:00.429 TDB")
+    Time = ("2001 OCT 13 00:01:08.429 TDB", "2001 OCT 14 00:01:00.416 TDB")
+    Time = ("2001 OCT 14 00:01:08.416 TDB", "2001 OCT 15 00:01:00.404 TDB")
+    Time = ("2001 OCT 15 00:01:08.404 TDB", "2001 OCT 16 00:01:00.391 TDB")
+    Time = ("2001 OCT 16 00:01:08.391 TDB", "2001 OCT 17 00:01:00.379 TDB")
+    Time = ("2001 OCT 17 00:01:08.379 TDB", "2001 OCT 17 23:39:44.366 TDB")
+    Time = ("2001 OCT 18 01:15:00.366 TDB", "2001 OCT 19 00:01:00.354 TDB")
+    Time = ("2001 OCT 19 00:01:08.354 TDB", "2001 OCT 19 03:10:32.352 TDB")
+    Time = ("2001 OCT 20 16:25:16.332 TDB", "2001 OCT 20 19:11:24.331 TDB")
+    Time = ("2001 OCT 21 03:26:04.327 TDB", "2001 OCT 21 23:46:08.316 TDB")
+    Time = ("2001 OCT 22 00:34:48.315 TDB", "2001 OCT 22 23:22:12.303 TDB")
+    Time = ("2001 OCT 23 01:18:40.302 TDB", "2001 OCT 24 00:01:00.290 TDB")
+    Time = ("2001 OCT 24 00:01:08.290 TDB", "2001 OCT 25 00:01:00.278 TDB")
+    Time = ("2001 OCT 25 00:01:08.278 TDB", "2001 OCT 26 00:01:00.265 TDB")
+    Time = ("2001 OCT 26 00:01:08.265 TDB", "2001 OCT 27 00:01:00.252 TDB")
+    Time = ("2001 OCT 27 00:01:08.252 TDB", "2001 OCT 28 00:01:00.239 TDB")
+    Time = ("2001 OCT 28 00:01:08.239 TDB", "2001 OCT 29 00:01:00.227 TDB")
+    Time = ("2001 OCT 29 00:01:08.231 TDB", "2001 OCT 30 00:01:00.218 TDB")
+    Time = ("2001 OCT 30 00:01:08.218 TDB", "2001 OCT 31 00:01:00.201 TDB")
+    Time = ("2001 OCT 31 00:01:08.201 TDB", "2001 NOV 01 00:01:00.189 TDB")
+    Time = ("2001 NOV 01 00:01:08.189 TDB", "2001 NOV 02 00:01:00.176 TDB")
+    Time = ("2001 NOV 02 00:01:08.176 TDB", "2001 NOV 03 00:01:00.163 TDB")
+    Time = ("2001 NOV 03 00:01:08.163 TDB", "2001 NOV 04 00:01:00.151 TDB")
+    Time = ("2001 NOV 04 00:01:08.151 TDB", "2001 NOV 05 00:01:00.138 TDB")
+    Time = ("2001 NOV 05 00:01:08.138 TDB", "2001 NOV 06 00:01:00.125 TDB")
+    Time = ("2001 NOV 06 00:01:08.125 TDB", "2001 NOV 07 00:01:00.113 TDB")
+    Time = ("2001 NOV 07 00:01:08.113 TDB", "2001 NOV 08 00:01:00.100 TDB")
+    Time = ("2001 NOV 08 00:01:08.100 TDB", "2001 NOV 09 00:01:00.087 TDB")
+    Time = ("2001 NOV 09 00:01:08.087 TDB", "2001 NOV 10 00:01:00.074 TDB")
+    Time = ("2001 NOV 10 00:01:08.074 TDB", "2001 NOV 11 00:01:00.062 TDB")
+    Time = ("2001 NOV 11 00:01:08.062 TDB", "2001 NOV 12 00:01:00.049 TDB")
+    Time = ("2001 NOV 12 00:01:08.049 TDB", "2001 NOV 13 00:01:00.036 TDB")
+    Time = ("2001 NOV 13 00:01:08.036 TDB", "2001 NOV 14 00:01:00.024 TDB")
+    Time = ("2001 NOV 14 00:01:08.024 TDB", "2001 NOV 15 00:01:00.011 TDB")
+    Time = ("2001 NOV 15 00:01:08.011 TDB", "2001 NOV 16 00:00:59.998 TDB")
+    Time = ("2001 NOV 16 00:01:07.998 TDB", "2001 NOV 17 00:00:59.986 TDB")
+    Time = ("2001 NOV 17 00:01:07.986 TDB", "2001 NOV 18 00:00:59.973 TDB")
+    Time = ("2001 NOV 18 00:01:07.973 TDB", "2001 NOV 19 00:00:59.960 TDB")
+    Time = ("2001 NOV 19 00:01:07.960 TDB", "2001 NOV 20 00:00:59.948 TDB")
+    Time = ("2001 NOV 20 00:01:07.948 TDB", "2001 NOV 21 00:00:59.935 TDB")
+    Time = ("2001 NOV 21 00:01:07.935 TDB", "2001 NOV 22 00:00:59.922 TDB")
+    Time = ("2001 NOV 22 00:01:07.922 TDB", "2001 NOV 23 00:00:59.909 TDB")
+    Time = ("2001 NOV 23 00:01:07.909 TDB", "2001 NOV 24 00:00:59.897 TDB")
+    Time = ("2001 NOV 24 00:01:07.897 TDB", "2001 NOV 25 00:00:59.884 TDB")
+    Time = ("2001 NOV 25 00:01:07.884 TDB", "2001 NOV 26 00:00:59.871 TDB")
+    Time = ("2001 NOV 26 00:01:07.871 TDB", "2001 NOV 27 00:00:59.859 TDB")
+    Time = ("2001 NOV 27 00:01:07.859 TDB", "2001 NOV 28 00:00:59.846 TDB")
+    Time = ("2001 NOV 28 00:01:07.846 TDB", "2001 NOV 29 00:00:59.833 TDB")
+    Time = ("2001 NOV 29 00:01:07.833 TDB", "2001 NOV 30 00:00:59.821 TDB")
+    Time = ("2001 NOV 30 00:01:07.821 TDB", "2001 DEC 01 00:00:59.808 TDB")
+    Time = ("2001 DEC 01 00:01:07.808 TDB", "2001 DEC 02 00:00:59.795 TDB")
+    Time = ("2001 DEC 02 00:01:07.795 TDB", "2001 DEC 03 00:00:59.783 TDB")
+    Time = ("2001 DEC 03 00:01:07.783 TDB", "2001 DEC 04 00:00:59.770 TDB")
+    Time = ("2001 DEC 04 00:01:07.770 TDB", "2001 DEC 05 00:00:59.757 TDB")
+    Time = ("2001 DEC 05 00:01:07.757 TDB", "2001 DEC 06 00:00:59.745 TDB")
+    Time = ("2001 DEC 06 00:01:07.745 TDB", "2001 DEC 07 00:00:59.732 TDB")
+    Time = ("2001 DEC 07 00:01:07.732 TDB", "2001 DEC 08 00:00:59.719 TDB")
+    Time = ("2001 DEC 08 00:01:07.719 TDB", "2001 DEC 09 00:00:59.707 TDB")
+    Time = ("2001 DEC 09 00:01:07.707 TDB", "2001 DEC 10 00:00:59.694 TDB")
+    Time = ("2001 DEC 10 00:01:07.694 TDB", "2001 DEC 11 00:00:59.681 TDB")
+    Time = ("2001 DEC 11 00:01:07.681 TDB", "2001 DEC 12 00:00:59.669 TDB")
+    Time = ("2001 DEC 12 00:01:07.669 TDB", "2001 DEC 13 00:00:59.656 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext4.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2002 MAR 06 00:08:31.585 TDB", "2002 MAY 29 00:00:57.482 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext6.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 DEC 12 00:01:07.669 TDB", "2002 MAR 05 23:34:18.586 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext5.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2002 MAY 29 00:02:05.482 TDB", "2002 AUG 21 00:01:00.348 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext7.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2002 AUG 21 00:02:04.348 TDB", "2002 NOV 13 00:00:59.205 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext8.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2002 NOV 13 00:02:03.205 TDB", "2003 FEB 05 00:00:58.048 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext9.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2003 FEB 05 00:02:02.048 TDB", "2003 APR 29 23:45:48.880 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext10.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2003 APR 30 00:02:04.880 TDB", "2003 JUL 23 00:00:59.709 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext11.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2003 JUL 23 00:02:03.709 TDB", "2003 OCT 15 00:00:58.525 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext12.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2003 OCT 15 00:01:06.525 TDB", "2004 JAN 07 00:00:57.328 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext13.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 JAN 07 00:02:05.328 TDB", "2004 MAR 31 00:01:00.107 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext14.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 MAR 31 00:02:04.107 TDB", "2004 JUN 23 00:00:58.866 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext15.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 JUN 23 00:01:34.866 TDB", "2004 SEP 14 16:54:09.619 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext16.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 SEP 15 19:14:45.602 TDB", "2004 DEC 08 00:01:00.350 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext17.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 DEC 08 00:02:04.350 TDB", "2005 MAR 02 00:00:59.080 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext18.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2005 MAR 02 00:02:03.080 TDB", "2005 MAY 25 00:00:57.806 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext19.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2005 MAY 25 00:02:05.806 TDB", "2005 AUG 17 00:00:57.027 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext20.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2005 AUG 17 00:01:11.027 TDB", "2005 NOV 09 00:00:59.237 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext21.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2005 NOV 09 00:02:03.237 TDB", "2006 FEB 01 00:00:57.932 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext22.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2006 FEB 01 00:02:05.932 TDB", "2006 APR 26 00:01:00.597 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext23.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2006 APR 26 00:02:04.597 TDB", "2006 JUL 19 00:00:59.252 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext24.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2006 JUL 19 00:02:03.252 TDB", "2006 OCT 11 00:00:57.909 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext25.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2006 OCT 11 00:02:05.909 TDB", "2006 NOV 02 23:25:53.541 TDB")
+    File = $mgs/kernels/ck/mgs_sc_ext26.bc
+    Type = Reconstructed
+  End_Group
+End_Object
+End

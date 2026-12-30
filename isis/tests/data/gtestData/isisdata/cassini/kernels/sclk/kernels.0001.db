@@ -1,0 +1,6 @@
+Object = SpacecraftClock
+  Group = Selection
+    File = ("cassini", "kernels/sclk/cas?????.tsc")
+  EndGroup
+EndObject
+

@@ -1,0 +1,17 @@
+Object = Frame
+  Group = Selection
+    File = ("cassini", "kernels/fk/cas_v??_usgs.tf")
+  EndGroup
+  Group = Selection
+    Match = ("Instrument" ,"InstrumentId","ISSNA")
+    File = ("cassini", "kernels/fk/cas_v??.tf")
+  EndGroup
+  Group = Selection
+    Match = ("Instrument" ,"InstrumentId","ISSWA")
+    File = ("cassini", "kernels/fk/cas_v??.tf")
+  EndGroup
+  Group = Selection
+    Match = ("Instrument" ,"InstrumentId","VIMS")
+    File = ("cassini", "kernels/fk/cas_v??_usgs.tf")
+  EndGroup
+EndObject

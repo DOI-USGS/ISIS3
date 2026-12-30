@@ -1,0 +1,1458 @@
+Object = SpacecraftPointing
+  RunTime = 2021-05-26T00:14:50
+
+  Group = Dependencies
+    SpacecraftClockKernel = $osirisrex/kernels/sclk/ORX_SCLKSCET.00001.tsc
+    LeapsecondKernel      = $osirisrex/kernels/lsk/naif0012.tls
+  End_Group
+
+  Group = Selection
+    Time = ("2016 SEP 08 23:52:50.478169 TDB",
+            "2016 SEP 12 00:16:08.354354 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_160909_160911_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 SEP 11 23:46:09.304930 TDB",
+            "2016 SEP 19 00:16:08.820822 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_160912_160918_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 SEP 18 23:46:08.970959 TDB",
+            "2016 SEP 26 00:16:07.960933 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_160919_160925_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 SEP 25 23:46:08.210510 TDB",
+            "2016 OCT 03 00:16:07.548658 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_160926_161002_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 OCT 02 23:46:08.497454 TDB",
+            "2016 OCT 10 00:16:08.575307 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161003_161009_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 OCT 09 23:46:08.823303 TDB",
+            "2016 OCT 17 00:16:05.780089 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161010_161016_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 OCT 16 23:46:09.427436 TDB",
+            "2016 OCT 24 00:15:23.713457 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161017_161023_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 OCT 23 23:46:23.661559 TDB",
+            "2016 OCT 31 00:15:41.909975 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161024_161030_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 OCT 30 23:46:41.857306 TDB",
+            "2016 NOV 07 00:16:00.387225 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161031_161106_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 NOV 06 23:47:00.333586 TDB",
+            "2016 NOV 14 00:15:19.117189 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161107_161113_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 NOV 13 23:46:19.063031 TDB",
+            "2016 NOV 21 00:15:38.243559 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161114_161120_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 NOV 20 23:46:38.187920 TDB",
+            "2016 NOV 28 00:15:57.649456 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161121_161127_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 NOV 27 23:46:57.593238 TDB",
+            "2016 DEC 05 00:15:16.935862 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161128_161204_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 DEC 04 23:46:16.880414 TDB",
+            "2016 DEC 12 00:15:36.203106 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161205_161211_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 DEC 11 23:46:36.147848 TDB",
+            "2016 DEC 19 00:15:55.532570 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161212_161218_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 DEC 18 23:46:55.476101 TDB",
+            "2016 DEC 26 00:15:14.883735 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161219_161225_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 DEC 25 23:46:14.828786 TDB",
+            "2017 JAN 02 00:15:33.942039 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_161226_170101_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JAN 01 23:46:33.887550 TDB",
+            "2017 JAN 09 00:15:53.031774 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170102_170108_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JAN 08 23:46:36.677358 TDB",
+            "2017 JAN 16 00:15:11.638250 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170109_170115_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JAN 15 23:46:11.585181 TDB",
+            "2017 JAN 23 00:15:30.014406 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170116_170122_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JAN 22 23:46:29.961828 TDB",
+            "2017 JAN 30 00:15:49.140295 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170123_170129_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JAN 29 23:46:49.081446 TDB",
+            "2017 FEB 06 00:15:08.644676 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170130_170205_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 FEB 05 23:46:08.583677 TDB",
+            "2017 FEB 13 00:15:28.644640 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170206_170212_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 FEB 12 23:46:28.582121 TDB",
+            "2017 FEB 20 00:15:49.134557 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170213_170219_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 FEB 19 23:46:49.075869 TDB",
+            "2017 FEB 27 00:15:07.567890 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170220_170226_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 FEB 26 23:46:07.518981 TDB",
+            "2017 MAR 06 00:15:25.293578 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170227_170305_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 MAR 05 23:46:25.245209 TDB",
+            "2017 MAR 13 00:15:42.705264 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170306_170312_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 MAR 12 23:46:42.657366 TDB",
+            "2017 MAR 20 00:16:00.645818 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170313_170319_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 MAR 19 23:47:00.594140 TDB",
+            "2017 MAR 27 00:15:18.081922 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170320_170326_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 MAR 26 23:46:18.031774 TDB",
+            "2017 APR 03 00:16:06.463511 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170327_170402_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 APR 02 23:46:07.411048 TDB",
+            "2017 APR 10 00:16:05.975726 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170403_170409_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 APR 09 23:46:06.927192 TDB",
+            "2017 APR 17 00:16:06.260463 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170410_170416_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 APR 16 23:46:07.210800 TDB",
+            "2017 APR 24 00:16:05.782341 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170417_170423_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 APR 23 23:46:06.734627 TDB",
+            "2017 MAY 01 00:16:05.311756 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170424_170430_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 APR 30 23:46:06.263493 TDB",
+            "2017 MAY 08 00:16:05.855481 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170501_170507_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 MAY 07 23:46:07.808058 TDB",
+            "2017 MAY 15 00:16:06.307966 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170508_170514_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 MAY 14 23:46:07.260702 TDB",
+            "2017 MAY 22 00:16:05.615563 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170515_170521_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 MAY 21 23:46:06.568450 TDB",
+            "2017 MAY 29 00:16:05.815675 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170522_170528_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 MAY 28 23:46:06.768551 TDB",
+            "2017 JUN 05 00:16:06.100023 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170529_170604_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JUN 04 23:46:07.052240 TDB",
+            "2017 JUN 12 00:16:06.639480 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170605_170611_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JUN 11 23:46:07.288597 TDB",
+            "2017 JUN 19 00:16:05.640448 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170612_170618_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JUN 18 23:46:06.593285 TDB",
+            "2017 JUN 26 00:16:06.090030 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170619_170625_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JUN 25 23:46:07.042867 TDB",
+            "2017 JUL 03 00:16:05.402619 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170626_170702_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JUL 02 23:46:06.355275 TDB",
+            "2017 JUL 10 00:16:05.751237 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170703_170709_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JUL 09 23:46:06.703904 TDB",
+            "2017 JUL 17 00:15:26.699530 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170710_170716_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JUL 16 23:46:26.653022 TDB",
+            "2017 JUL 24 00:15:43.330491 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170717_170723_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JUL 23 23:46:43.283843 TDB",
+            "2017 JUL 31 00:16:00.458630 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170724_170730_v03.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 JUL 30 23:47:00.406162 TDB",
+            "2017 AUG 07 00:15:17.975773 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170731_170806_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 AUG 06 23:46:17.924965 TDB",
+            "2017 AUG 14 00:15:35.038164 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170807_170813_v04.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 AUG 13 23:46:34.990426 TDB",
+            "2017 AUG 21 00:15:52.471829 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170814_170820_v03.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 AUG 20 23:46:52.421351 TDB",
+            "2017 AUG 28 00:15:09.600325 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170821_170827_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 AUG 27 23:46:09.549167 TDB",
+            "2017 SEP 04 00:15:26.579285 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170828_170903_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 SEP 03 23:46:26.529738 TDB",
+            "2017 SEP 11 00:16:03.809535 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170904_170910_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 SEP 10 23:46:09.760003 TDB",
+            "2017 SEP 18 00:16:00.118047 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170911_170917_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 SEP 17 23:47:00.069779 TDB",
+            "2017 SEP 25 00:16:05.209557 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170918_170924_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 SEP 24 23:46:11.155845 TDB",
+            "2017 OCT 02 00:16:02.012646 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_170925_171001_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 OCT 01 23:46:07.958075 TDB",
+            "2017 OCT 09 00:16:01.909680 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171002_171008_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 OCT 08 23:46:07.858129 TDB",
+            "2017 OCT 16 00:16:00.584858 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171009_171015_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 OCT 15 23:46:06.532777 TDB",
+            "2017 OCT 23 00:15:32.473999 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171016_171022_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 OCT 22 23:46:32.413990 TDB",
+            "2017 OCT 30 00:15:53.501423 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171023_171029_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 OCT 29 23:46:08.439015 TDB",
+            "2017 NOV 06 00:15:14.901635 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171030_171105_v03.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 NOV 05 23:46:14.839876 TDB",
+            "2017 NOV 13 00:15:34.725002 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171106_171112_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 NOV 12 23:46:34.672914 TDB",
+            "2017 NOV 20 00:15:53.270328 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171113_171119_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 NOV 19 23:46:53.217910 TDB",
+            "2017 NOV 27 00:15:11.488426 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171120_171126_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 NOV 26 23:46:11.435917 TDB",
+            "2017 DEC 04 00:15:29.689355 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171127_171203_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 DEC 03 23:46:29.637146 TDB",
+            "2017 DEC 11 00:15:48.010467 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171204_171210_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 DEC 10 23:46:47.958318 TDB",
+            "2017 DEC 18 00:15:06.063883 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171211_171217_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 DEC 17 23:46:06.012034 TDB",
+            "2017 DEC 25 00:15:24.050402 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171218_171224_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 DEC 24 23:46:23.998833 TDB",
+            "2018 JAN 01 00:15:41.933295 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_171225_171231_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2017 DEC 31 23:46:41.882096 TDB",
+            "2018 JAN 08 00:16:00.794489 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180101_180107_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JAN 07 23:47:00.738851 TDB",
+            "2018 JAN 15 00:16:03.929936 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180108_180114_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JAN 14 23:46:19.278257 TDB",
+            "2018 JAN 22 00:16:03.813385 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180115_180121_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JAN 21 23:46:04.761551 TDB",
+            "2018 JAN 29 00:16:03.635927 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180122_180128_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JAN 28 23:46:04.584173 TDB",
+            "2018 FEB 05 00:16:03.481618 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180129_180204_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 FEB 04 23:46:04.430814 TDB",
+            "2018 FEB 12 00:16:03.134726 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180205_180211_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 FEB 11 23:46:04.084401 TDB",
+            "2018 FEB 19 00:16:03.261018 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180212_180218_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 FEB 18 23:46:04.211344 TDB",
+            "2018 FEB 26 00:16:03.591821 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180219_180225_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 FEB 25 23:46:04.542147 TDB",
+            "2018 MAR 05 00:16:02.736135 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180226_180304_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 MAR 04 23:46:03.687171 TDB",
+            "2018 MAR 12 00:16:02.842168 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180305_180311_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 MAR 11 23:46:03.790274 TDB",
+            "2018 MAR 19 00:16:03.433038 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180312_180318_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 MAR 18 23:46:04.381795 TDB",
+            "2018 MAR 26 00:16:02.551575 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180319_180325_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 MAR 25 23:46:03.503131 TDB",
+            "2018 APR 02 00:16:02.608998 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180326_180401_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 APR 01 23:46:03.561164 TDB",
+            "2018 APR 09 00:16:02.960257 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180402_180408_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 APR 08 23:46:03.912623 TDB",
+            "2018 APR 16 00:16:02.339051 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180409_180415_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 APR 15 23:46:03.291658 TDB",
+            "2018 APR 23 00:16:02.507033 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180416_180422_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 APR 22 23:46:03.459750 TDB",
+            "2018 APR 30 00:16:02.713603 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180423_180429_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 APR 29 23:46:03.666039 TDB",
+            "2018 MAY 07 00:16:02.772771 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180430_180506_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 MAY 06 23:46:03.725147 TDB",
+            "2018 MAY 14 00:16:02.791599 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180507_180513_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 MAY 13 23:46:03.743586 TDB",
+            "2018 MAY 21 00:16:02.578950 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180514_180520_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 MAY 20 23:46:04.532087 TDB",
+            "2018 MAY 28 00:16:03.482814 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180521_180527_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 MAY 27 23:46:04.435971 TDB",
+            "2018 JUN 04 00:16:03.331515 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180528_180603_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JUN 03 23:46:04.284781 TDB",
+            "2018 JUN 11 00:16:04.284654 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180604_180610_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JUN 10 23:46:05.237991 TDB",
+            "2018 JUN 18 00:16:04.265163 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180611_180617_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JUN 17 23:46:05.218470 TDB",
+            "2018 JUN 25 00:16:04.558956 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180618_180624_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JUN 24 23:46:05.509503 TDB",
+            "2018 JUL 02 00:16:04.019695 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180625_180701_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JUL 01 23:46:04.970002 TDB",
+            "2018 JUL 09 00:16:03.988913 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180702_180708_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JUL 08 23:46:04.942210 TDB",
+            "2018 JUL 16 00:16:04.180962 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180709_180715_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JUL 15 23:46:05.132679 TDB",
+            "2018 JUL 23 00:16:03.709006 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180716_180722_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JUL 22 23:46:05.661953 TDB",
+            "2018 JUL 30 00:16:03.993746 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180723_180729_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 JUL 29 23:46:04.943193 TDB",
+            "2018 AUG 06 00:16:04.234395 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180730_180805_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 AUG 05 23:46:06.184743 TDB",
+            "2018 AUG 13 00:16:04.558717 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180806_180812_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 AUG 12 23:46:05.507964 TDB",
+            "2018 AUG 20 00:16:04.209412 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180813_180819_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 AUG 19 23:46:05.156508 TDB",
+            "2018 AUG 27 00:16:04.229513 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180820_180826_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 AUG 26 23:46:05.176810 TDB",
+            "2018 SEP 03 00:16:04.286302 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180827_180902_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 SEP 02 23:46:05.234649 TDB",
+            "2018 SEP 10 00:16:04.509432 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180903_180909_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 SEP 09 23:46:05.457968 TDB",
+            "2018 SEP 17 00:16:03.758302 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180910_180916_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 SEP 16 23:46:04.706449 TDB",
+            "2018 SEP 24 00:16:03.911755 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180917_180923_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 SEP 23 23:46:04.859982 TDB",
+            "2018 OCT 01 00:16:04.256542 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_180924_180930_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 SEP 30 23:46:05.201598 TDB",
+            "2018 OCT 08 00:16:03.950702 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181001_181007_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 OCT 07 23:46:05.895828 TDB",
+            "2018 OCT 15 00:16:04.052396 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181008_181014_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 OCT 14 23:46:04.998862 TDB",
+            "2018 OCT 22 00:16:04.277224 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181015_181021_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 OCT 21 23:46:05.220480 TDB",
+            "2018 OCT 29 00:16:03.493425 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181022_181028_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 OCT 28 23:46:04.436691 TDB",
+            "2018 NOV 05 00:16:03.926089 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181029_181104_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 NOV 04 23:46:04.868476 TDB",
+            "2018 NOV 12 00:16:03.367154 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181105_181111_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 NOV 11 23:46:04.308210 TDB",
+            "2018 NOV 19 00:16:03.646979 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181112_181118_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 NOV 18 23:46:04.590495 TDB",
+            "2018 NOV 26 00:16:03.124002 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181119_181125_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 NOV 25 23:46:04.063798 TDB",
+            "2018 DEC 03 00:16:02.614480 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181126_181202_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 DEC 02 23:46:03.550396 TDB",
+            "2018 DEC 10 00:16:02.741642 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181203_181209_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 DEC 09 23:46:03.680318 TDB",
+            "2018 DEC 17 00:16:02.921845 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181210_181216_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 DEC 16 23:46:03.861750 TDB",
+            "2018 DEC 24 00:16:02.736565 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181217_181223_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 DEC 23 23:46:03.676020 TDB",
+            "2018 DEC 31 00:16:01.870169 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181224_181230_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2018 DEC 30 23:46:02.809195 TDB",
+            "2019 JAN 07 00:16:02.377186 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_181231_190106_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JAN 06 23:46:03.315932 TDB",
+            "2019 JAN 14 00:16:02.157441 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190107_190113_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JAN 13 23:46:03.096097 TDB",
+            "2019 JAN 21 00:16:02.212572 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190114_190120_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JAN 20 23:46:03.151128 TDB",
+            "2019 JAN 28 00:14:42.160931 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190121_190127_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JAN 27 23:46:02.102921 TDB",
+            "2019 FEB 04 00:16:01.010738 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190128_190203_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 FEB 03 23:46:01.950404 TDB",
+            "2019 FEB 11 00:16:01.658779 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190204_190210_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 FEB 10 23:46:02.598995 TDB",
+            "2019 FEB 18 00:16:01.231583 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190211_190217_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 FEB 17 23:46:02.170109 TDB",
+            "2019 FEB 25 00:16:00.576520 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190218_190224_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 FEB 24 23:46:02.514647 TDB",
+            "2019 MAR 04 00:16:00.771348 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190225_190303_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAR 03 23:46:01.709054 TDB",
+            "2019 MAR 11 00:16:01.107495 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190304_190310_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAR 10 23:46:02.043521 TDB",
+            "2019 MAR 18 00:16:00.540449 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190311_190317_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAR 17 23:46:00.475015 TDB",
+            "2019 MAR 25 00:15:59.759440 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190318_190324_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAR 24 23:46:00.698066 TDB",
+            "2019 APR 01 00:15:59.358827 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190325_190331_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAR 31 23:46:00.298673 TDB",
+            "2019 APR 08 00:15:59.520570 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190401_190407_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 APR 07 23:46:00.461817 TDB",
+            "2019 APR 15 00:15:59.380239 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190408_190414_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 APR 14 23:46:00.322346 TDB",
+            "2019 APR 22 00:15:59.223175 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190415_190421_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 APR 21 23:46:00.164342 TDB",
+            "2019 APR 29 00:15:58.394188 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190422_190428_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 APR 28 23:46:00.334635 TDB",
+            "2019 MAY 06 00:15:59.313670 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190429_190505_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAY 05 23:45:59.255546 TDB",
+            "2019 MAY 13 00:15:58.508652 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190506_190512_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAY 12 23:45:59.448969 TDB",
+            "2019 MAY 20 00:15:58.567075 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190513_190519_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAY 19 23:45:59.509052 TDB",
+            "2019 MAY 27 00:15:58.197272 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190520_190526_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 MAY 26 23:46:00.138989 TDB",
+            "2019 JUN 03 00:15:58.788085 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190527_190602_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUN 02 23:45:59.730462 TDB",
+            "2019 JUN 10 00:15:58.807956 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190603_190609_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUN 09 23:45:59.753453 TDB",
+            "2019 JUN 17 00:15:58.141687 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190610_190616_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUN 16 23:45:59.090874 TDB",
+            "2019 JUN 24 00:15:58.056071 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190617_190623_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUN 23 23:45:59.004588 TDB",
+            "2019 JUL 01 00:15:11.576900 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190624_190630_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUN 30 23:45:59.523568 TDB",
+            "2019 JUL 08 00:15:58.254598 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190701_190707_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUL 07 23:45:59.197385 TDB",
+            "2019 JUL 15 00:15:57.934917 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190708_190714_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUL 14 23:45:58.877954 TDB",
+            "2019 JUL 22 00:15:57.458859 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190715_190721_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUL 21 23:45:58.402406 TDB",
+            "2019 JUL 29 00:15:57.862258 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190722_190728_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 JUL 28 23:45:58.806445 TDB",
+            "2019 AUG 05 00:15:57.357765 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190729_190804_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 AUG 04 23:45:58.301132 TDB",
+            "2019 AUG 12 00:15:56.962284 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190805_190811_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 AUG 11 23:45:57.911911 TDB",
+            "2019 AUG 19 00:15:57.388926 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190812_190818_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 AUG 18 23:45:58.338673 TDB",
+            "2019 AUG 26 00:15:56.766685 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190819_190825_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 AUG 25 23:45:57.716961 TDB",
+            "2019 SEP 02 00:15:25.195037 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190826_190901_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 SEP 01 23:45:58.146117 TDB",
+            "2019 SEP 09 00:15:57.496336 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190902_190908_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 SEP 08 23:45:57.447003 TDB",
+            "2019 SEP 16 00:15:56.817213 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190909_190915_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 SEP 15 23:45:57.768129 TDB",
+            "2019 SEP 23 00:15:57.451892 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190916_190922_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 SEP 22 23:45:58.398799 TDB",
+            "2019 SEP 30 00:15:57.356384 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190923_190929_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 SEP 29 23:45:58.302991 TDB",
+            "2019 OCT 07 00:15:57.353940 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_190930_191006_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 OCT 06 23:45:58.300286 TDB",
+            "2019 OCT 14 00:15:57.393640 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191007_191013_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 OCT 13 23:45:58.339066 TDB",
+            "2019 OCT 21 00:15:57.492604 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191014_191020_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 OCT 20 23:45:58.438640 TDB",
+            "2019 OCT 28 00:15:57.628391 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191021_191027_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 OCT 27 23:45:58.575017 TDB",
+            "2019 NOV 04 00:15:57.112581 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191028_191103_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 NOV 03 23:45:58.060257 TDB",
+            "2019 NOV 11 00:15:56.702792 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191104_191110_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 NOV 10 23:45:57.648948 TDB",
+            "2019 NOV 18 00:15:57.219684 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191111_191117_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 NOV 17 23:45:58.164170 TDB",
+            "2019 NOV 25 00:15:56.939184 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191118_191124_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 NOV 24 23:45:56.882849 TDB",
+            "2019 DEC 02 00:15:56.274469 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191125_191201_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 DEC 01 23:45:57.223215 TDB",
+            "2019 DEC 09 00:15:56.388989 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191202_191208_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 DEC 08 23:45:56.338004 TDB",
+            "2019 DEC 16 00:15:55.758359 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191209_191215_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 DEC 15 23:45:56.705055 TDB",
+            "2019 DEC 23 00:15:55.918938 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191216_191222_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 DEC 22 23:45:56.864404 TDB",
+            "2019 DEC 30 00:15:55.223872 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191223_191229_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2019 DEC 29 23:45:56.168388 TDB",
+            "2020 JAN 06 00:15:55.723509 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_191230_200105_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JAN 05 23:45:56.667545 TDB",
+            "2020 JAN 13 00:15:55.496115 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200106_200112_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JAN 12 23:45:57.439401 TDB",
+            "2020 JAN 20 00:15:55.561256 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200113_200119_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JAN 19 23:45:56.503122 TDB",
+            "2020 JAN 27 00:15:55.093451 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200120_200126_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JAN 26 23:45:56.034407 TDB",
+            "2020 FEB 03 00:15:54.914036 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200127_200202_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 FEB 02 23:45:55.854942 TDB",
+            "2020 FEB 10 00:15:55.137549 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200203_200209_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 FEB 09 23:45:56.075235 TDB",
+            "2020 FEB 17 00:15:54.374437 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200210_200216_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 FEB 16 23:45:55.312543 TDB",
+            "2020 FEB 24 00:15:54.845937 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200217_200223_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 FEB 23 23:45:55.784894 TDB",
+            "2020 MAR 02 00:15:54.582959 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200224_200301_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAR 01 23:45:55.519855 TDB",
+            "2020 MAR 09 00:15:26.328497 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200302_200308_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAR 08 23:45:55.266325 TDB",
+            "2020 MAR 16 00:15:54.430228 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200309_200315_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAR 15 23:45:55.367934 TDB",
+            "2020 MAR 23 00:14:56.308608 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200316_200322_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAR 22 23:45:54.446659 TDB",
+            "2020 MAR 30 00:14:41.803993 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200323_200329_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAR 29 23:45:53.741700 TDB",
+            "2020 APR 06 00:15:53.082791 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200330_200405_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 APR 05 23:45:54.017988 TDB",
+            "2020 APR 13 00:15:53.232185 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200406_200412_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 APR 12 23:45:54.168021 TDB",
+            "2020 APR 20 00:15:52.427135 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200413_200419_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 APR 19 23:45:54.365482 TDB",
+            "2020 APR 27 00:15:53.386892 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200420_200426_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 APR 26 23:45:54.325439 TDB",
+            "2020 MAY 04 00:15:52.501098 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200427_200503_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAY 03 23:45:53.441394 TDB",
+            "2020 MAY 11 00:15:52.297803 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200504_200510_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAY 10 23:45:53.237839 TDB",
+            "2020 MAY 18 00:15:51.891509 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200511_200517_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAY 17 23:45:53.833067 TDB",
+            "2020 MAY 25 00:15:52.295179 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200518_200524_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAY 24 23:45:53.236706 TDB",
+            "2020 JUN 01 00:15:20.645721 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200525_200531_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 MAY 31 23:45:52.589241 TDB",
+            "2020 JUN 08 00:15:28.810237 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200601_200607_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUN 07 23:45:52.752914 TDB",
+            "2020 JUN 15 00:15:51.531749 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200608_200614_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUN 14 23:45:52.474346 TDB",
+            "2020 JUN 22 00:15:51.254255 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200615_200621_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUN 21 23:45:52.197291 TDB",
+            "2020 JUN 29 00:15:52.053095 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200622_200628_v03.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUN 28 23:45:52.996912 TDB",
+            "2020 JUL 06 00:15:50.449542 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200629_200705_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUL 05 23:45:51.393989 TDB",
+            "2020 JUL 13 00:14:38.539890 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200706_200712_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUL 12 23:45:51.487198 TDB",
+            "2020 JUL 20 00:15:50.494382 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200713_200719_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUL 19 23:45:51.440099 TDB",
+            "2020 JUL 27 00:15:50.275519 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200720_200726_v02.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 JUL 26 23:45:51.221287 TDB",
+            "2020 AUG 03 00:15:50.955515 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200727_200802_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 AUG 02 23:45:51.901952 TDB",
+            "2020 AUG 10 00:15:50.572602 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200803_200809_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 AUG 09 23:45:51.519409 TDB",
+            "2020 AUG 17 00:15:50.221732 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200810_200816_v01.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2020 AUG 16 23:45:51.170409 TDB",
+            "2020 AUG 24 00:15:51.224457 TDB")
+    File = $osirisrex/kernels/ck/orx_sc_rel_200817_200823_v02.bc
+    Type = Reconstructed
+  End_Group
+End_Object
+End

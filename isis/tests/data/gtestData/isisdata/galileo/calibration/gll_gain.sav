@@ -1,0 +1,82 @@
+C******************************************************************************
+C
+C_TITLE GLL_GAIN.SAV - Determine GAIN calibration file from camera parameters
+C
+C_DESC  This file contains the table which defines the calibration file
+C       to be used as a function of the camera state characteristics.
+C       The parameters which effect the Gain of an image is shown below:
+C   
+C 1 = Mission (always GALILEO)
+C 2 = Filter (0=clear,1=green,2=red,3=violet,4=7560,5=9680,6=7270,7=8890)
+C 3 = Frame Mode Id (F=Full frame mode, S=Summation mode)
+C 4 = Starting Image number
+C 5 = Ending Image number
+C
+C The table defines the name of the Gain File.
+C 6 = Gain File
+C
+C_HIST 25Nov90 Eric Eliason, Original Version
+C      Jul 11 1996 Tracie Sucharski, Modified for Jupiter encounter
+C      Sep 29 1997 TLS, The slope file grns.cal02 replaced with grns.cal03.
+C                   Version 2 never had the McEwen adjustment applied.
+C      Oct 03 2001 Tammy Becker, added the newest JPL file versions
+C      May 08 2002 Tammy Becker, Added more new JPL cal files..these files
+C                                are intended for during and after G29 encounter
+C      May 27 2002 Tbecker - Added new JPL cal files
+C      May 15 2003 Tbecker - Double checked with web-site calinfo file and
+C                            made minor sclock updates
+C****************************************************************************
+C111111122334444444444455555555555666666666666666
+GALILEO 6 F 0           99757699  727f.cal
+GALILEO 6 F 99757700   346405899  727f.cal03
+GALILEO 6 F 346405900  552443499  727f.cal04
+GALILEO 6 F 552443500  999999999  727f.cal05
+GALILEO 6 S 99757700   346405899  727s.cal02
+GALILEO 6 S 346405900  552443499  727s.cal03
+GALILEO 6 S 552443500  999999999  727s.cal04
+GALILEO 4 F 0          99757699   756f.cal
+GALILEO 4 F 99757700   346405899  756f.cal03
+GALILEO 4 F 346405900  552443499  756f.cal04
+GALILEO 4 F 552443500  999999999  756f.cal05
+GALILEO 4 S 99757700   346405899  756s.cal02
+GALILEO 4 S 346405900  552443499  756s.cal03
+GALILEO 4 S 552443500  999999999  756s.cal04
+GALILEO 7 F 0          99757699   889f.cal
+GALILEO 7 F 99757700   346405899  889f.cal03
+GALILEO 7 F 346405900  999999999  889f.cal04
+GALILEO 7 S 99757700   346405899  889s.cal02
+GALILEO 7 S 346405900  999999999  889s.cal03
+GALILEO 5 F 0          99757699   968f.cal
+GALILEO 5 F 99757700   346405899  968f.cal03
+GALILEO 5 F 346405900  999999999  968f.cal04
+GALILEO 5 S 99757700   346405899  968s.cal02
+GALILEO 5 S 346405900  999999999  968s.cal03
+GALILEO 0 F 0          99757699   clrf.cal
+GALILEO 0 F 99757700   346405899  clrf.cal03
+GALILEO 0 F 346405900  552443499  clrf.cal04
+GALILEO 0 F 552443500  999999999  clrf.cal05
+GALILEO 0 S 99757700   346405899  clrs.cal02
+GALILEO 0 S 346405900  552443499  clrs.cal03
+GALILEO 0 S 552443500  999999999  clrs.cal04
+GALILEO 1 F 0          99757699   grnf.cal
+GALILEO 1 F 99757700   346405899  grnf.cal03
+GALILEO 1 F 346405900  552443499  grnf.cal04
+GALILEO 1 F 552443500  999999999  grnf.cal05
+GALILEO 1 S 99757700   346405899  grns.cal03
+GALILEO 1 S 346405900  552443499  grns.cal04
+GALILEO 1 S 552443500  999999999  grns.cal05
+GALILEO 2 F 0          99757699   redf.cal
+GALILEO 2 F 99757700   346405899  redf.cal03
+GALILEO 2 F 346405900  552443499  redf.cal04
+GALILEO 2 F 552443500  999999999  redf.cal05
+GALILEO 2 S 99757700   346405899  reds.cal02
+GALILEO 2 S 346405900  552443499  reds.cal03
+GALILEO 2 S 552443500  999999999  reds.cal04
+GALILEO 3 F 0          99757699   vltf.cal
+GALILEO 3 F 99757700   346405899  vltf.cal03
+GALILEO 3 F 346405900  552443499  vltf.cal04
+GALILEO 3 F 552443500  999999999  vltf.cal05
+GALILEO 3 S 99757700   346405899  vlts.cal02
+GALILEO 3 S 346405900  552443499  vlts.cal03
+GALILEO 3 S 552443500  999999999  vlts.cal04
+

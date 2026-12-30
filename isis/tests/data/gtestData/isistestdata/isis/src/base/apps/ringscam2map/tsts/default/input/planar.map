@@ -1,0 +1,35 @@
+#****************************************************************************
+# This is a map template file for the planar projection.
+#
+# Most of the parameters are commented (#) which means a program will try 
+# to determine a good value.  For example, a program will look at cube
+# labels to determine the target name and then read system radii values.
+#
+# If you want to use something other than a system default uncomment the 
+# approriate line and give the parameter your value.  For example,
+# PixelResolution = 10 <meters/pixel>
+#
+# The planar projection has one required parameter, CenterRadius.
+# If not uncommented in this file, programs usually
+# compute it to be the average of the longitude range.
+#
+#****************************************************************************
+
+Group = Mapping
+  ProjectionName         = Planar
+#  CenterRingRadius      = 200000.0 <meters>
+   CenterRingLongitude   = 0.0 <degrees>
+                         
+  TargetName             = Saturn
+
+  RingLongitudeDirection = CounterClockwise
+#  RingLongitudeDomain   = 180 <degrees>
+
+  MinimumRingRadius      = 0.0 <meters>
+  MaximumRingRadius      = 138000000.0 <meters>
+  MinimumRingLongitude   =  0.0 <degrees>
+  MaximumRingLongitude   = 90.0 <degrees>
+
+  PixelResolution        = 646250.95805009 <meters/pixel>
+# Scale                  = 512.0 <pixels/degree>
+End_Group

@@ -1,6 +1,9 @@
 #include <cmath>
 #include <algorithm>
 
+#include <QFile>
+#include <QSet>
+#include <QTextStream>
 #include "QTemporaryDir"
 #include "IsisDataFixtures.h"
 
@@ -38,6 +41,26 @@ inline QStringList get_header( const CSVReader &csv  ) {
 }
 
 static QString APP_XML = FileName("$ISISROOT/bin/xml/isisdataeval.xml").expanded();
+
+// Files in the committed gtest data tree that are not byte-for-byte copies of
+// the ISISDATA originals (kernel subsets, sparse cubes, synthetic files; see
+// data/gtestData/MANIFEST.tsv), as expanded paths. Their sizes and hashes
+// legitimately differ from the recorded inventory.
+static QSet<QString> generatedDataFiles() {
+  QSet<QString> files;
+  const QString root = QString(_SOURCE_PREFIX) + "/data/gtestData/";
+  QFile manifest(root + "MANIFEST.tsv");
+  if ( !manifest.open(QIODevice::ReadOnly | QIODevice::Text) ) return ( files );
+  QTextStream in(&manifest);
+  in.readLine();  // header
+  while ( !in.atEnd() ) {
+    QStringList cols = in.readLine().split('\t');
+    if ( cols.size() >= 3 && cols[2] != "copy" ) {
+      files.insert( root + cols[0] );
+    }
+  }
+  return ( files );
+}
 
 TEST_F( IsisDataInventory, ConfirmIsisDataInventory ) {
   Pvl appLog;
@@ -191,6 +214,8 @@ TEST_F( IsisDataInventory, CompareHashDataInIsisDataInventory ) {
   PvlGroup &dataDir = Preference::Preferences(true).findGroup("DataDirectory");
   if ( dataDir.hasKeyword( "ISISDATA") ) dataDir.deleteKeyword( "ISISDATA" );
 
+  const QSet<QString> generated = generatedDataFiles();
+
   IsisDataInventoryMap::const_iterator fileinfo = inventory().begin();
   while ( fileinfo != inventory().end() ) {
 
@@ -198,6 +223,10 @@ TEST_F( IsisDataInventory, CompareHashDataInIsisDataInventory ) {
 
       const json_t &jdata = fileinfo.value().data();
       QString source = QString::fromStdString( jdata["source"] );
+      if ( generated.contains( FileName( source ).expanded() ) ) {
+        ++fileinfo;
+        continue;
+      }
 
       // Not all of these files will exist in the currently available ISISDATA
       // To save time only get the smaller ones as set above!

@@ -7,6 +7,8 @@ find files of those names at the top level of this repository. **/
 
 #include "FileName.h"
 
+#include "DataAudit.h"
+
 #include <cmath>
 
 #include <QDate>
@@ -814,6 +816,7 @@ namespace Isis {
 
     int varSearchStartPos = 0;
     int varStartPos = -1;
+    bool usedDataArea = false;
     // Loop while there are any "$" at the current position or after
     // Some "$" might be skipped if no translation can be found
     while((varStartPos = expandedStr.indexOf("$", varSearchStartPos)) != -1) {
@@ -838,6 +841,7 @@ namespace Isis {
             PvlGroup &dataDir = Preference::Preferences().findGroup("DataDirectory");
             if(dataDir.hasKeyword(varName)) {
               varValue = ((QString)dataDir[varName.toStdString().c_str()][0]);
+              usedDataArea = true;
             }
           }
 
@@ -846,6 +850,9 @@ namespace Isis {
             char *val;
             val = getenv(varName.toStdString().c_str());
             if(val != NULL) varValue = val;
+            if (varName == "ISISDATA" || varName == "ISISTESTDATA") {
+              usedDataArea = true;
+            }
           }
 
           // Replace the $xxxx with the pref/env, but don't move
@@ -869,6 +876,10 @@ namespace Isis {
     }
 
     *m_expandedFileNameString = expandedStr;
+
+    if (usedDataArea) {
+      DataAudit::pathExpanded(*m_originalFileNameString, expandedStr);
+    }
   }
 
   /**
