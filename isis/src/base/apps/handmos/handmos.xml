@@ -474,6 +474,10 @@
       external tracking cube as well as clarify why special pixel flags are required when 
       priority=ontop for multiband mosaics. References #2092
     </change>
+    <change name="Tejaswi Naidu" date="2026-12-07">
+      Changed CREATE to a boolean parameter so it accepts TRUE and FALSE as well as
+      YES and NO. Fixes #6198.
+    </change>
   </history>
 
   <oldName>
@@ -849,41 +853,21 @@
 
     <group name="Initialization">
       <parameter name="CREATE">
-        <type>string</type>
-        <default><item>NO</item></default>
+        <type>boolean</type>
+        <default><item>FALSE</item></default>
         <brief>Create the output mosaic</brief>
         <description>
           This parameter is used to specify whether the mosaic needs to be created.
+          Set it to TRUE (or YES) if the output mosaic does not exist and will be
+          created. Leave it FALSE (or NO) if the output mosaic already exists.
         </description>
-
-        <list>
-          <option value="NO">
-            <brief> The output mosaic already exists </brief>
-            <description>
-              Choose this option if the output mosaic already exists.
-            </description>
-            <exclusions>
-              <item>NSAMPLES</item>
-              <item>NLINES</item>
-              <item>NBANDS</item>
-              <item>TRACK</item>
-              <item>PROPAGATE</item>
-            </exclusions>
-          </option>
-
-          <option value="YES">
-            <brief>Create the output mosaic </brief>
-            <description>
-              The output mosaic does not exist and will be created.
-            </description>
-            <inclusions>
-              <item>NSAMPLES</item>
-              <item>NLINES</item>
-              <item>NBANDS</item>
-              <item>PROPAGATE</item>
-            </inclusions>
-          </option>
-        </list>
+        <inclusions>
+          <item>NSAMPLES</item>
+          <item>NLINES</item>
+          <item>NBANDS</item>
+          <item>TRACK</item>
+          <item>PROPAGATE</item>
+        </inclusions>
       </parameter>
      
       <parameter name="TRACK">
