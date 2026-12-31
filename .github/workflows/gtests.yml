@@ -57,6 +57,9 @@ jobs:
           df -h /
 
       - uses: actions/checkout@v4
+        with:
+          # googletest is the gtest submodule (isis/CMakeLists.txt)
+          submodules: recursive
 
       - uses: conda-incubator/setup-miniconda@v3
         with:
@@ -96,6 +99,7 @@ jobs:
                 ringscam2map junocam2isis mrf2isis mroctx2isis tgocassis2isis vims2isis
 
       - name: Run gtests without ISIS data
+        id: gtests
         run: |
           # The gtests must not depend on any data outside the repository.
           unset ISISDATA ISISTESTDATA
@@ -106,7 +110,8 @@ jobs:
                 --timeout 10000 --output-on-failure --output-junit "$GITHUB_WORKSPACE/build/gtests.xml"
 
       - name: Check that only the gtest data tree was used
-        if: always()
+        # after the tests ran, pass or fail; not when the build never got there
+        if: always() && (steps.gtests.outcome == 'success' || steps.gtests.outcome == 'failure')
         run: |
           # Relative paths are fixtures' own data areas under isis/tests
           # (e.g. data/isisdata/mockup); absolute ones must be in the checkout.
