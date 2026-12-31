@@ -75,6 +75,8 @@ requirements:
    - icu
    - inja
    - jama
+   # libopencv 4.12 links libjasper.so.7; jasper 4.3 ships .so.8 (see environment.yml)
+   - jasper >=4.2,<4.3
    - kalasiris
    - krb5
    - libboost >=1.88.0,<1.89
