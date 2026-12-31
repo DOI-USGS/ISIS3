@@ -46,6 +46,8 @@ jobs:
       # (isis/tests/CMakeLists.txt)
       CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
       ISIS_DATA_AUDIT: ${{ github.workspace }}/build/data_audit.tsv
+      # expect the failures in isis/tests/known_failures.txt (this workflow only)
+      ISIS_GTEST_KNOWN_FAILURES: "1"
 
     steps:
       - name: Free disk space

@@ -63,3 +63,13 @@ target_precompile_headers(runISISTests PRIVATE
 target_compile_options(runISISTests PRIVATE $<$<CXX_COMPILER_ID:GNU>:-fpch-preprocess>)
 
 gtest_discover_tests(runISISTests WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/tests PROPERTIES DISCOVERY_TIMEOUT 6000)
+
+# Mark the tests in known_failures.txt as expected failures (or disabled).
+# Appended after gtest_discover_tests so ctest includes it after the tests.
+if(APPLE)
+  set(ISIS_GTEST_PLATFORM macos)
+else()
+  set(ISIS_GTEST_PLATFORM linux)
+endif()
+configure_file(KnownFailures.cmake.in ${CMAKE_CURRENT_BINARY_DIR}/KnownFailures.cmake @ONLY)
+set_property(DIRECTORY APPEND PROPERTY TEST_INCLUDE_FILES ${CMAKE_CURRENT_BINARY_DIR}/KnownFailures.cmake)

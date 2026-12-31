@@ -144,7 +144,7 @@ namespace Isis {
                                         0, 0);
 
           if (err >= CE_Failure) {
-            QString msg = "Failure when trying to read image";
+            QString msg = "Failure when trying to read image: " + QString(CPLGetLastErrorMsg());
             throw IException(IException::Unknown, msg, _FILEINFO_);
           }
 
@@ -169,7 +169,7 @@ namespace Isis {
                                         m_pixelType,
                                         0, 0);
           if (err >= CE_Failure) {
-            QString msg = "Failure when trying to read image";
+            QString msg = "Failure when trying to read image: " + QString(CPLGetLastErrorMsg());
             throw IException(IException::Unknown, msg, _FILEINFO_);
           }
 

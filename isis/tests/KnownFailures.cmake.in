@@ -1,0 +1,51 @@
+# Included by ctest after the discovered gtests (TEST_INCLUDE_FILES, see
+# CMakeLists.txt): applies known_failures.txt to them. The list is read when
+# ctest runs, so editing it needs no reconfigure.
+#
+# Opt-in: only the GitHub gtests workflow (.github/workflows/gtests.yml) sets
+# ISIS_GTEST_KNOWN_FAILURES=1. Every other run (Jenkins/CodeBuild, local)
+# reports these tests' real results.
+if(NOT "$ENV{ISIS_GTEST_KNOWN_FAILURES}" STREQUAL "1")
+  return()
+endif()
+
+# Only gtests: runISISTests_TESTS is the list gtest_discover_tests defined in
+# the file ctest included just before this one.
+if(NOT DEFINED runISISTests_TESTS)
+  message(WARNING "known_failures.txt: no discovered gtests; not applied")
+  return()
+endif()
+
+set(platform "@ISIS_GTEST_PLATFORM@")
+file(STRINGS "@CMAKE_CURRENT_SOURCE_DIR@/known_failures.txt" knownFailureLines)
+foreach(line IN LISTS knownFailureLines)
+  string(REGEX REPLACE "#.*" "" line "${line}")
+  string(STRIP "${line}" line)
+  if(line STREQUAL "")
+    continue()
+  endif()
+  string(REGEX MATCH "^([a-z-]+)[ \t]+([^ \t]+)$" matched "${line}")
+  if(NOT matched)
+    message(WARNING "known_failures.txt: cannot parse '${line}'")
+    continue()
+  endif()
+  set(mode "${CMAKE_MATCH_1}")
+  set(name "${CMAKE_MATCH_2}")
+  if(NOT name IN_LIST runISISTests_TESTS)
+    message(WARNING "known_failures.txt: '${name}' is not a gtest; ignored")
+    continue()
+  endif()
+  if(mode MATCHES "-(linux|macos)$")
+    if(NOT CMAKE_MATCH_1 STREQUAL platform)
+      continue()
+    endif()
+    string(REGEX REPLACE "-(linux|macos)$" "" mode "${mode}")
+  endif()
+  if(mode STREQUAL "xfail")
+    set_tests_properties("${name}" PROPERTIES WILL_FAIL TRUE LABELS "xfail")
+  elseif(mode STREQUAL "disable")
+    set_tests_properties("${name}" PROPERTIES DISABLED TRUE)
+  else()
+    message(WARNING "known_failures.txt: unknown mode '${mode}' for ${name}")
+  endif()
+endforeach()
