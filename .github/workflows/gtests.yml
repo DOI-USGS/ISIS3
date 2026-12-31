@@ -91,12 +91,11 @@ jobs:
                 ../isis
 
       - name: Build
-        # runISISTests, plus the apps some gtests run as subprocesses
-        # ($ISISROOT/bin/<app>; see FunctionalTestsGdalVsiImport.cpp and
-        # FunctionalTestsRingscam2map.cpp)
+        # runISISTests (which pulls in the runtime-loaded plugins) and every
+        # app: the gtests and the code they test run apps as subprocesses
+        # ($ISISROOT/bin/<app>), several with names chosen at runtime.
         run: |
-          ninja -C build runISISTests \
-                ringscam2map junocam2isis mrf2isis mroctx2isis tgocassis2isis vims2isis
+          ninja -C build runISISTests isis_apps
 
       - name: Run gtests without ISIS data
         id: gtests

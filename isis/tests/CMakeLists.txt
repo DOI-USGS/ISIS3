@@ -47,6 +47,11 @@ add_executable(runISISTests
                ${test_source})
 
 target_link_libraries(runISISTests isis ${MISSION_LIBS} ${ALLLIBS} gmock_main)
+
+# The photometric, atmospheric and projection plugins are loaded with
+# QLibrary at runtime, so building runISISTests alone would not build them.
+get_property(isisPluginLibs GLOBAL PROPERTY ISIS_PLUGIN_LIBS)
+add_dependencies(runISISTests ${isisPluginLibs})
 target_compile_definitions(runISISTests PRIVATE -D_SOURCE_PREFIX="${CMAKE_CURRENT_SOURCE_DIR}")
 
 # Most test files include these; compiling them once instead of in every test

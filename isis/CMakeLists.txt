@@ -495,6 +495,12 @@ file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/appdata/translations
 # Have CMake process all of the source code and tests.
 add_subdirectory(src objects)
 
+# 'ninja isis_apps' builds every application (bin/) without the legacy unit
+# test executables; the gtests run some apps as subprocesses.
+get_property(isisAppTargets GLOBAL PROPERTY ISIS_APP_TARGETS)
+add_custom_target(isis_apps)
+add_dependencies(isis_apps ${isisAppTargets})
+
 if(APPLE)
  set(SO ".dylib")
 else()
