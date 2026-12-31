@@ -31,6 +31,9 @@ dependencies:
   - icu
   - inja
   - jama
+  # libopencv 4.12 links libjasper.so.7; jasper 4.3 moved to .so.8 but
+  # opencv's metadata still accepts it, so a fresh solve breaks imgcodecs
+  - jasper >=4.2,<4.3
   - kalasiris
   - krb5
   - libboost >=1.88.0,<1.89
