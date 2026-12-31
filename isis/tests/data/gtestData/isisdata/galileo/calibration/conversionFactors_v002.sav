@@ -1,0 +1,86 @@
+GainRatios = (47.135,
+              9.771,
+              4.824,
+              1.000)
+
+Group = ConversionFactors
+  TargetName = V
+  FloatToRef = (1.200E-02,  
+                6.574E-03,  
+                1.223E-02,  
+                2.913E-03,  
+                1.877E-02,  
+                5.152E-02,  
+                1.804E-02,  
+                2.763E-02)  
+  FloatToRad = (2.118E+01,   
+                1.431E+01,   
+                2.218E+01,   
+                5.372E+00,   
+                2.760E+01,   
+                4.729E+01,   
+                2.809E+01,   
+                3.147E+01)   
+EndGroup
+
+Group = ConversionFactors
+  TargetName = E1
+  FloatToRef = (1.356E-02, 
+                7.430E-03, 
+                1.382E-02, 
+                3.292E-03, 
+                2.122E-02, 
+                5.823E-02, 
+                2.039E-02, 
+                3.116E-02) 
+
+  FloatToRad = (2.393E+01, 
+                1.617E+01, 
+                2.507E+01, 
+                6.070E+00, 
+                3.119E+01, 
+                5.344E+01, 
+                3.173E+01, 
+                3.549E+01) 
+EndGroup
+
+Group = ConversionFactors
+  MinimumTargetName = 30
+  FloatToRef = (4.358e-03, 
+                2.324e-03, 
+                5.094e-03, 
+                4.598e-04, 
+                8.210e-03, 
+                1.749e-02, 
+                7.686e-03, 
+                1.275e-02) 
+           
+  FloatToRad = (7.926e-00, 
+                5.063e-00, 
+                9.259e-00, 
+                8.510e-01, 
+                1.208e+01, 
+                1.597e+01, 
+                1.197e+01, 
+                1.452e+01) 
+EndGroup
+
+Group = ConversionFactors
+  FloatToRef = (4.358E-03, 
+                2.440E-03, 
+                5.155E-03, 
+                4.384E-04, 
+                8.007E-03, 
+                1.486E-02, 
+                7.587E-03, 
+                1.120E-02) 
+           
+  FloatToRad = (7.853E+00, 
+                5.315E+00, 
+                9.363E+00, 
+                8.107E-01, 
+                1.177E+01, 
+                1.356E+01, 
+                1.181E+01, 
+                1.276E+01)
+EndGroup

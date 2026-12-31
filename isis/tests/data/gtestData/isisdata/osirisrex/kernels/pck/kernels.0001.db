@@ -1,0 +1,27 @@
+Object = TargetAttitudeShape
+  Group = Selection
+    Match = ("Instrument","TargetName","Bennu")
+    File = ("osirisrex", "kernels/pck/bennu_v??.tpc")
+# For now, this is in ../tspk/kernels.XXXX.db until it is finalized
+#    File = ("osirisrex", "kernels/pck/pck?????.tpc")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","TargetName","Moon")
+    File = ("osirisrex", "kernels/pck/moon_pa_de421_1900-????.bpc")
+    File = ("osirisrex", "kernels/fk/moon_??????.tf")
+    File = ("osirisrex", "kernels/fk/moon_assoc_me.tf")
+    File = ("osirisrex", "kernels/pck/pck?????.tpc")
+#    Must ensure this kernel is set up in the ../tspk kernel config
+#    File = ("osirisrex", "kernels/tspk/de421.bsp")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","TargetName","Earth")
+#    File = ("osirisrex", "kernels/pck/earth_000101_180121_17103?.bpc")
+    File = ("osirisrex", "kernels/pck/earth_latest_high_prec.bpc")
+    File = ("osirisrex", "kernels/fk/earth_assoc_itrf??.tf")
+    File = ("osirisrex", "kernels/pck/pck?????.tpc")
+  EndGroup
+
+EndObject

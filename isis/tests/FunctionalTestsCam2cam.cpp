@@ -228,7 +228,9 @@ TEST_F(DefaultCube, FunctionalTestCam2CamOffbody) {
   v_longitude = from_dsk->UniversalLongitude( );
 
   // Check that the values are as expected.
-  EXPECT_NEAR( v_latitude,  -25.438270031992843,  tolerance_d );
+  // Values for the 4610-vertex resampling of the Bennu global DSK in the
+  // gtest data tree (-25.438270031992843 with the full 0.88 m model).
+  EXPECT_NEAR( v_latitude,  -25.512667969626452,  tolerance_d );
   EXPECT_NEAR( v_longitude, 329.25585471583702,  tolerance_d );  
   // EXPECT_NEAR( v_latitude,  -27.334564355166282,  tolerance_d );
   // EXPECT_NEAR( v_longitude, 332.723940352585032,  tolerance_d );  
@@ -332,7 +334,8 @@ TEST_F(DefaultCube, FunctionalTestCam2CamOffbody) {
 
  
   // Check a pixel that is on the target, but in an occluded area in the DSK.
-  v_match_sample = 207.0;
+  // (207, 23) with the full 0.88 m model; occluded in the resampled one too.
+  v_match_sample = 218.0;
   v_match_line   =  23.0;
 
   // This pixel should return a valid surface location in both cubes because it is

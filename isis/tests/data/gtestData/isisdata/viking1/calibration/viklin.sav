@@ -1,0 +1,136 @@
+#*****************************************************************************
+#
+# General description of VIKLIN.SAV file.
+#
+# This file contains the coefficients necessary to make a correction to
+# the non-linearity response of a vidicon camera. Currently only the
+# High level DN non-linearity problem is considered.
+#
+# The equation for the non-linearity correction is:
+#
+#      
+#  DNl  = A*(Dn+Dc) + B*((Dn+Dc)/XNORM)**K + Dc
+#     
+#                        B = derived coefficient
+#                        K = linearizing power read from input
+#                        XNORM = normalizing coefficient (usually 128)
+#                        A = (128 - B)/128
+#                       Dn = Raw DN value
+#                       Dc = Dark current correction value
+#     
+#
+# Field   1- Columns  1 -  8  - MISSION
+# Field   2- Columns  9 - 12  - SPACECRAFT_NO
+# Field   3- Columns 13 - 16  - CAL_TARGET_CODE
+# Field   4- Columns 17 - 20  - CAMERA
+# Field   5- Columns 21 - 24  - WAVE_LENGTH
+# Field   6- Columns 25 - 28  - CAMERA_STATE_1
+# Field   7- Columns 29 - 32  - CAMERA_STATE_2
+# Field   8- Columns 33 - 36  - CAMERA_STATE_3
+# Field   9- Columns 34 - 40  - CAMERA_STATE_4
+# 
+# Given the Calibrations state of the camera from the fields shown above
+# use the data below in the decalibration.
+#
+# Field  10- Columns 41 - 45  - High End non-linearity correction (B)
+# Field  11- Columns 46 - 50  - Power of non-linearity (K)
+# Field  12- Columns 51 - 55  - Normalizing power (usually 128)
+#
+#miss   cft tar cam flt scn nul gan nul 
+#CCCCCCCAAAABBBBCCCCDDDDEEEEFFFFGGGGHHHHIIIIIDDDDDJJJJJ
+VIKING  1       4   1   1   0   0       0.00     4 128.
+VIKING  1       4   1   1   1   0       0.00     4 128.
+VIKING  1       4   1   1   0   1       0.00     4 128.
+VIKING  1       4   1   1   1   1       0.00     4 128.
+VIKING  1       4   2   1   0   0       0.00     4 128.
+VIKING  1       4   2   1   1   0       0.00     4 128.
+VIKING  1       4   2   1   0   1       0.00     4 128.
+VIKING  1       4   2   1   1   1       0.00     4 128.
+VIKING  1       4   3   1   0   0       0.00     4 128.
+VIKING  1       4   3   1   1   0       0.00     4 128.
+VIKING  1       4   3   1   0   1       0.00     4 128.
+VIKING  1       4   3   1   1   1       0.00     4 128.
+VIKING  1       4   4   1   0   0       0.00     4 128.
+VIKING  1       4   4   1   1   0       0.00     4 128.
+VIKING  1       4   4   1   0   1       0.00     4 128.
+VIKING  1       4   4   1   1   1       0.00     4 128.
+VIKING  1       4   5   1   0   0       0.00     4 128.
+VIKING  1       4   5   1   1   0       0.00     4 128.
+VIKING  1       4   5   1   0   1       0.00     4 128.
+VIKING  1       4   5   1   1   1       0.00     4 128.
+VIKING  1       4   6   1   0   0       0.00     4 128.
+VIKING  1       4   6   1   1   0       0.00     4 128.
+VIKING  1       4   6   1   0   1       0.00     4 128.
+VIKING  1       4   6   1   1   1       0.00     4 128.
+VIKING  1       7   1   1   0   0       0.00     4 128.
+VIKING  1       7   1   1   1   0       0.00     4 128.
+VIKING  1       7   1   1   0   1       0.00     4 128.
+VIKING  1       7   1   1   1   1       0.00     4 128.
+VIKING  1       7   2   1   0   0       0.00     4 128.
+VIKING  1       7   2   1   1   0       0.00     4 128.
+VIKING  1       7   2   1   0   1       0.00     4 128.
+VIKING  1       7   2   1   1   1       0.00     4 128.
+VIKING  1       7   3   1   0   0       0.00     4 128.
+VIKING  1       7   3   1   1   0       0.00     4 128.
+VIKING  1       7   3   1   0   1       0.00     4 128.
+VIKING  1       7   3   1   1   1       0.00     4 128.
+VIKING  1       7   4   1   0   0       0.00     4 128.
+VIKING  1       7   4   1   1   0       0.00     4 128.
+VIKING  1       7   4   1   0   1       0.00     4 128.
+VIKING  1       7   4   1   1   1       0.00     4 128.
+VIKING  1       7   5   1   0   0       0.00     4 128.
+VIKING  1       7   5   1   1   0       0.00     4 128.
+VIKING  1       7   5   1   0   1       0.00     4 128.
+VIKING  1       7   5   1   1   1       0.00     4 128.
+VIKING  1       7   6   1   0   0       0.00     4 128.
+VIKING  1       7   6   1   1   0       0.00     4 128.
+VIKING  1       7   6   1   0   1       0.00     4 128.
+VIKING  1       7   6   1   1   1       0.00     4 128.
+VIKING  2       6   1   1   0   0       0.00     4 128.
+VIKING  2       6   1   1   1   0       0.00     4 128.
+VIKING  2       6   1   1   0   1       0.00     4 128.
+VIKING  2       6   1   1   1   1       0.00     4 128.
+VIKING  2       6   2   1   0   0       0.00     4 128.
+VIKING  2       6   2   1   1   0       0.00     4 128.
+VIKING  2       6   2   1   0   1       0.00     4 128.
+VIKING  2       6   2   1   1   1       0.00     4 128.
+VIKING  2       6   3   1   0   0       0.00     4 128.
+VIKING  2       6   3   1   1   0       0.00     4 128.
+VIKING  2       6   3   1   0   1       0.00     4 128.
+VIKING  2       6   3   1   1   1       0.00     4 128.
+VIKING  2       6   4   1   0   0       0.00     4 128.
+VIKING  2       6   4   1   1   0       0.00     4 128.
+VIKING  2       6   4   1   0   1       0.00     4 128.
+VIKING  2       6   4   1   1   1       0.00     4 128.
+VIKING  2       6   5   1   0   0       0.00     4 128.
+VIKING  2       6   5   1   1   0       0.00     4 128.
+VIKING  2       6   5   1   0   1       0.00     4 128.
+VIKING  2       6   5   1   1   1       0.00     4 128.
+VIKING  2       6   6   1   0   0       0.00     4 128.
+VIKING  2       6   6   1   1   0       0.00     4 128.
+VIKING  2       6   6   1   0   1       0.00     4 128.
+VIKING  2       6   6   1   1   1       0.00     4 128.
+VIKING  2       8   1   1   0   0       0.00     4 128.
+VIKING  2       8   1   1   1   0       0.00     4 128.
+VIKING  2       8   1   1   0   1       0.00     4 128.
+VIKING  2       8   1   1   1   1       0.00     4 128.
+VIKING  2       8   2   1   0   0       0.00     4 128.
+VIKING  2       8   2   1   1   0       0.00     4 128.
+VIKING  2       8   2   1   0   1       0.00     4 128.
+VIKING  2       8   2   1   1   1       0.00     4 128.
+VIKING  2       8   3   1   0   0       0.00     4 128.
+VIKING  2       8   3   1   1   0       0.00     4 128.
+VIKING  2       8   3   1   0   1       0.00     4 128.
+VIKING  2       8   3   1   1   1       0.00     4 128.
+VIKING  2       8   4   1   0   0       0.00     4 128.
+VIKING  2       8   4   1   1   0       0.00     4 128.
+VIKING  2       8   4   1   0   1       0.00     4 128.
+VIKING  2       8   4   1   1   1       0.00     4 128.
+VIKING  2       8   5   1   0   0       0.00     4 128.
+VIKING  2       8   5   1   1   0       0.00     4 128.
+VIKING  2       8   5   1   0   1       0.00     4 128.
+VIKING  2       8   5   1   1   1       0.00     4 128.
+VIKING  2       8   6   1   0   0       0.00     4 128.
+VIKING  2       8   6   1   1   0       0.00     4 128.
+VIKING  2       8   6   1   0   1       0.00     4 128.
+VIKING  2       8   6   1   1   1       0.00     4 128.

@@ -1,0 +1,15 @@
+Object = InstrumentAddendum
+  Group = Selection
+    Match = ("Instrument","InstrumentId","VIMS")
+    File  = ("cassini", "kernels/iak/vimsAddendum??.ti")
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","ISSNA")
+    File  = ("cassini", "kernels/iak/IssNAAddendum???.ti")
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","ISSWA")
+    File  = ("cassini", "kernels/iak/IssWAAddendum???.ti")
+  EndGroup
+EndObject
+

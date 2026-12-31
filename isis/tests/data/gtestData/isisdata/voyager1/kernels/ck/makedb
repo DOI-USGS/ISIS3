@@ -1,0 +1,11 @@
+#!/bin/csh
+#  Comments: 2021 03 15 Kristin Berry - Added smithed kernel for Europa
+#
+
+kerneldbgen to='kernels_europa.????.db' type=CK \
+            recondir='$voyager1/kernels/ck' \
+            smitheddir='$voyager1/kernels/ck' \
+            smithedfilter=\("vg1_eur_usgs2020.bc"\) \
+            sclk='$voyager1/kernels/sclk/vg100008.tsc' \
+            lsk='$base/kernels/lsk/naif0009.tls'
+            

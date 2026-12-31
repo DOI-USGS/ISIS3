@@ -1,0 +1,31 @@
+Object = Instrument
+  Group = Selection
+    Match = ("Instrument","InstrumentId","PolyCam")
+    File  = ("osirisrex", "kernels/ik/orx_ocams_v??.ti")
+    File  = ("osirisrex", "kernels/fk/orx_struct_polycam_v??.bc" )
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","MapCam")
+    File  = ("osirisrex", "kernels/ik/orx_ocams_v??.ti")
+    File  = ("osirisrex", "kernels/fk/orx_struct_mapcam_v??.bc" )
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","SamCam")
+    File  = ("osirisrex", "kernels/ik/orx_ocams_v??.ti")
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","NAVCam")
+    File  = ("osirisrex", "kernels/ik/orx_navcam_v??.ti")
+    File  = ("osirisrex", "kernels/spk/orx_struct_v??.bsp" )
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","NFTCam")
+    File  = ("osirisrex", "kernels/ik/orx_navcam_v??.ti")
+    File  = ("osirisrex", "kernels/spk/orx_struct_v??.bsp" )
+  EndGroup
+  Group = Selection
+    Match = ("Instrument","InstrumentId","StowCam")
+    File  = ("osirisrex", "kernels/ik/orx_stowcam_v??.ti")
+    File  = ("osirisrex", "kernels/spk/orx_struct_v??.bsp" )
+  EndGroup
+EndObject

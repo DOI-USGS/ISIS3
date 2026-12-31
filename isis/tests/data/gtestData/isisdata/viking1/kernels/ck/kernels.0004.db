@@ -1,0 +1,15 @@
+Object = SpacecraftPointing
+  RunTime = 2005-11-15T16:54:33
+
+  Group = Dependencies
+    SpacecraftClockKernel = $viking1/kernels/sclk/vo1_fict.tsc
+    LeapsecondKernel       = $base/kernels/lsk/naif0008.tls
+  End_Group
+
+  Group = Selection
+    Time = ("1976 JUN 16 16:51:43.109 TDB", "1980 JUL 30 22:15:50.652 TDB")
+    File = $viking1/kernels/ck/vo1_sedr_ck2.bc
+    Type = Reconstructed
+  End_Group
+End_Object
+End

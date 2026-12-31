@@ -1,0 +1,10 @@
+# See the readme for more information about the available but unused 
+# frame-override kernels em16_tgo_sc_mars_noa_vNN.tf and em16_tgo_sc_mars_npo_vNN.tf 
+
+Object = Frame
+  Group = Selection
+    File  = ("tgo", "kernels/fk/em16_tgo_v??.tf")
+    File  = ("tgo", "kernels/fk/em16_tgo_ops_v02.tf")
+    File = ("tgo", "kernels/fk/rssd????.tf")
+  EndGroup
+EndObject

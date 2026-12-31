@@ -1,0 +1,67 @@
+# These coefficients come from the
+# calibration document titled: 
+#   Mars Reconnaissance Orbiter Mars Color Imager (MARCI):
+#   Instrument Description, Calibration, and Performance
+#
+#
+# J.F. Bell III, M.J. Wolff, M.C. Malin, W.M. Calvin, B.A. Cantor, 
+# M.A. Caplinger, R.T. Clancy, K.S. Edgett3, L.J. Edwards5, J. Fahle, 
+# F. Ghaemi, R.M. Haberle, A. Hale, P.B. James, S.W. Lee, 
+# T. McConnochie, E. Noe Dobrea1, M.A. Ravine, D. Schaeffer, 
+# K.D. Supulver, and P.C. Thomas
+#
+#
+# Submitted to J. Geophys. Res. . Planets
+# 8 December, 2008
+#
+# The equations are defined on pages 62 to 63, and the
+# coefficients are defined in Table 5 of the document.
+
+Object = Filter
+  FilterName            = Blue
+  FilterNumber          = 1
+  RadianceCoefficient   = 0.793
+  SolarSpectralDistance = 1798.4
+EndObject
+
+Object = Filter
+  FilterName            = Green
+  FilterNumber          = 2
+  RadianceCoefficient   = 1.124
+  SolarSpectralDistance = 1875.7
+EndObject
+
+Object = Filter
+  FilterName            = Orange
+  FilterNumber          = 3
+  RadianceCoefficient   = 0.751
+  SolarSpectralDistance = 1742.7
+EndObject
+
+Object = Filter
+  FilterName            = Red
+  FilterNumber          = 4
+  RadianceCoefficient   = 0.882
+  SolarSpectralDistance = 1580.7
+EndObject
+
+Object = Filter
+  FilterName            = NIR
+  FilterNumber          = 5
+  RadianceCoefficient   = 0.777
+  SolarSpectralDistance = 1360.3
+EndObject
+
+Object = Filter
+  FilterName            = ShortUV
+  FilterNumber          = 6
+  RadianceCoefficient   = 0.0128
+  SolarSpectralDistance = 132.08
+EndObject
+
+Object = Filter
+  FilterName            = LongUV
+  FilterNumber          = 7
+  RadianceCoefficient   = 0.0250
+  SolarSpectralDistance = 755.64
+EndObject

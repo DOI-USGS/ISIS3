@@ -14,8 +14,9 @@ jobs:
       - name: Get changed files
         id: files
         run: |
-          files=$(gh api \
-            repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files \
+          # --paginate: the API returns 30 files per page
+          files=$(gh api --paginate \
+            "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100" \
             --jq '.[].filename')
           echo "Changed files:"
           printf '  -> %s\n' $files

@@ -1,5 +1,10 @@
 name: Github to Gitlab CI - Run CodeBuild
 
+# Runs the full test suite with ISIS data in CodeBuild. Every run needs a
+# maintainer's approval: the build job uses the "full-ci-approval"
+# environment, which must have required reviewers set in Settings ->
+# Environments. The gtests run without data or approval in gtests.yml.
+
 env:
   PR_NUMBER: ${{ github.event.number }}
   GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
@@ -13,6 +18,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: full-ci-approval
 
     steps:
       - uses: actions/checkout@v4

@@ -1,0 +1,8 @@
+# All currently provided kernels are step
+Object = SpacecraftClock
+  Group = Selection
+    File = ("tgo", "kernels/sclk/em16_tgo_step_????????.tsc")
+  EndGroup
+EndObject
+
+

@@ -1,0 +1,9 @@
+#!/bin/csh
+#
+#  Generate kernel database from existing kernels
+kerneldbgen to='kernels.????.db' type=SPK \
+            recondir='$smart1/kernels/spk' \
+            reconfilter='ORMS__[0,9]???????????_?????.BSP' \
+            predictdir='$smart1/kernels/spk' \
+            predictfilter='ORMS_______________?????.BSP' \
+            lsk='$base/kernels/lsk/naif????.tls'

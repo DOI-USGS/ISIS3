@@ -1,0 +1,80 @@
+KPL/IK
+
+Hayabusa XRS instrument and frame kernel file
+----------------------------------------------------------------
+
+   Version 1.0 by Kazunori Ogawa, ISAS/JAXA, 25 Nov. 2005.
+   Version 0.0 by Kazunori Ogawa, ISAS/JAXA, 20 Sep. 2005.
+
+\begindata
+
+   FRAME_HAYABUSA_SC_BUS_PRIME  = -130000
+   FRAME_-130000_NAME        = 'HAYABUSA_SC_BUS_PRIME'
+   FRAME_-130000_CLASS       = 3
+   FRAME_-130000_CLASS_ID    = -130000
+   FRAME_-130000_CENTER      = -130
+   CK_-130000_SCLK           = -130
+   CK_-130000_SPK            = -130
+
+\begintext
+
+   XRS instrument frame definition. Required to support automatic 
+   frame transformations. Orientation of this frame is a constant 
+   offset from s/c prime frame specified in the frame definition.
+   
+   Note that angles in the frame definitions are specified for "from
+   instrument to base (relative to) frame" transformation.
+
+\begindata
+
+   FRAME_HAYABUSA_XRS        = -130400
+   FRAME_-130400_NAME        = 'HAYABUSA_XRS'
+   FRAME_-130400_CLASS       = 4
+   FRAME_-130400_CLASS_ID    = -130400
+   FRAME_-130400_CENTER      = -130
+   TKFRAME_-130400_SPEC      = 'ANGLES'
+   TKFRAME_-130400_RELATIVE  = 'HAYABUSA_XRS_IDEAL'
+   TKFRAME_-130400_ANGLES    = ( 0.0, 0.0, 0.0 )
+   TKFRAME_-130400_AXES      = (   1,   2,   3 )
+   TKFRAME_-130400_UNITS     = 'DEGREES'
+
+   FRAME_HAYABUSA_XRS_IDEAL  = -130410
+   FRAME_-130410_NAME        = 'HAYABUSA_XRS_IDEAL'
+   FRAME_-130410_CLASS       = 4
+   FRAME_-130410_CLASS_ID    = -130410
+   FRAME_-130410_CENTER      = -130
+   TKFRAME_-130410_SPEC      = 'ANGLES'
+   TKFRAME_-130410_RELATIVE  = 'HAYABUSA_SC_BUS_PRIME'
+   TKFRAME_-130410_ANGLES    = ( 180.0, 0.0, 0.0 )
+   TKFRAME_-130410_AXES      = (   1,     2,     3 )
+   TKFRAME_-130410_UNITS     = 'DEGREES'
+
+\begintext
+   
+   Instrument FOV shape/orientation definitions. Conform to 
+   specification in the header of the GETFOV subroutine. 
+   Corner directions are given counterclockwise as seen from 
+   boresight.
+   
+   FOV corner directions are defined assuming that:
+   
+    - FOV has square shape with its sides along X and Y 
+      axes of the instruments frame;
+    - FOV angular size in X direction is 3.5 degrees; 
+      in Y direction -- 3.5 degrees;
+    - boresight vector intersect FOV exactly in the center of 
+      the rectangle;
+   
+\begindata
+
+   INS-130400_FOV_FRAME            = 'HAYABUSA_XRS'
+   INS-130400_FOV_SHAPE            = 'POLYGON'
+   INS-130400_BORESIGHT            = ( 0.0   0.0   1.0 )
+   INS-130400_FOV_BOUNDARY_CORNERS = (
+                                        0.030552763    0.030552763   1.0
+                                       -0.030552763    0.030552763   1.0
+                                       -0.030552763   -0.030552763   1.0
+                                        0.030552763   -0.030552763   1.0
+                                    )
+
+\begintext

@@ -682,3 +682,48 @@ TEST_F(ReadWriteTiff, GdalIoTestsReadOutside) {
     EXPECT_EQ(brickDoubleBuff[i], resultVec[i]);
   }
 }
+
+// Multi-band bricks: each band must land in its own slice of the buffer,
+// both for in-bounds reads and for bricks that extend past the image.
+TEST_F(ReadWriteTiff, GdalIoTestsReadMultiBandBrick) {
+  const int ns = 4, nl = 3, nb = 3;
+  createSizedTiff(ns, nl, nb, Real);
+  dataset = GDALDataset::FromHandle(GDALOpen(path.toStdString().c_str(), GA_Update));
+  dbuf = CPLMalloc(sizeof(float) * ns * nl);
+  for (int b = 1; b <= nb; b++) {
+    for (int i = 0; i < ns * nl; i++) {
+      ((float *) dbuf)[i] = 100 * b + i;  // band b, sample s, line l -> 100b + (l-1)ns + (s-1)
+    }
+    ASSERT_LT(dataset->GetRasterBand(b)->RasterIO(GF_Write, 0, 0, ns, nl, dbuf, ns, nl,
+                                                  GDT_Float32, 0, 0), CE_Failure);
+  }
+  dataset->Close();
+  dataset = NULL;
+
+  auto expected = [&](int s, int l, int b) { return 100.0 * b + (l - 1) * ns + (s - 1); };
+  const QList<int> *bandList = new QList<int>;
+  GdalIoHandler handler(path, bandList, GDT_Float32);
+
+  // in bounds: samples 2-3, lines 2-3, bands 2-3
+  Brick inside(2, 2, 2, Real);
+  inside.SetBasePosition(2, 2, 2);
+  handler.read(inside);
+  for (int i = 0; i < inside.size(); i++) {
+    EXPECT_DOUBLE_EQ(inside[i], expected(inside.Sample(i), inside.Line(i), inside.Band(i)))
+        << "index " << i;
+  }
+
+  // past the right edge: samples 3-6 of 4, all lines and bands
+  Brick edge(4, nl, nb, Real);
+  edge.SetBasePosition(3, 1, 1);
+  handler.read(edge);
+  for (int i = 0; i < edge.size(); i++) {
+    if (edge.Sample(i) > ns) {
+      EXPECT_EQ(edge[i], NULL8) << "index " << i;
+    }
+    else {
+      EXPECT_DOUBLE_EQ(edge[i], expected(edge.Sample(i), edge.Line(i), edge.Band(i)))
+          << "index " << i;
+    }
+  }
+}

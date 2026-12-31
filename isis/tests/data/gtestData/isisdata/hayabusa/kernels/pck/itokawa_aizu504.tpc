@@ -1,0 +1,50 @@
+KPL/PCK
+
+     \begindata
+ 
+        BODY2025143_POLE_RA    = ( 90.5253042     0.0           0.0 )
+        BODY2025143_POLE_DEC   = ( -66.2944343    0.0           0.0 )
+        BODY2025143_PM         = (138   712.1437611020          0.0 )
+ 
+     \begintext
+
+Radii for asteroid ITOKAWA
+--------------------------------------------------------
+     
+     The radii provided in the keyword below are also from [1]. 
+
+     \begindata
+ 
+        BODY2025143_RADII      = ( 0.274  0.156  0.138  )
+ 
+     \begintext
+
+
+ITOKAWA_FIXED Frame Definition
+--------------------------------------------------------
+
+     The ITOKAWA fixed frame is defined in the same as any other PCK
+     frame:
+ 
+        *  +Z along the North pole;
+      
+        *  +X toward the prime meridian;
+      
+        *  +Y completes the right hand frame;
+      
+        *  the origin of this frame is at the center of the body.
+      
+     The orientation of this frame is computed by evaluating
+     corresponding rotation constants provided in this PCK file.
+
+     \begindata
+
+        FRAME_ITOKAWA_FIXED      =  2025143
+        FRAME_2025143_NAME     = 'ITOKAWA_FIXED'
+        FRAME_2025143_CLASS    =  2
+        FRAME_2025143_CLASS_ID =  2025143
+        FRAME_2025143_CENTER   =  2025143
+
+        OBJECT_2025143_FRAME   = 'ITOKAWA_FIXED'
+
+     \begintext

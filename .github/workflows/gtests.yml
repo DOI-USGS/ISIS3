@@ -1,0 +1,138 @@
+name: GTests
+
+# Builds ISIS and runs the gtest suite (runISISTests). The gtests need no ISIS
+# data areas: they read the small committed tree in isis/tests/data/gtestData
+# (see its README), so this runs on hosted runners with no secrets or mounts.
+
+# Every push to a branch of this repository runs it (that covers pull requests
+# from this repository); pull_request runs it for pull requests from forks.
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gtests-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gtests:
+    name: gtests (${{ matrix.os }})
+    # skip the pull_request run when the push run already covers the commit
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            env_file: environment.yml
+          - os: macos-15
+            env_file: environment_arm.yml
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      ISISROOT: ${{ github.workspace }}/build
+      # let ccache cache the test files built with the precompiled header
+      # (isis/tests/CMakeLists.txt)
+      CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+      ISIS_DATA_AUDIT: ${{ github.workspace }}/build/data_audit.tsv
+      # expect the failures in isis/tests/known_failures.txt (this workflow only)
+      ISIS_GTEST_KNOWN_FAILURES: "1"
+
+    steps:
+      - name: Free disk space
+        if: runner.os == 'Linux'
+        run: |
+          # hosted Ubuntu runners start with ~14 GB free; the conda env and the
+          # build need more. Drop preinstalled SDKs this job does not use.
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: actions/checkout@v4
+        with:
+          # googletest is the gtest submodule (isis/CMakeLists.txt)
+          submodules: recursive
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: isis
+          environment-file: ${{ matrix.env_file }}
+          conda-remove-defaults: true
+
+      # One key per OS (the action adds a timestamp and restores the newest
+      # match): a branch's first run starts from the cache its own earlier runs
+      # or the default branch saved, instead of compiling everything cold.
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: gtests-${{ matrix.os }}
+          max-size: 2G
+
+      - name: Configure
+        run: |
+          mkdir -p build
+          cd build
+          cmake -GNinja \
+                -DCMAKE_BUILD_TYPE=RELEASE \
+                -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+                -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+                -DbuildTests=ON \
+                -DbuildCoverage=OFF \
+                -DbuildDocs=OFF \
+                -Dpybindings=OFF \
+                ../isis
+
+      - name: Build
+        # runISISTests (which pulls in the runtime-loaded plugins) and every
+        # app: the gtests and the code they test run apps as subprocesses
+        # ($ISISROOT/bin/<app>), several with names chosen at runtime.
+        run: |
+          ninja -C build runISISTests isis_apps
+
+      - name: Run gtests without ISIS data
+        id: gtests
+        run: |
+          # The gtests must not depend on any data outside the repository.
+          unset ISISDATA ISISTESTDATA
+          # build/tests holds only the gtest suite; the exclusion keeps the
+          # data-backed unit, app and module tests out if that ever changes.
+          cd build/tests
+          ctest -R '.' -E '(_app_|_unit_|_module_)' -j "$(getconf _NPROCESSORS_ONLN)" \
+                --timeout 10000 --output-on-failure --output-junit "$GITHUB_WORKSPACE/build/gtests.xml"
+
+      - name: Check that only the gtest data tree was used
+        # after the tests ran, pass or fail; not when the build never got there
+        if: always() && (steps.gtests.outcome == 'success' || steps.gtests.outcome == 'failure')
+        run: |
+          # Relative paths are fixtures' own data areas under isis/tests
+          # (e.g. data/isisdata/mockup); absolute ones must be in the checkout.
+          root="${GITHUB_WORKSPACE}/isis/tests/data/"
+          test -f "$ISIS_DATA_AUDIT" || { echo "no data audit written"; exit 1; }
+          outside=$(awk -F'\t' -v root="$root" \
+                      'NF >= 3 && substr($3, 1, 1) == "/" && index($3, root) != 1 { print $1 ": " $3 }' \
+                      "$ISIS_DATA_AUDIT" | sort -u)
+          if [ -n "$outside" ]; then
+            echo "Data-area paths resolved outside isis/tests/data:"
+            echo "$outside"
+            exit 1
+          fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtests-${{ matrix.os }}
+          path: |
+            build/gtests.xml
+            build/data_audit.tsv
+          if-no-files-found: ignore

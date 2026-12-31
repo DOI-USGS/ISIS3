@@ -1,0 +1,13 @@
+Object = InstrumentAddendum
+  Group = Selection
+    Match = ("Instrument","InstrumentId","VISUAL_IMAGING_SUBSYSTEM_CAMERA_A")
+    File  = ("viking1", "kernels/iak/vikingAddendum???.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","VISUAL_IMAGING_SUBSYSTEM_CAMERA_B")
+    File  = ("viking1", "kernels/iak/vikingAddendum???.ti")
+  EndGroup
+
+EndObject
+

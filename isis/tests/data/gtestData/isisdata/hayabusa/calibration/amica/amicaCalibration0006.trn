@@ -1,0 +1,81 @@
+# Calibration constants used for Hayabusa's AMICA camera
+#
+# history 2017-10-18 Jeannie Backer - Updated based on 2017-10-13 email from Lucille Le Corre, PSI.
+#                        Updated Rad(zs) value. Removed deprecated IoF PVL group. 
+#                        Cleaned up file, replacing tabs with spaces and lining up keywords in each group. 
+#                        Moved PSF PVL groups to the bottom since they are currently
+#                        not implemented in the amicacal code. Changed case of RAD and 
+#                        SOLARFLUX to Rad and SolarFlux for consistency.
+ 
+Group = Bias
+  B          = (318,-.0412,.00002)
+  launchTime = 2003-05-09T04:29:25
+EndGroup
+
+Group = DarkCurrent
+  D = (3.6,0.123)
+EndGroup
+
+Group = SmearRemoval
+  Tvct = .012288
+EndGroup
+
+Group = Linearity
+  Gamma = 5E-08
+  L     = (-4.87E-11,5.09E-03)
+EndGroup
+
+Group = HotPixels
+  HotPixel1 = (300,407)
+  HotPixel2 = (408,599)
+  HotPixel3 = (14,820)
+  HotPixel4 = (624,930)
+  HotPixel5 = (716,890)
+EndGroup
+
+Group = Rad
+  iof_standard = 0.00342
+  ul           = 6.259
+  b            = 1.254
+  v            = 1
+  w            = 0.645
+  x            = 0.600
+  p            = 1.514
+  zs           = 3.286
+EndGroup
+
+Group = SolarFlux
+  ul = 1106.755249
+  b  = 1626.276855
+  v  = 1861.145142
+  w  = 1428.680786
+  x  = 974.079834
+  p  = 789.931885
+  zs = 717.306946
+EndGroup
+
+Group = PSFFocused
+  ul         = 1.26
+  b          = 1.28
+  v          = 1.41
+  w          = 1.85
+  x          = 1.85
+  p          = 1.60
+  zs         = 1.48
+  N          = 6
+  Kernelsize = 43
+EndGroup
+
+Group = PSFDiffuse
+  ul    = (12.0,8.0,1.2,1.0,0.8,0.7)
+  b     = (10.0,1.5,0.3,0.4,0.4,0.5)
+  v     = (10.0,1.5,0.3,0.4,0.4,0.5)
+  w     = (10.0,1.5,0.6,0.8,0.7,0.6)
+  x     = (9.0,3.5,2.0,2.7,2.2,0.5)
+  p     = (10.0,5.0,8.3,4.0,6.4,1.8)
+  zs    = (50.0,16.0,6.0,9.0,9.5,4.5)
+  sigma = (8,16,32,64,110,710)
+EndGroup
+
+End
+

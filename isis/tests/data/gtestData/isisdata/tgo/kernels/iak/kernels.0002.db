@@ -1,0 +1,8 @@
+Object = InstrumentAddendum
+  Group = Selection
+    Match = ("Instrument","InstrumentId","CaSSIS")
+    File  = ("tgo", "kernels/iak/tgoCassisAddendum???.ti")
+  EndGroup
+
+EndObject
+

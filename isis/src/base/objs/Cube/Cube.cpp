@@ -6,6 +6,8 @@ find files of those names at the top level of this repository. **/
 /* SPDX-License-Identifier: CC0-1.0 */
 #include "Cube.h"
 
+#include "DataAudit.h"
+
 #include <sstream>
 #include <unistd.h>
 
@@ -1093,6 +1095,11 @@ namespace Isis {
 
     QMutexLocker locker(m_mutex);
     m_ioHandler->read(bufferToFill);
+    if (DataAudit::readAuditEnabled() && m_labelFile) {
+      DataAudit::cubeRead(m_labelFile->fileName(), bufferToFill.Sample(), bufferToFill.Line(),
+                          bufferToFill.SampleDimension(), bufferToFill.LineDimension(),
+                          bufferToFill.Band(), bufferToFill.BandDimension());
+    }
   }
 
 

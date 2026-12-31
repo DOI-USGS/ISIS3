@@ -133,8 +133,9 @@ namespace Isis {
 
       if (sampleSize > 0 && lineSize > 0) {
         if (outOfBounds) {
-          Brick boundedBrick(sampleSize, lineSize, bufferToFill.BandDimension(), GdalPixelToIsis(m_pixelType), false);
-          boundedBrick.SetBasePosition(sampleStart + 1, lineStart + 1, bufferToFill.Band());
+          // one band at a time: CopyOverlapFrom places it in the right band
+          Brick boundedBrick(sampleSize, lineSize, 1, GdalPixelToIsis(m_pixelType), false);
+          boundedBrick.SetBasePosition(sampleStart + 1, lineStart + 1, band);
           CPLErr err = poBand->RasterIO(GF_Read, sampleStart, lineStart,
                                         sampleSize, lineSize,
                                         boundedBrick.RawBuffer(),
@@ -143,7 +144,7 @@ namespace Isis {
                                         0, 0);
 
           if (err >= CE_Failure) {
-            QString msg = "Failure when trying to read image";
+            QString msg = "Failure when trying to read image: " + QString(CPLGetLastErrorMsg());
             throw IException(IException::Unknown, msg, _FILEINFO_);
           }
 
@@ -156,21 +157,25 @@ namespace Isis {
           bufferToFill.CopyOverlapFrom(boundedBrick);
         }
         else {
+          // Each band fills its own slice of the buffer (bands are the
+          // slowest-varying dimension), so multi-band bricks read correctly.
+          const int bandPixels = sampleSize * lineSize;
+          const int firstIdx = (band - bufferToFill.Band()) * bandPixels;
+          char *buffersRawBuf = (char *)bufferToFill.RawBuffer();
           CPLErr err = poBand->RasterIO(GF_Read, sampleStart, lineStart,
                                         sampleSize, lineSize,
-                                        bufferToFill.RawBuffer(),
+                                        buffersRawBuf + (size_t) firstIdx * GDALGetDataTypeSizeBytes(m_pixelType),
                                         sampleSize, lineSize,
                                         m_pixelType,
                                         0, 0);
           if (err >= CE_Failure) {
-            QString msg = "Failure when trying to read image";
+            QString msg = "Failure when trying to read image: " + QString(CPLGetLastErrorMsg());
             throw IException(IException::Unknown, msg, _FILEINFO_);
           }
 
-          // Handle pixel type conversion
-          char *buffersRawBuf = (char *)bufferToFill.RawBuffer();
+          // Handle pixel type conversion for this band's slice
           double *buffersDoubleBuf = bufferToFill.DoubleBuffer();
-          for (int bufferIdx = 0; bufferIdx < bufferToFill.size(); bufferIdx++) {
+          for (int bufferIdx = firstIdx; bufferIdx < firstIdx + bandPixels; bufferIdx++) {
             readPixelType(buffersDoubleBuf, buffersRawBuf, bufferIdx);
           }
         }

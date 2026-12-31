@@ -123,7 +123,9 @@ TEST_F(DefaultCube, UnitTestImagePolygonBoundary) {
   kernels["CameraVersion"] = "2";
   kernels["NaifFrameCode"] = "-236820";
   kernels["SpacecraftClock"] = "$messenger/kernels/sclk/messenger_2548.tsc";
-  kernels["ShapeModel"] = "$base/dems/MSGR_DEM_USG_EQ_I_V02_prep.cub";
+  // The target ellipsoid; the footprint logic under test does not depend on
+  // the terrain (the MESSENGER DEM is 500 MB).
+  kernels["ShapeModel"] = "Null";
 
   Cube footprintCube;
   footprintCube.fromIsd(tempDir.path() + "/footprintCube.cub", label, isd, "rw");
@@ -143,8 +145,10 @@ TEST_F(DefaultCube, UnitTestImagePolygonBoundary) {
   geos::geom::Geometry* boundary = poly.Polys()->getEnvelope().release();
   geos::geom::Point* centroid = poly.Polys()->getCentroid().release();
 
-  std::vector<double> lons = {222.252839, 262.514600, 262.514600, 222.252839, 222.252839};
-  std::vector<double> lats = {12.939321, 12.939321, 26.058448, 26.058448, 12.939321};
+  // On the ellipsoid; with the MESSENGER DEM the envelope was lon 222.252839
+  // to 262.514600, lat 12.939321 to 26.058448, centroid (242.543860, 19.733739).
+  std::vector<double> lons = {221.859568, 262.554627, 262.554627, 221.859568, 221.859568};
+  std::vector<double> lats = {12.939648, 12.939648, 26.064634, 26.064634, 12.939648};
 
   geos::geom::CoordinateSequence coordArray = *(boundary->getCoordinates().release());
   for (size_t i = 0; i < coordArray.getSize(); i++) {
@@ -152,8 +156,8 @@ TEST_F(DefaultCube, UnitTestImagePolygonBoundary) {
     EXPECT_NEAR(lats[i], coordArray.getAt(i).y, 1e-6);
   }
 
-  EXPECT_NEAR(242.543860, centroid->getX(), 1e-6);
-  EXPECT_NEAR(19.733739, centroid->getY(), 1e-6);
+  EXPECT_NEAR(242.492420, centroid->getX(), 1e-6);
+  EXPECT_NEAR(19.720206, centroid->getY(), 1e-6);
 }
 
 TEST_F(TempTestingFiles, UnitTestImagePolygonMosaic) {

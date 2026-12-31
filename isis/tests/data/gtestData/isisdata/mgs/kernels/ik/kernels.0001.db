@@ -1,0 +1,22 @@
+Object = Instrument
+  Group = Selection
+    Match = ("Instrument","InstrumentId","MOC-NA")
+    File  = ("mgs", "kernels/ik/moc??.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","MOC-WA")
+    File  = ("mgs", "kernels/ik/moc??.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","TES")
+    File  = ("mgs", "kernels/ik/tes??.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","MOLA")
+    File  = ("mgs", "kernels/ik/mola??.ti")
+  EndGroup
+EndObject
+

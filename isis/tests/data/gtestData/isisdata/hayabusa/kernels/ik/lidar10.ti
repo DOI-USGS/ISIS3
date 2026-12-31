@@ -1,0 +1,79 @@
+KPL/IK
+
+Hayabusa LIDAR instrument and frame kernel file
+----------------------------------------------------------------
+
+   Version 1.0 by Shinsuke Abe, Kobe Univ., 9 Sep 2005.
+
+\begindata
+
+   FRAME_HAYABUSA_SC_BUS_PRIME  = -130000
+   FRAME_-130000_NAME        = 'HAYABUSA_SC_BUS_PRIME'
+   FRAME_-130000_CLASS       = 3
+   FRAME_-130000_CLASS_ID    = -130000
+   FRAME_-130000_CENTER      = -130
+   CK_-130000_SCLK           = -130
+   CK_-130000_SPK            = -130
+
+\begintext
+
+   XRS instrument frame definition. Required to support automatic 
+   frame transformations. Orientation of this frame is a constant 
+   offset from s/c prime frame specified in the frame definition.
+   
+   Note that angles in the frame definitions are specified for "from
+   instrument to base (relative to) frame" transformation.
+
+\begindata
+
+   FRAME_HAYABUSA_LIDAR      = -130300
+   FRAME_-130300_NAME        = 'HAYABUSA_LIDAR'
+   FRAME_-130300_CLASS       = 4
+   FRAME_-130300_CLASS_ID    = -130300
+   FRAME_-130300_CENTER      = -130
+   TKFRAME_-130300_SPEC      = 'ANGLES'
+   TKFRAME_-130300_RELATIVE  = 'HAYABUSA_LIDAR_IDEAL'
+   TKFRAME_-130300_ANGLES    = ( -0.1140, -0.0012,  0.0 ) 
+   TKFRAME_-130300_AXES      = (      1,        2,    3 )
+   TKFRAME_-130300_UNITS     = 'DEGREES'
+
+   FRAME_HAYABUSA_LIDAR_IDEAL          = -130301
+   FRAME_-130301_NAME        = 'HAYABUSA_LIDAR_IDEAL'
+   FRAME_-130301_CLASS       = 4
+   FRAME_-130301_CLASS_ID    = -130301
+   FRAME_-130301_CENTER      = -130
+   TKFRAME_-130301_SPEC      = 'ANGLES'
+   TKFRAME_-130301_RELATIVE  = 'HAYABUSA_SC_BUS_PRIME'
+   TKFRAME_-130301_ANGLES    = (  0.0, 180.0, -90.0 )
+   TKFRAME_-130301_AXES      = (     1,     2,    3 )
+   TKFRAME_-130301_UNITS     = 'DEGREES'
+
+\begintext
+   
+   Instrument FOV shape/orientation definitions. Conform to 
+   specification in the header of the GETFOV subroutine. 
+   Corner directions are given counterclockwise as seen from 
+   boresight.
+   
+   FOV corner directions are defined assuming that:
+   
+    - FOV has rectangular shape with its sides along Z and Y 
+      axes of the instruments frame;
+    - FOV angular size in Y direction is 2.2623 degrees; 
+      in Z direction -- 2.9505 degrees;
+    - boresight vector intersect FOV exactly in the center of 
+      the rectangle;
+   
+\begindata
+
+   INS-130300_FOV_FRAME            = 'HAYABUSA_LIDAR'
+   INS-130300_FOV_SHAPE            = 'POLYGON'
+   INS-130300_BORESIGHT            = ( 0.0   0.0   1.0 )
+   INS-130300_FOV_BOUNDARY_CORNERS = (
+                                        0.000872664    0.000872664   1.0
+                                       -0.000872664    0.000872664   1.0
+                                       -0.000872664   -0.000872664   1.0
+                                        0.000872664   -0.000872664   1.0
+                                        )
+
+\begintext

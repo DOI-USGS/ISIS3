@@ -1,0 +1,238 @@
+Object = SpacecraftPosition
+  RunTime = 2007-01-11T16:02:18
+
+  Group = Dependencies
+    LeapsecondKernel = $base/kernels/lsk/naif0008.tls
+  End_Group
+
+  Group = Selection
+    Time = ("1998 MAY 27 23:00:00.000 TDB", "1998 SEP 23 02:30:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_spo2.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1998 MAR 25 17:15:00.000 TDB", "1998 MAY 28 00:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_spo1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1997 SEP 12 01:40:55.000 TDB", "1998 MAR 26 05:25:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ab1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1998 SEP 23 02:25:00.000 TDB", "1998 OCT 29 13:04:43.708 TDB")
+    Time = ("1998 OCT 29 13:04:43.709 TDB", "1998 NOV 01 09:20:57.707 TDB")
+    Time = ("1998 NOV 01 09:20:57.708 TDB", "1999 MAR 09 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ab2.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1999 MAR 09 01:00:00.000 TDB", "1999 JUN 02 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_map1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1999 JUN 02 00:00:00.000 TDB", "1999 AUG 25 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_map2.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1999 AUG 25 00:00:00.000 TDB", "1999 NOV 17 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_map3.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("1999 NOV 17 00:00:00.000 TDB", "2000 FEB 09 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_map4.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2000 FEB 09 00:00:00.000 TDB", "2000 MAY 03 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_map5.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2000 MAY 03 00:00:00.000 TDB", "2000 JUL 26 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_map6.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2000 JUL 26 00:00:00.000 TDB", "2000 OCT 18 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_map7.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2000 OCT 18 00:00:00.000 TDB", "2001 FEB 01 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_map8.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 FEB 01 00:00:00.000 TDB", "2001 APR 04 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext1.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 APR 04 00:00:00.000 TDB", "2001 JUN 27 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext2.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 JUN 27 00:00:00.000 TDB", "2001 SEP 19 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext3.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 SEP 19 00:00:00.000 TDB", "2001 DEC 12 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext4.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2002 MAR 06 00:00:00.000 TDB", "2002 MAY 29 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext6.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2001 DEC 12 00:00:00.000 TDB", "2002 MAR 06 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext5.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2002 MAY 29 00:00:00.000 TDB", "2002 AUG 21 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext7.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2002 AUG 21 00:00:00.000 TDB", "2002 NOV 13 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext8.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2002 NOV 13 00:00:00.000 TDB", "2003 FEB 05 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext9.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2003 FEB 05 00:00:00.000 TDB", "2003 APR 30 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext10.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2003 APR 30 00:00:00.000 TDB", "2003 JUL 23 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext11.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2003 JUL 23 00:00:00.000 TDB", "2003 OCT 15 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext12.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2003 OCT 15 00:00:00.000 TDB", "2004 JAN 07 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext13.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 JAN 07 00:00:00.000 TDB", "2004 MAR 31 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext14.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 MAR 31 00:00:00.000 TDB", "2004 JUN 23 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext15.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 JUN 23 00:00:00.000 TDB", "2004 SEP 15 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext16.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 SEP 15 00:00:00.000 TDB", "2004 DEC 08 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext17.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2004 DEC 08 00:00:00.000 TDB", "2005 MAR 02 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext18.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2005 MAR 02 00:00:00.000 TDB", "2005 MAY 25 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext19.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2005 MAY 25 00:00:00.000 TDB", "2005 AUG 17 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext20.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2005 AUG 17 00:00:00.000 TDB", "2005 NOV 09 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext21.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2005 NOV 09 00:00:00.000 TDB", "2006 FEB 01 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext22.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2006 FEB 01 00:00:00.000 TDB", "2006 APR 26 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext23.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2006 APR 26 00:00:00.000 TDB", "2006 JUL 19 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext24.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2006 JUL 19 00:00:00.000 TDB", "2006 OCT 11 01:00:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext25.bsp
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2006 OCT 11 00:00:00.000 TDB", "2006 NOV 03 06:20:00.000 TDB")
+    File = $mgs/kernels/spk/mgs_ext26.bsp
+    Type = Reconstructed
+  End_Group
+End_Object
+End

@@ -201,16 +201,19 @@ endif()
 
 # Append CPP flags set in the third party lib file to the string set in this file.
 string(REPLACE ";" " " FLAGS_STR "${thirdPartyCppFlags}")
-set(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} ${FLAGS_STR}" CACHE STRING "" FORCE)
+# A normal variable, not the cache: writing the appended value back to the
+# cache made every re-configure append the flags again, which changed the
+# flags and rebuilt everything. (All subdirectories are added below.)
+set(CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} ${FLAGS_STR}")
 
 if(NOT CMAKE_BUILD_TYPE)
    set(CMAKE_BUILD_TYPE "RELEASE")
 endif()
 
 if(APPLE)
-  set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g -O0" CACHE STRING "" FORCE)
+  set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g -O0")
 else()
-  set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g -Og"  CACHE STRING "" FORCE)
+  set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g -Og")
 endif()
 
 # Paths to required executables
@@ -491,6 +494,12 @@ file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/appdata/translations
 
 # Have CMake process all of the source code and tests.
 add_subdirectory(src objects)
+
+# 'ninja isis_apps' builds every application (bin/) without the legacy unit
+# test executables; the gtests run some apps as subprocesses.
+get_property(isisAppTargets GLOBAL PROPERTY ISIS_APP_TARGETS)
+add_custom_target(isis_apps)
+add_dependencies(isis_apps ${isisAppTargets})
 
 if(APPLE)
  set(SO ".dylib")

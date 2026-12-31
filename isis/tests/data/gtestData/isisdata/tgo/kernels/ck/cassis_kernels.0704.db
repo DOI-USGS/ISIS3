@@ -1,0 +1,537 @@
+Object = SpacecraftPointing
+  RunTime = 2022-09-14T00:05:37
+
+  Group = Dependencies
+    SpacecraftClockKernel = $tgo/kernels/sclk/em16_tgo_step_20220823.tsc
+    LeapsecondKernel      = $base/kernels/lsk/naif0012.tls
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184899 TDB",
+            "2019 JAN 01 00:01:04.188925 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_ilp_20160312_20181231_s20180215_v0-
+           1.bc
+    Type = Predicted
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184899 TDB",
+            "2019 JAN 01 00:01:04.188925 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_ilp_tel_20160312_20181231_s2018021-
+           5_v01.bc
+    Type = Predicted
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184899 TDB",
+            "2016 NOV 28 00:01:08.372189 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_ipp_tel_20160407_20161128_s2016071-
+           9_v01.bc
+    Type = Predicted
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184899 TDB",
+            "2017 MAR 09 02:01:09.049352 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_ipp_tel_20160407_20170309_s2017011-
+           6_v01.bc
+    Type = Predicted
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184899 TDB",
+            "2017 MAR 09 02:01:09.049352 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_ipp_tel_20160407_20170309_s2017011-
+           6_v02.bc
+    Type = Predicted
+  End_Group
+
+  Group = Selection
+    Time = ("2016 MAR 14 09:32:08.186434 TDB",
+            "2016 OCT 19 00:03:09.101072 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_scp_20160314_20161019_s20160414_v0-
+           1.bc
+    Type = Predicted
+  End_Group
+
+  Group = Selection
+    Time = ("2016 MAR 14 09:32:08.186434 TDB",
+            "2016 OCT 19 00:03:09.101072 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_scp_tel_20160314_20161019_s2016041-
+           4_v01.bc
+    Type = Predicted
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2021 JAN 01 00:01:10.338117 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20201231_s20200803_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2021 JAN 01 00:01:10.338117 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20201231_s20200803_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2021 JAN 01 00:01:10.338117 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20201231_s20200803_v0-
+           3.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2021 JAN 01 00:01:10.338117 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20201231_s20200803_v0-
+           4.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2021 JAN 01 00:01:10.271535 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20201231_s20200915_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2021 JAN 01 00:01:10.271535 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20201231_s20200915_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2021 JAN 01 00:01:10.271535 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20201231_s20200915_v0-
+           3.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.432991 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20200915_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.432991 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20200915_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.432991 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20200915_v0-
+           3.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.323120 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20201026_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.323120 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20201026_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.168035 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20201109_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.168035 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20201109_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.168035 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20201109_v0-
+           3.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.168035 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20201109_v0-
+           4.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.168035 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20201109_v0-
+           5.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:11.942171 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210107_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:12.152561 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210113_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:09.553475 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210317_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:09.553475 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210317_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:09.428513 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210330_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:09.428513 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210330_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:09.121322 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210417_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:09.447150 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210511_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:09.447150 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210511_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:09.240625 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210602_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.184839 TDB",
+            "2022 JAN 01 00:01:09.240625 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210602_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.923940 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210611_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.923940 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210611_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.881601 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210627_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.816629 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210720_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.816629 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210720_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.700228 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210808_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.386598 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210817_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.516755 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20210901_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.387505 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20211018_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.387505 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20211018_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.332234 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20211027_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2022 JAN 01 00:01:08.332234 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20211231_s20211027_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:09.174810 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20211122_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:09.025230 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220103_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.961796 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220117_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.961796 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220117_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.742609 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220204_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.454586 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220214_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.496568 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220316_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.346742 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220402_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.346742 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220402_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.302776 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220426_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.302776 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220426_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.276067 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220530_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.235385 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220615_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.134276 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220801_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.134276 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220801_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.183913 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220823_v0-
+           1.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.183913 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220823_v0-
+           2.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.183913 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220823_v0-
+           3.bc
+    Type = Reconstructed
+  End_Group
+
+  Group = Selection
+    Time = ("2016 APR 07 06:22:42.185653 TDB",
+            "2023 JAN 01 00:01:08.183913 TDB")
+    File = $tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220823_v0-
+           4.bc
+    Type = Reconstructed
+  End_Group
+End_Object
+End

@@ -1,0 +1,5 @@
+Object = SpacecraftClock
+  Group = Selection
+    File  = ("osirisrex", "kernels/sclk/orx_sclkscet_?????.tsc")
+  EndGroup
+EndObject

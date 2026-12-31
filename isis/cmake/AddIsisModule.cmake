@@ -44,6 +44,7 @@ function(add_isis_app folder libDependencies)
 
   set_target_properties(${internalAppName} PROPERTIES OUTPUT_NAME ${appName})
   install(TARGETS ${internalAppName} DESTINATION bin)
+  set_property(GLOBAL APPEND PROPERTY ISIS_APP_TARGETS ${internalAppName})
 
   if(${buildTests})
     # Set up the app tests
@@ -187,6 +188,9 @@ function(add_isis_obj folder reqLibs)
     install(PROGRAMS ${pluginPath} DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/)
     # Record this library name for the caller
     set(newPluginLib ${libName}  PARENT_SCOPE)
+    # and globally: plugins are loaded at runtime, not linked, so targets
+    # that need them (runISISTests) must depend on them explicitly
+    set_property(GLOBAL APPEND PROPERTY ISIS_PLUGIN_LIBS ${libName})
   endif()
 
 

@@ -1,0 +1,5 @@
+Object = Frame
+  Group = Selection
+    File  = ("osirisrex", "kernels/fk/orx_v??.tf")
+  EndGroup
+EndObject

@@ -1,0 +1,33 @@
+Object = InstrumentAddendum
+  Group = Selection
+    Match = ("Instrument","InstrumentId","PolyCam")
+    File  = ("osirisrex", "kernels/iak/orex_ocams_addendum_v??.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","MapCam")
+    File  = ("osirisrex", "kernels/iak/orex_ocams_addendum_v??.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","SamCam")
+    File  = ("osirisrex", "kernels/iak/orex_ocams_addendum_v??.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","NAVCam")
+    File  = ("osirisrex", "kernels/iak/orex_tagcams_addendum_v??.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","NFTCam")
+    File  = ("osirisrex", "kernels/iak/orex_tagcams_addendum_v??.ti")
+  EndGroup
+
+  Group = Selection
+    Match = ("Instrument","InstrumentId","StowCam")
+    File  = ("osirisrex", "kernels/iak/orex_tagcams_addendum_v??.ti")
+  EndGroup
+
+EndObject
+

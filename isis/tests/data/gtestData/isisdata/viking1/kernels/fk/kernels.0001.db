@@ -1,0 +1,6 @@
+Object = Frame
+  Group = Selection
+    File = ("viking1", "kernels/fk/vo1_v??.tf")
+  EndGroup
+EndObject
+

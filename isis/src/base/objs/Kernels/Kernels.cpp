@@ -6,6 +6,8 @@ find files of those names at the top level of this repository. **/
 /* SPDX-License-Identifier: CC0-1.0 */
 #include "Kernels.h"
 
+#include "DataAudit.h"
+
 #include <string>
 #include <vector>
 #include <numeric>
@@ -778,6 +780,7 @@ namespace Isis {
         NaifStatus::CheckErrors();
         try {
           SpiceQL::load(kfile.fullpath.toLatin1().data());
+          DataAudit::kernelLoaded(kfile.fullpath);
           NaifStatus::CheckErrors();
           kfile.loaded = true;
           kfile.managed = true;

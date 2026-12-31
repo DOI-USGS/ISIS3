@@ -1,0 +1,39 @@
+Object = TargetAttitudeShape
+  RunTime = 2017-12-16T04:00:08
+
+  Group = Dependencies
+    LeapsecondKernel = $base/kernels/lsk/naif0012.tls
+  End_Group
+
+  Group = Selection
+    File = (base, kernels/pck/pck?????.tpc)
+    File = "$cassini/kernels/pck/cpck{ddMMMyyyy}.tpc"
+  End_Group
+
+  # This PCK is hardcoded to support versions of Isis prior to v3.3.2
+  Group = Selection
+    File = (base, kernels/pck/pck?????.tpc)
+    File = $cassini/kernels/pck/cpck15Dec2017.tpc
+  End_Group
+
+  Group = Selection
+    Time = ("1999 AUG 19 02:00:00.000 TDB", "2001 MAR 24 00:00:00.000 TDB")
+    File = (base, kernels/pck/pck?????.tpc)
+    File = "$cassini/kernels/pck/cpck{ddMMMyyyy}_jupiter.tpc"
+  End_Group
+
+  # This PCK is hardcoded to support versions of Isis prior to v3.3.2
+  Group = Selection
+    Time = ("1999 AUG 19 02:00:00.000 TDB", "2001 MAR 24 00:00:00.000 TDB")
+    File = (base, kernels/pck/pck?????.tpc)
+    File = $cassini/kernels/pck/cpck30Sep2004_jupiter.tpc
+  End_Group
+
+  # This PCK is hardcoded for use with the smithed CKs from the USGS
+  Group = Selection
+    File = (base, kernels/pck/pck?????.tpc)
+    File = "$cassini/kernels/pck/cpck15Dec2017_2019Shape.tpc"
+    Type = Smithed
+  End_Group
+End_Object
+End

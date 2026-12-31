@@ -1,0 +1,84 @@
+# Known gtest failures. ctest marks each 'xfail' test WILL_FAIL, so it passes
+# while it fails and fails the run once it passes: delete its line when it is
+# fixed. 'disable' skips a flaky test. -linux/-macos limit an entry to one
+# platform. Applied only when ISIS_GTEST_KNOWN_FAILURES=1, which only the
+# GitHub gtests workflow sets; other runs report real results. Only gtest
+# names are accepted (see KnownFailures.cmake.in).
+#
+# <mode> <test name>  # reason
+
+# SpiceQL local mode has no kernel database (spiceqldb.hdf) in the gtest run,
+# and gtestData lacks the kernels these code paths ask SpiceQL for directly.
+# Fix: build the database over gtestData and add the kernels SpiceQL queries.
+# These also fail with full ISISDATA, since the test SpiceQL cache is empty.
+xfail       Chan1m32Isis.Chan1m32IsisTestFowardAscending                     # SPICE(KERNELVARNOTFOUND)
+xfail       Chan1m32Isis.Chan1m32IsisTestFowardDescending                    # SPICE(KERNELVARNOTFOUND)
+xfail       Chan1m32Isis.Chan1m32IsisTestLinerateNotConstant                 # SPICE(KERNELVARNOTFOUND)
+xfail       Chan1m32Isis.Chan1m32IsisTestReverseAscending                    # SPICE(KERNELVARNOTFOUND)
+xfail       Chan1m32Isis.Chan1m32IsisTestReverseDescending                   # SPICE(KERNELVARNOTFOUND)
+xfail       GdalVsiImportTest.Chan1m32isisRemoteS3Vsicurl                    # SPICE(KERNELVARNOTFOUND)
+xfail       HicalTest.DarkRate                                               # SPICE(KERNELVARNOTFOUND)
+xfail       HicalTest.DarkRateFallback                                       # SPICE(KERNELVARNOTFOUND)
+xfail       HicalTest.Default                                                # SPICE(KERNELVARNOTFOUND)
+xfail       LronaccalDefault.FunctionalTestsLronaccal                        # SPICE(UNKNOWNFRAME)
+xfail       LronaccalNear.FunctionalTestsLronaccal                           # SPICE(UNKNOWNFRAME)
+xfail       LronaccalPair.FunctionalTestsLronaccal                           # SPICE(UNKNOWNFRAME)
+xfail       Lrowaccal.FunctionalTestLrowaccalAfterTdr                        #
+xfail       Lrowaccal.FunctionalTestLrowaccalBeforeTdr                       #
+xfail       Lrowaccal.FunctionalTestLrowaccalRadianceUnitsLabelNotForIOF     #
+xfail       MgsMocCube.FunctionalTestMoccalCameraComparison                  # SPICE(KERNELVARNOTFOUND)
+xfail       MgsMocCube.FunctionalTestMoccalDefault                           # SPICE(KERNELVARNOTFOUND)
+xfail       MgsMocCube.FunctionalTestMoccalIofFalse                          # SPICE(KERNELVARNOTFOUND)
+xfail       MgsMocCube.FunctionalTestMoccalNullwagoTrue                      # SPICE(KERNELVARNOTFOUND)
+xfail       TempTestingFiles.FunctionalTestsLronaccalNacLFull                # SPICE(UNKNOWNFRAME)
+xfail       TempTestingFiles.FunctionalTestsLronaccalNacLSummed              # SPICE(UNKNOWNFRAME)
+xfail       TempTestingFiles.FunctionalTestsLronaccalNacRFull                # SPICE(UNKNOWNFRAME)
+xfail       TempTestingFiles.FunctionalTestsLronaccalNacRSummed              # SPICE(UNKNOWNFRAME)
+xfail       TempTestingFiles.Mvic2IsisTestFrameMode                          # SPICE(KERNELVARNOTFOUND)
+xfail       TempTestingFiles.Mvic2IsisTestPanMode                            # SPICE(KERNELVARNOTFOUND)
+xfail       TempTestingFiles.Mvic2IsisTestTdiMode                            # SPICE(KERNELVARNOTFOUND)
+xfail       TempTestingFiles.Mvic2IsisTestUncalibrated                       # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestAutoseedCnetInput                # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestAutoseedDefault                  # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestAutoseedDeffiles                 # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestCnetcheckCamera                  # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestCnetcheckIslands                 # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestCnetcheckIslandsIgnoredPoint     # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestCnetcheckNoPoints                # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestCnetextractLatlon                # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesDefault              # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesErrorNoInput         # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesErrorNoMatch         # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesFastGeomDefault      # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesFastGeomGridConfig   # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesFastGeomGridDefault  # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesFastGeomRadialConfig # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesGeomMatch            # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesMaxPoints            # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindfeaturesMultiAlgo            # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestFindimageoverlapsNoOverlap       # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestPointregDefault                  # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestPointregFailOptions              # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestPointregOutputOptionsB           # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestPointregOutputOptionsC           # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestPointregRegisterOptionsValid     # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionalTestPointregValidation               # SPICE(KERNELVARNOTFOUND)
+xfail       ThreeImageNetwork.FunctionaltestCnetcheckIgnoredMeasures         # SPICE(KERNELVARNOTFOUND)
+
+# Other failures
+xfail-linux DefaultCube.FunctionalTestCam2mapUseProjTypeCrsAdded             # Linux only: GDAL RasterIO fails reading an image (possibly the sparse DEM); under investigation
+xfail-linux DefaultCube.FunctionalTestCam2mapUseProjTypeCrsAlreadyPresent    # Linux only: GDAL RasterIO fails reading an image (possibly the sparse DEM); under investigation
+xfail       Lrowaccal.FunctionalTestLrowaccalRadianceUnitsLabelExists        # lrowaccal needs WAC calibration files missing from gtestData
+xfail       OsirisRexSamCamModules.SamCamModuleCamptTest                     # campt returns NULL; also fails with full ISISDATA
+xfail       OsirisRexSamCamModules.SamCamModuleInfoAndStatsTest              # geometry values differ; also fails with full ISISDATA
+xfail       OsirisRexSamCamModules.SamCamModuleTwoImageTest                  # pixel resolution differs; also fails with full ISISDATA
+disable     Shadowcam2isis.Shadowcam2IsisTestDefault                         # flaky (output statistics vary between runs)
+xfail       Shadowcamcal.ShadowcamcalTestDefault                             # shadowcam2isis ingest fails; also fails with full ISISDATA
+xfail       Socetlinescankeywords.FunctionalTestSocetlinescankeywordsHRSC    # HRSC: invalid number of scan times; also fails with full ISISDATA
+xfail       Spiceinit.TestSpiceinitPredictAndReconCk                         # predicted-CK kernels.????.db missing from gtestData
+xfail       TempTestingFiles.FunctionalTestApollopanstitcherDefault          # needs eight 40 MB Apollo pan scans; synthetic inputs not made yet
+xfail       TempTestingFiles.FunctionalTestRingscam2mapCombination1          # ringscam2map output check fails; also fails with full ISISDATA
+xfail       TempTestingFiles.FunctionalTestRingscam2mapCombination2          # ringscam2map output check fails; also fails with full ISISDATA
+xfail       TempTestingFiles.FunctionalTestRingscam2mapCombination3          # ringscam2map output check fails; also fails with full ISISDATA
+xfail       TempTestingFiles.UnitTestImagePolygonCross                       # No lat/lon data found for image; also fails with full ISISDATA
+xfail-macos TgoCassisModuleKernels.TgoCassisSingleFrameletProjection         # macOS arm64 only: statistics outside tolerance

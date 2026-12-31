@@ -1,0 +1,7 @@
+Object = TargetAttitudeShape
+  Group = Selection
+    File = ("mro", "kernels/pck/pck?????.tpc")
+  EndGroup
+EndObject
+
+
