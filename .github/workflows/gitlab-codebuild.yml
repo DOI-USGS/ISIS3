@@ -1,27 +1,37 @@
 name: Github to Gitlab CI - Run CodeBuild
 
-# Runs the full test suite with ISIS data in CodeBuild. Every run needs a
-# maintainer's approval: the build job uses the "full-ci-approval"
-# environment, which must have required reviewers set in Settings ->
-# Environments. The gtests run without data or approval in gtests.yml.
-
-env:
-  PR_NUMBER: ${{ github.event.number }}
-  GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
-  CI_GIT_USERNAME: ${{ secrets.CI_GIT_USERNAME }}
+# Runs the full test suite with ISIS data in CodeBuild for one pull request.
+# It only runs when someone with write access presses "Run workflow" in the
+# Actions tab and enters the PR number; pull requests never start it. The
+# gtests run on every change, without data, in gtests.yml.
 
 on:
-  pull_request_target:
-    branches: 
-      - '**'
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull request number to run the full test suite for'
+        required: true
+        type: string
+
+env:
+  PR_NUMBER: ${{ inputs.pr_number }}
+  GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+  CI_GIT_USERNAME: ${{ secrets.CI_GIT_USERNAME }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: full-ci-approval
 
     steps:
       - uses: actions/checkout@v4
+      - name: Look up the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo "::error::PR number must be a number"; exit 1; }
+          base=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .base.ref)
+          [[ "$base" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::cannot read PR $PR_NUMBER"; exit 1; }
+          echo "MERGE_BRANCH=$base" >> "$GITHUB_ENV"
       - name: Run script
         run: |
           git config --global user.name "$CI_GIT_USERNAME"
@@ -29,7 +39,7 @@ jobs:
           git clone https://isis-codebuild-ci:$GITLAB_TOKEN@code.usgs.gov/astrogeology/isis-codebuild-ci.git
           cd isis-codebuild-ci
           git checkout -b PR_$PR_NUMBER
-          echo -e "\nenv: \n  shell: bash \n  variables: \n    PR_NUMBER: $PR_NUMBER \n    MERGE_BRANCH: $GITHUB_BASE_REF" >> buildspec.yml
+          echo -e "\nenv: \n  shell: bash \n  variables: \n    PR_NUMBER: $PR_NUMBER \n    MERGE_BRANCH: $MERGE_BRANCH" >> buildspec.yml
           git commit -a -m "$PR_NUMBER"
           git push origin PR_$PR_NUMBER --force
           
@@ -43,10 +53,11 @@ jobs:
       - name: Comment PR
         uses: thollander/actions-comment-pull-request@v2
         with:
+          pr_number: ${{ inputs.pr_number }}
           message: |
             The build and test suite have started for your pull request. 
             
-            To view your [build log](https://us-west-2.codebuild.aws.amazon.com/project/eyJlbmNyeXB0ZWREYXRhIjoiNDJNZ2MxbHFKTkwxV1RyQUxJekdJY3FIanNqU29rMHB4Nk1YUzk4REIrZUZDeEtEaW9HQlZ1dTZOSHpML2VUTGVDekYydmVFcU9sUHJKN20wQzd1Q0UzSzJscnB0MElDb1M3Ti9GTlJYR1RuMWJTV3V1SkJTa3NoYmc9PSIsIml2UGFyYW1ldGVyU3BlYyI6IjF3U2NTSGlDcEtCc29YVnEiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D), please reference the build with source version: "PR_${{ github.event.number }}". 
+            To view your [build log](https://us-west-2.codebuild.aws.amazon.com/project/eyJlbmNyeXB0ZWREYXRhIjoiNDJNZ2MxbHFKTkwxV1RyQUxJekdJY3FIanNqU29rMHB4Nk1YUzk4REIrZUZDeEtEaW9HQlZ1dTZOSHpML2VUTGVDekYydmVFcU9sUHJKN20wQzd1Q0UzSzJscnB0MElDb1M3Ti9GTlJYR1RuMWJTV3V1SkJTa3NoYmc9PSIsIml2UGFyYW1ldGVyU3BlYyI6IjF3U2NTSGlDcEtCc29YVnEiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D), please reference the build with source version: "PR_${{ inputs.pr_number }}". 
             
             Additionally, check the latest "dev" source version to identify existing test failures. Please note that you are not responsible for the test failures that exist on both your PR and the dev branch.
           
