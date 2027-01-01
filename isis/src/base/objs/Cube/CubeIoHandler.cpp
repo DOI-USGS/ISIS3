@@ -1427,16 +1427,14 @@ namespace Isis {
               if(m_byteSwapper)
                 raw = m_byteSwapper->UnsignedShortInt(&raw);
 
-              if(raw >= VALID_MINU2) {
-                bufferVal = (double) raw * m_multiplier + m_base;
-              }
-              else if (raw > VALID_MAXU2) {
+              if(raw > VALID_MAXU2) {
                 if(raw == HIGH_INSTR_SATU2)
                   bufferVal = HIGH_INSTR_SAT8;
-                else if(raw == HIGH_REPR_SATU2)
-                  bufferVal = HIGH_REPR_SAT8;
                 else
-                  bufferVal = LOW_REPR_SAT8;
+                  bufferVal = HIGH_REPR_SAT8;
+              }
+              else if(raw >= VALID_MINU2) {
+                bufferVal = (double) raw * m_multiplier + m_base;
               }
               else {
                 if(raw == NULLU2)
@@ -1458,16 +1456,14 @@ namespace Isis {
               if(m_byteSwapper)
                 raw = m_byteSwapper->Uint32_t(&raw);
 
-              if(raw >= VALID_MINUI4) {
-                bufferVal = (double) raw * m_multiplier + m_base;
-              }
-              else if (raw > VALID_MAXUI4) {
+              if(raw > VALID_MAXUI4) {
                 if(raw == HIGH_INSTR_SATUI4)
                   bufferVal = HIGH_INSTR_SAT8;
-                else if(raw == HIGH_REPR_SATUI4)
-                  bufferVal = HIGH_REPR_SAT8;
                 else
-                  bufferVal = LOW_REPR_SAT8;
+                  bufferVal = HIGH_REPR_SAT8;
+              }
+              else if(raw >= VALID_MINUI4) {
+                bufferVal = (double) raw * m_multiplier + m_base;
               }
               else {
                 if(raw == NULLUI4)
